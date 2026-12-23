@@ -461,6 +461,56 @@ body.modal-open{overflow:hidden}
   .conn span{display:none}
   .profbtn{padding:8px 8px}
 }
+
+/* ── новая панель инструментов ───────────────────────── */
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ttool{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-d);font-weight:700;font-size:9px;letter-spacing:.04em;text-transform:uppercase;border:2.5px solid var(--ink);border-radius:99px;background:var(--paper-2);padding:7px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;color:var(--ink)}
+.ttool:hover{background:var(--yellow)}
+.ttool.is-open{background:var(--yellow)}
+.ttool.is-mode{background:var(--blue);color:#fff}
+.ttool__ico{font-size:13px;line-height:1}
+.ttool__dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#16130F;display:inline-block;flex:none}
+.ttool-clear{background:transparent;border-style:dashed;box-shadow:none}
+.ttool-clear:hover{background:var(--red);color:#fff}
+.toolpops{display:flex;flex-direction:column}
+.toolpop{margin:0 0 10px;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.toolpop__row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolpop__label{font-family:var(--font-d);font-weight:700;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rgb-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rgb-preview{display:flex;align-items:center;gap:8px}
+.rgb-preview__chip{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#16130F;flex:none}
+#rgbHex{font-family:var(--font-d);font-size:11px;letter-spacing:.02em}
+.rgb-sliders{display:grid;gap:4px;flex:1;min-width:200px}
+.rgbsl{display:grid;grid-template-columns:14px 1fr 30px;gap:8px;align-items:center;font-size:12px;font-weight:700}
+.rgbsl input[type=range]{width:100%;accent-color:var(--ink);cursor:pointer}
+.rgbsl b{font-family:var(--font-d);font-size:10px;text-align:right}
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+.cswatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;padding:0;box-shadow:1.5px 1.5px 0 var(--ink);background:var(--c)}
+.cswatch.is-on{box-shadow:0 0 0 3px var(--paper-2),0 0 0 5px var(--ink)}
+.brush-grid,.shape-grid{display:flex;flex-wrap:wrap;gap:7px}
+.brushbtn,.shapebtn{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);padding:7px 10px;font-weight:700;font-size:12.5px;line-height:1;cursor:pointer;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+.brushbtn:hover,.shapebtn:hover{background:var(--paper-2)}
+.brushbtn.is-on,.shapebtn.is-on{background:var(--yellow)}
+.brushbtn__ico,.shapebtn__ico{font-size:15px;line-height:1;width:20px;text-align:center}
+.bg-grid{display:flex;flex-wrap:wrap;gap:8px}
+.bgsw{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;padding:3px;color:var(--ink)}
+.bgsw__chip{width:52px;height:36px;border:2px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--ink);display:block}
+.bgsw__name{font-size:10px;font-weight:600;line-height:1.1;white-space:nowrap}
+.bgsw.is-on .bgsw__chip{outline:3px solid var(--blue);outline-offset:2px}
+#viewGame[data-role="guesser"] .toolpops{display:none}
+/* темы */
+.entry__theme{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.theme-select{width:100%;max-width:360px;font-family:var(--font-b);font-weight:600;font-size:15px;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;outline:none}
+.theme-select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.theme-select:disabled{opacity:.75;cursor:default}
+@media (max-width:520px){
+  .toolbar{gap:5px}
+  .ttool{padding:7px 9px;font-size:8.5px}
+  .toolpop{padding:10px 12px}
+  .bgsw__chip{width:46px;height:32px}
+  .bgsw__name{font-size:9px}
+  .theme-select{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -497,7 +547,7 @@ body.modal-open{overflow:hidden}
         <div class="hero__copy">
           <p class="tagline"><span class="mark">рисуй</span> — остальные <span class="mark mark--blue">угадывают</span></p>
           <p class="lead">Один игрок рисует слово на общем холсте, все остальные пишут версии в чат. Кто первый угадал — забирает очко, и все переходят к следующему слову.</p>
-          <div class="chips"><span>онлайн</span><span>с разных компьютеров</span><span>до 8 человек</span><span>3 сложности слов</span></div>
+          <div class="chips"><span>онлайн</span><span>с разных компьютеров</span><span>до 8 человек</span><span>3 сложности слов</span><span>8 тем + Новый год</span></div>
         </div>
         <div class="hero__art" aria-hidden="true">
           <div class="demo">
@@ -553,6 +603,13 @@ body.modal-open{overflow:hidden}
           <span class="hint" id="createDiffHint"></span>
         </div>
         <div class="diffseg" id="createDiffSeg" role="group" aria-label="Сложность слов"></div>
+      </div>
+      <div class="entry__theme">
+        <div class="entry__diff-head">
+          <span class="field-label" style="margin:0">Тема слов</span>
+          <span class="hint" id="createThemeHint"></span>
+        </div>
+        <select id="themeSelect" class="theme-select" aria-label="Тема слов"></select>
       </div>
       <p class="entry__err" id="entryErr" role="alert"></p>
       <p class="entry__note">Ведущий — тот, кто создаёт комнату: пока его вкладка открыта, комната работает. Остальные заходят по коду с любых устройств и вводят своё имя.</p>
@@ -617,6 +674,13 @@ body.modal-open{overflow:hidden}
         </div>
         <div class="diffseg" id="lobbyDiffOpts" role="group" aria-label="Сложность слов"></div>
       </div>
+      <div class="diffbox">
+        <div class="diffbox__head">
+          <span class="field-label" style="margin:0">Тема слов</span>
+          <span class="diffbox__hint" id="lobbyThemeHint"></span>
+        </div>
+        <select id="lobbyThemeSelect" class="theme-select" aria-label="Тема слов"></select>
+      </div>
       <div class="invite-row">
         <button class="btn btn--xl btn--blue" id="copyLinkBtn" type="button">Скопировать ссылку</button>
         <button class="btn btn--ghost" id="copyCodeBtn" type="button">Скопировать код</button>
@@ -653,12 +717,41 @@ body.modal-open{overflow:hidden}
         <div class="board__top">
           <span class="board__who">рисует <b id="drawerName">—</b></span>
           <div class="tools" id="tools" hidden>
-            <div class="colors" id="colorRow" role="group" aria-label="Цвет маркера"></div>
-            <div class="sizes" id="sizeRow" role="group" aria-label="Толщина линии"></div>
-            <button class="toolbtn" id="clearBtn" type="button">Очистить</button>
+            <div class="toolbar" id="toolbar" role="group" aria-label="Инструменты">
+              <button class="ttool" id="toolColor" type="button" aria-expanded="false"><span class="ttool__dot" id="toolColorDot"></span><span class="ttool__lbl">Цвет</span></button>
+              <button class="ttool" id="toolBrush" type="button" aria-expanded="false"><span class="ttool__ico" aria-hidden="true">🖌️</span><span class="ttool__lbl">Кисть</span></button>
+              <button class="ttool" id="toolBg" type="button" aria-expanded="false"><span class="ttool__ico" aria-hidden="true">🖼️</span><span class="ttool__lbl">Фон</span></button>
+              <button class="ttool" id="toolShapes" type="button" aria-expanded="false"><span class="ttool__ico" aria-hidden="true">✦</span><span class="ttool__lbl">Фигуры</span></button>
+              <button class="toolbtn ttool-clear" id="clearBtn" type="button">Очистить</button>
+            </div>
           </div>
           <span class="board__hint" id="hintGuesser">смотри и угадывай</span>
           <span class="board__hint" id="hintDrawer" hidden>твой холст — вперёд!</span>
+        </div>
+        <div class="toolpops" id="toolPops">
+          <div class="toolpop" id="panelColor" hidden>
+            <div class="rgb-wrap">
+              <div class="rgb-preview"><span class="rgb-preview__chip" id="rgbPreview"></span><b id="rgbHex">#16130F</b></div>
+              <div class="rgb-sliders">
+                <label class="rgbsl" for="rgbR"><span>R</span><input id="rgbR" type="range" min="0" max="255" step="1" value="22"><b id="rgbRv">22</b></label>
+                <label class="rgbsl" for="rgbG"><span>G</span><input id="rgbG" type="range" min="0" max="255" step="1" value="19"><b id="rgbGv">19</b></label>
+                <label class="rgbsl" for="rgbB"><span>B</span><input id="rgbB" type="range" min="0" max="255" step="1" value="15"><b id="rgbBv">15</b></label>
+              </div>
+            </div>
+            <div class="presets" id="colorPresets" role="group" aria-label="Быстрые цвета"></div>
+          </div>
+          <div class="toolpop" id="panelBrush" hidden>
+            <div class="toolpop__row"><span class="toolpop__label">Кисть</span><div class="brush-grid" id="brushGrid" role="group" aria-label="Вид кисти"></div></div>
+            <div class="toolpop__row"><span class="toolpop__label">Толщина</span><div class="sizes" id="sizeRow" role="group" aria-label="Толщина линии"></div></div>
+          </div>
+          <div class="toolpop" id="panelBg" hidden>
+            <span class="toolpop__label">Фон холста</span>
+            <div class="bg-grid" id="bgGrid" role="group" aria-label="Фон холста"></div>
+          </div>
+          <div class="toolpop" id="panelShapes" hidden>
+            <span class="toolpop__label">Фигура — выбери и протяни по холсту</span>
+            <div class="shape-grid" id="shapeGrid" role="group" aria-label="Фигуры"></div>
+          </div>
         </div>
         <div class="canvas-wrap">
           <canvas id="canvas" aria-label="Холст для рисования"></canvas>
@@ -687,7 +780,7 @@ body.modal-open{overflow:hidden}
         </section>
       </aside>
     </div>
-    <p class="game-foot">Ведущий: <b id="hostNameFoot">—</b> · пока его вкладка открыта, комната живёт. Слово видит только тот, кто рисует. · <a class="foot-link" href="https://slidy.ai" target="_blank" rel="noopener">Slidy AI</a></p>
+    <p class="game-foot">Сложность: <b id="gameDiff">—</b> · тема: <b id="gameTheme">—</b> · ведущий: <b id="hostNameFoot">—</b> · пока его вкладка открыта, комната живёт. Слово видит только тот, кто рисует. · <a class="foot-link" href="https://slidy.ai" target="_blank" rel="noopener">Slidy AI</a></p>
   </main>
 </div>
 
@@ -728,59 +821,645 @@ body.modal-open{overflow:hidden}
 <script>
 /* ── слова для рисования ─────────────────────────────── */
 var WORD_GROUPS = {
-  'животные': [
-    'кот','собака','слон','жираф','пингвин','крокодил','ёжик','сова','кит','обезьяна','улитка','бабочка',
-    'акула','хомяк','лиса','медведь','зебра','павлин','страус','мышка','лягушка','осьминог','верблюд','белка',
-    'олень','пчела','динозавр','дракон','фламинго','тюлень','лев','тигр','лошадь','корова','свинья','петух',
-    'черепаха','паук','муравей','дельфин','орёл','волк','заяц','панда','гепард','кенгуру','орангутан','броненосец','землеройка'
+  "животные": [
+    "кот",
+    "собака",
+    "слон",
+    "жираф",
+    "пингвин",
+    "крокодил",
+    "ёжик",
+    "сова",
+    "кит",
+    "обезьяна",
+    "улитка",
+    "бабочка",
+    "акула",
+    "хомяк",
+    "лиса",
+    "медведь",
+    "зебра",
+    "павлин",
+    "страус",
+    "мышка",
+    "лягушка",
+    "осьминог",
+    "верблюд",
+    "белка",
+    "олень",
+    "пчела",
+    "динозавр",
+    "дракон",
+    "фламинго",
+    "тюлень",
+    "лев",
+    "тигр",
+    "лошадь",
+    "корова",
+    "свинья",
+    "петух",
+    "черепаха",
+    "паук",
+    "муравей",
+    "дельфин",
+    "орёл",
+    "волк",
+    "заяц",
+    "панда",
+    "гепард",
+    "кенгуру",
+    "орангутан",
+    "броненосец",
+    "землеройка",
+    "снегирь"
   ],
-  'еда': [
-    'арбуз','пицца','бургер','мороженое','торт','борщ','пельмени','банан','ананас','сыр','яичница','суши',
-    'пончик','лимон','кукуруза','гриб','кекс','конфета','шашлык','огурец','яблоко','вишня','виноград','хлеб',
-    'котлета','блины','авокадо','клубника','тыква','попкорн','макароны','омлет','лимонад','пирожок','сарделька','шоколад','шоколадка','карамелька'
+  "еда": [
+    "арбуз",
+    "пицца",
+    "бургер",
+    "мороженое",
+    "торт",
+    "борщ",
+    "пельмени",
+    "банан",
+    "ананас",
+    "сыр",
+    "яичница",
+    "суши",
+    "пончик",
+    "лимон",
+    "кукуруза",
+    "гриб",
+    "кекс",
+    "конфета",
+    "шашлык",
+    "огурец",
+    "яблоко",
+    "вишня",
+    "виноград",
+    "хлеб",
+    "котлета",
+    "блины",
+    "авокадо",
+    "клубника",
+    "тыква",
+    "попкорн",
+    "макароны",
+    "омлет",
+    "лимонад",
+    "пирожок",
+    "сарделька",
+    "шоколад",
+    "шоколадка",
+    "карамелька",
+    "мандарин",
+    "оливье",
+    "пряник",
+    "печенье",
+    "какао"
   ],
-  'предметы': [
-    'зонт','чайник','лампочка','стул','гитара','рюкзак','телефон','будильник','самовар','пылесос','подушка','очки',
-    'часы','ключ','ножницы','карандаш','книга','скейт','палатка','компас','фонарик','чемодан','утюг','метла',
-    'корона','веник','шляпа','барабан','мольберт','тетрадь','зеркало','мыло','кровать','холодильник','телевизор','наушники',
-    'скрепка','мышеловка','матрёшка','бутылка','ложка','тарелка','кастрюля','лестница','забор','мяч','сундук','коробка',
-    'подарок','шарик','ведро','лопата','молоток','пила','топор','кресло','диван','глобус','телескоп','микрофон',
-    'колонка','розетка','табуретка','шкаф','ковёр','плед','ручка','линейка','пенал','палитра','микроволновка','фотоаппарат','калькулятор','сковорода','радиоприёмник'
+  "предметы": [
+    "зонт",
+    "чайник",
+    "лампочка",
+    "стул",
+    "гитара",
+    "рюкзак",
+    "телефон",
+    "будильник",
+    "самовар",
+    "пылесос",
+    "подушка",
+    "очки",
+    "часы",
+    "ключ",
+    "ножницы",
+    "карандаш",
+    "книга",
+    "скейт",
+    "палатка",
+    "компас",
+    "фонарик",
+    "чемодан",
+    "утюг",
+    "метла",
+    "корона",
+    "веник",
+    "шляпа",
+    "барабан",
+    "мольберт",
+    "тетрадь",
+    "зеркало",
+    "мыло",
+    "кровать",
+    "холодильник",
+    "телевизор",
+    "наушники",
+    "скрепка",
+    "мышеловка",
+    "матрёшка",
+    "бутылка",
+    "ложка",
+    "тарелка",
+    "кастрюля",
+    "лестница",
+    "забор",
+    "мяч",
+    "сундук",
+    "коробка",
+    "подарок",
+    "шарик",
+    "ведро",
+    "лопата",
+    "молоток",
+    "пила",
+    "топор",
+    "кресло",
+    "диван",
+    "глобус",
+    "телескоп",
+    "микрофон",
+    "колонка",
+    "розетка",
+    "табуретка",
+    "шкаф",
+    "ковёр",
+    "плед",
+    "ручка",
+    "линейка",
+    "пенал",
+    "палитра",
+    "микроволновка",
+    "фотоаппарат",
+    "калькулятор",
+    "сковорода",
+    "радиоприёмник",
+    "гирлянда",
+    "мишура",
+    "хлопушка",
+    "серпантин",
+    "конфетти",
+    "куранты",
+    "посох",
+    "мешок",
+    "валенки",
+    "свитер",
+    "шарф",
+    "варежки",
+    "свеча",
+    "колокольчик",
+    "венок",
+    "открытка",
+    "письмо",
+    "календарь",
+    "петарда",
+    "фейерверк",
+    "камин",
+    "носки",
+    "шапка"
   ],
-  'природа': [
-    'солнце','луна','радуга','вулкан','гора','дерево','река','облако','молния','снежинка','кактус','цветок',
-    'звезда','остров','водопад','шторм','закат','снеговик','костёр','море','лес','озеро','пустыня','пещера',
-    'айсберг','гроза','лист','пень','пляж','волна','подсолнух','тюльпан','ромашка','метеорит','планета','туман',
-    'роса','ливень','ручей','скала','холм','поляна','шишка','желудь','сосулька','сугроб','торнадо','созвездие','землетрясение'
+  "природа": [
+    "солнце",
+    "луна",
+    "радуга",
+    "вулкан",
+    "гора",
+    "дерево",
+    "река",
+    "облако",
+    "молния",
+    "снежинка",
+    "кактус",
+    "цветок",
+    "звезда",
+    "остров",
+    "водопад",
+    "шторм",
+    "закат",
+    "снеговик",
+    "костёр",
+    "море",
+    "лес",
+    "озеро",
+    "пустыня",
+    "пещера",
+    "айсберг",
+    "гроза",
+    "лист",
+    "пень",
+    "пляж",
+    "волна",
+    "подсолнух",
+    "тюльпан",
+    "ромашка",
+    "метеорит",
+    "планета",
+    "туман",
+    "роса",
+    "ливень",
+    "ручей",
+    "скала",
+    "холм",
+    "поляна",
+    "шишка",
+    "желудь",
+    "сосулька",
+    "сугроб",
+    "торнадо",
+    "созвездие",
+    "землетрясение",
+    "ёлка",
+    "ёлочка",
+    "салют",
+    "снег",
+    "мороз"
   ],
-  'профессии': [
-    'врач','пират','повар','космонавт','клоун','пожарный','учитель','фокусник','робот','рыцарь','супергерой','ведьма',
-    'снегурочка','полицейский','музыкант','художник','водитель','пилот','капитан','шпион','ниндзя','принцесса','король','принц',
-    'балерина','певец','фотограф','садовник','строитель','фермер','рыбак','ветеринар','программист','почтальон','парикмахер','учёный',
-    'дизайнер','журналист','дрессировщик','кузнец','маляр','преподаватель','путешественник','иллюзионист'
+  "профессии": [
+    "врач",
+    "пират",
+    "повар",
+    "космонавт",
+    "клоун",
+    "пожарный",
+    "учитель",
+    "фокусник",
+    "робот",
+    "рыцарь",
+    "супергерой",
+    "ведьма",
+    "снегурочка",
+    "полицейский",
+    "музыкант",
+    "художник",
+    "водитель",
+    "пилот",
+    "капитан",
+    "шпион",
+    "ниндзя",
+    "принцесса",
+    "король",
+    "принц",
+    "балерина",
+    "певец",
+    "фотограф",
+    "садовник",
+    "строитель",
+    "фермер",
+    "рыбак",
+    "ветеринар",
+    "программист",
+    "почтальон",
+    "парикмахер",
+    "учёный",
+    "дизайнер",
+    "журналист",
+    "дрессировщик",
+    "кузнец",
+    "маляр",
+    "преподаватель",
+    "путешественник",
+    "иллюзионист"
   ],
-  'сказки': [
-    'инопланетянин','привидение','русалка','единорог','гном','фея','волшебник','зомби','вампир','ангел','леший','домовой',
-    'колдунья','тролль','эльф','йети','кентавр','минотавр','сфинкс','циклоп','водяной','кикимора','богатырь'
+  "сказки": [
+    "инопланетянин",
+    "привидение",
+    "русалка",
+    "единорог",
+    "гном",
+    "фея",
+    "волшебник",
+    "зомби",
+    "вампир",
+    "ангел",
+    "леший",
+    "домовой",
+    "колдунья",
+    "тролль",
+    "эльф",
+    "йети",
+    "кентавр",
+    "минотавр",
+    "сфинкс",
+    "циклоп",
+    "водяной",
+    "кикимора",
+    "богатырь"
   ],
-  'спорт': [
-    'футбол','хоккей','баскетбол','бокс','лыжи','коньки','теннис','плавание','шахматы','велогонка','скалолазание','серфинг',
-    'каратэ','волейбол','бег','прыжок','йога','бильярд','боулинг','дартс','сноуборд','ролики','гребля',
-    'фехтование','борьба','бадминтон','сноубордист'
+  "спорт": [
+    "футбол",
+    "хоккей",
+    "баскетбол",
+    "бокс",
+    "лыжи",
+    "коньки",
+    "теннис",
+    "плавание",
+    "шахматы",
+    "велогонка",
+    "скалолазание",
+    "серфинг",
+    "каратэ",
+    "волейбол",
+    "бег",
+    "прыжок",
+    "йога",
+    "бильярд",
+    "боулинг",
+    "дартс",
+    "сноуборд",
+    "ролики",
+    "гребля",
+    "фехтование",
+    "борьба",
+    "бадминтон",
+    "сноубордист"
   ],
-  'транспорт': [
-    'самолёт','поезд','ракета','корабль','трактор','вертолёт','автобус','такси','грузовик','мотоцикл','самокат','трамвай',
-    'яхта','карета','дирижабль','метро','танк','велосипед','лодка','парусник','бульдозер','экскаватор','троллейбус','скутер','катер','мотоциклист'
+  "транспорт": [
+    "самолёт",
+    "поезд",
+    "ракета",
+    "корабль",
+    "трактор",
+    "вертолёт",
+    "автобус",
+    "такси",
+    "грузовик",
+    "мотоцикл",
+    "самокат",
+    "трамвай",
+    "яхта",
+    "карета",
+    "дирижабль",
+    "метро",
+    "танк",
+    "велосипед",
+    "лодка",
+    "парусник",
+    "бульдозер",
+    "экскаватор",
+    "троллейбус",
+    "скутер",
+    "катер",
+    "мотоциклист",
+    "санки",
+    "сани"
   ]
 };
 
+/* слова, которые входят в новогодний ивент */
+var NEW_YEAR_WORDS = [
+  "ёлка",
+  "ёлочка",
+  "гирлянда",
+  "мишура",
+  "хлопушка",
+  "серпантин",
+  "конфетти",
+  "салют",
+  "мандарин",
+  "оливье",
+  "куранты",
+  "посох",
+  "мешок",
+  "валенки",
+  "свитер",
+  "шарф",
+  "варежки",
+  "снег",
+  "мороз",
+  "свеча",
+  "колокольчик",
+  "венок",
+  "открытка",
+  "письмо",
+  "пряник",
+  "печенье",
+  "какао",
+  "календарь",
+  "петарда",
+  "камин",
+  "санки",
+  "сани",
+  "носки",
+  "плед",
+  "шапка",
+  "снегирь",
+  "снеговик",
+  "снежинка",
+  "сосулька",
+  "сугроб",
+  "подарок",
+  "звезда",
+  "фейерверк",
+  "снегурочка",
+  "шарик",
+  "часы",
+  "олень",
+  "лыжи",
+  "коньки",
+  "хоккей"
+];
+
+/* сложность рисования: 1 — лёгкое, 2 — среднее (по умолчанию), 3 — сложное */
+var DRAW_EASY = [
+  "кот",
+  "собака",
+  "слон",
+  "жираф",
+  "пингвин",
+  "сова",
+  "кит",
+  "улитка",
+  "бабочка",
+  "акула",
+  "лиса",
+  "медведь",
+  "зебра",
+  "мышка",
+  "лягушка",
+  "олень",
+  "лев",
+  "заяц",
+  "панда",
+  "кенгуру",
+  "арбуз",
+  "пицца",
+  "бургер",
+  "мороженое",
+  "торт",
+  "банан",
+  "ананас",
+  "сыр",
+  "пончик",
+  "лимон",
+  "гриб",
+  "огурец",
+  "яблоко",
+  "хлеб",
+  "конфета",
+  "зонт",
+  "чайник",
+  "лампочка",
+  "стул",
+  "гитара",
+  "рюкзак",
+  "телефон",
+  "подушка",
+  "очки",
+  "ключ",
+  "ножницы",
+  "карандаш",
+  "книга",
+  "мяч",
+  "коробка",
+  "подарок",
+  "шарик",
+  "ведро",
+  "лопата",
+  "молоток",
+  "тарелка",
+  "ложка",
+  "бутылка",
+  "шляпа",
+  "корона",
+  "солнце",
+  "луна",
+  "радуга",
+  "гора",
+  "дерево",
+  "река",
+  "облако",
+  "молния",
+  "кактус",
+  "цветок",
+  "звезда",
+  "остров",
+  "костёр",
+  "море",
+  "лес",
+  "озеро",
+  "лист",
+  "пень",
+  "пляж",
+  "волна",
+  "врач",
+  "повар",
+  "клоун",
+  "робот",
+  "водитель",
+  "рыбак",
+  "король",
+  "космонавт",
+  "привидение",
+  "гном",
+  "зомби",
+  "ангел",
+  "инопланетянин",
+  "футбол",
+  "хоккей",
+  "лыжи",
+  "коньки",
+  "теннис",
+  "бег",
+  "бокс",
+  "дартс",
+  "самолёт",
+  "поезд",
+  "ракета",
+  "корабль",
+  "трактор",
+  "автобус",
+  "велосипед",
+  "лодка",
+  "ёлка",
+  "ёлочка",
+  "снежинка",
+  "снеговик",
+  "сосулька",
+  "сугроб",
+  "снег",
+  "мандарин",
+  "подарок",
+  "шарик",
+  "олень",
+  "лыжи",
+  "свеча",
+  "шапка",
+  "шарф"
+];
+
+var DRAW_HARD = [
+  "землеройка",
+  "броненосец",
+  "орангутан",
+  "павлин",
+  "дракон",
+  "осьминог",
+  "крокодил",
+  "динозавр",
+  "оливье",
+  "яичница",
+  "шашлык",
+  "пельмени",
+  "самовар",
+  "пылесос",
+  "мольберт",
+  "мышеловка",
+  "фотоаппарат",
+  "калькулятор",
+  "микроволновка",
+  "радиоприёмник",
+  "телескоп",
+  "шторм",
+  "закат",
+  "гроза",
+  "туман",
+  "роса",
+  "торнадо",
+  "созвездие",
+  "землетрясение",
+  "дизайнер",
+  "журналист",
+  "дрессировщик",
+  "путешественник",
+  "иллюзионист",
+  "преподаватель",
+  "программист",
+  "леший",
+  "домовой",
+  "кентавр",
+  "минотавр",
+  "сфинкс",
+  "кикимора",
+  "водяной",
+  "скалолазание",
+  "фехтование",
+  "борьба",
+  "сноубордист",
+  "велогонка",
+  "дирижабль",
+  "бульдозер",
+  "экскаватор",
+  "мотоциклист",
+  "серпантин",
+  "конфетти",
+  "куранты",
+  "оливье",
+  "мороз",
+  "фейерверк",
+  "салют"
+];
+
 var WORDS = [];
 Object.keys(WORD_GROUPS).forEach(function(cat){
-  WORD_GROUPS[cat].forEach(function(w){ WORDS.push({w:w, c:cat}); });
+  WORD_GROUPS[cat].forEach(function(w){ WORDS.push({ w: w, c: cat }); });
 });
 
 WORDS.forEach(function(x){
-  x.d = x.w.length <= 5 ? 1 : (x.w.length <= 8 ? 2 : 3);
+  x.d = 2;
+  if(DRAW_EASY.indexOf(x.w) >= 0) x.d = 1;
+  if(DRAW_HARD.indexOf(x.w) >= 0) x.d = 3;
+  x.ny = NEW_YEAR_WORDS.indexOf(x.w) >= 0;
 });
 
 /* ── крошечный MQTT 3.1.1 клиент поверх WebSocket ─────── */
@@ -1089,8 +1768,42 @@ var ROUND_MS = (qRound >= 3 && qRound <= 600 ? qRound : 90) * 1000;
 var qNext = parseInt(qs.get('next'), 10);
 var NEXT_MS = (qNext >= 2 && qNext <= 60 ? qNext : 4) * 1000;
 var P_COLORS = ['#E23B16', '#2C3CFF', '#0E8A66', '#9B3BE8', '#C2185B', '#B26A00', '#0B7A9B', '#5B5BD6'];
-var INK_COLORS = ['#16130F', '#FF4A1C', '#2C3CFF', '#14A97E', '#F2A100', '#D6008F'];
-var BRUSH_SIZES = [5, 11, 20];
+var COLOR_PRESETS = ['#16130F', '#FFFFFF', '#FF4A1C', '#FFB000', '#FFD700', '#14A97E', '#2C3CFF', '#7C4DFF', '#FF6FA5', '#8B5E3C', '#9AA3AD'];
+var BRUSHES = [
+  { id: 'marker', name: 'Маркер', ico: '🖊️' },
+  { id: 'pencil', name: 'Карандаш', ico: '✏️' },
+  { id: 'water', name: 'Акварель', ico: '💧' },
+  { id: 'neon', name: 'Неон', ico: '✨' }
+];
+var BRUSH_IDS = { marker: 1, pencil: 1, water: 1, neon: 1 };
+var BRUSH_WIDTHS = [4, 9, 16, 26];
+var SHAPES = [
+  { id: 'circle', name: 'Круг', ico: '○' },
+  { id: 'square', name: 'Квадрат', ico: '□' },
+  { id: 'triangle', name: 'Треугольник', ico: '△' },
+  { id: 'diamond', name: 'Ромб', ico: '◇' },
+  { id: 'star', name: 'Звезда', ico: '★' },
+  { id: 'heart', name: 'Сердце', ico: '♥' },
+  { id: 'arrow', name: 'Стрелка', ico: '➜' },
+  { id: 'bolt', name: 'Молния', ico: '⚡' }
+];
+var SHAPE_IDS = { circle: 1, square: 1, triangle: 1, diamond: 1, star: 1, heart: 1, arrow: 1, bolt: 1 };
+var BG_PRESETS = [
+  { id: 'grid', name: 'Клетка', bg: '#FFFDF6', pattern: 'grid' },
+  { id: 'snow', name: 'Снежное утро', bg: '#EDF6FF', pattern: 'snow' },
+  { id: 'white', name: 'Чистый лист', bg: '#FFFFFF', pattern: '' },
+  { id: 'dots', name: 'В горошек', bg: '#FFF4E0', pattern: 'dots' },
+  { id: 'lines', name: 'В линейку', bg: '#F3F8FF', pattern: 'lines' },
+  { id: 'mint', name: 'Мята', bg: '#E8F6EC', pattern: '' },
+  { id: 'sun', name: 'Лимон', bg: '#FFF7D6', pattern: '' },
+  { id: 'pink', name: 'Розовый', bg: '#FFE8F0', pattern: '' },
+  { id: 'chalk', name: 'Тёмная доска', bg: '#24352C', pattern: 'chalkgrid', dark: true },
+  { id: 'night', name: 'Новогодняя ночь', bg: '#17233F', pattern: 'stars', dark: true }
+];
+var BG_BY_ID = {};
+BG_PRESETS.forEach(function(b){ BG_BY_ID[b.id] = b; });
+var INK_COLORS = COLOR_PRESETS;
+var BRUSH_SIZES = BRUSH_WIDTHS;
 var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 var DIFFS = [
   { name: 'Микс', word: 'любое', note: 'слова всех уровней' },
@@ -1099,6 +1812,18 @@ var DIFFS = [
   { name: 'Сложный', word: 'сложное', note: 'длинные слова — 9+ букв' }
 ];
 var DIFF_ORDER = [1, 2, 3, 0];
+var THEMES = [
+  { id: 'all', name: 'Без темы', hint: 'Все слова из всех тем' },
+  { id: 'ny', name: '🎄 Новый год (ивент)', hint: 'Новый год: ёлки, подарки, снег и оливье' },
+  { id: 'животные', name: 'Животные', hint: 'Коты, слоны, пингвины и другие' },
+  { id: 'еда', name: 'Еда', hint: 'Всё, что можно съесть' },
+  { id: 'предметы', name: 'Предметы', hint: 'Вещи, инструменты и техника' },
+  { id: 'природа', name: 'Природа', hint: 'Погода, растения и пейзажи' },
+  { id: 'профессии', name: 'Профессии', hint: 'Кем быть?' },
+  { id: 'сказки', name: 'Сказки', hint: 'Волшебные существа и герои' },
+  { id: 'спорт', name: 'Спорт', hint: 'Игры, снаряды и соревнования' },
+  { id: 'транспорт', name: 'Транспорт', hint: 'Всё, что едет, летит и плывёт' }
+];
 
 var colorCache = {};
 var me = {
@@ -1121,8 +1846,8 @@ var app = {
   chat: [], seen: {}, seenOrder: [],
   secret: null, endsLocal: 0, endsRound: -1, nextLocal: 0, fatalShown: false, warnedAt: 0,
   draw: { active: false, pointer: null, stroke: 0, lastSent: null, buf: [], lastFlush: 0, prev: null, sent: false },
-  color: INK_COLORS[0], width: BRUSH_SIZES[1],
-  difficulty: 2, prefDifficulty: 2, knownRound: -1, awardedRound: -1,
+  color: '#16130F', width: 9, brush: 'marker', shape: null, tool: 'brush', openPanel: null, bgId: 'grid', preview: null,
+  difficulty: 2, prefDifficulty: 2, theme: 'all', prefTheme: 'all', knownRound: -1, awardedRound: -1,
   viewState: null
 };
 
@@ -1310,6 +2035,7 @@ function resetToHome(){
   app.endsRound = -1; app.nextLocal = 0; app.warnedAt = 0; app.endedWord = null; app.lastRoundReason = null;
   app.notice = null; app.fatalShown = false; app.viewState = null;
   app.knownRound = -1; app.awardedRound = -1;
+  app.preview = null; app.tool = 'brush'; app.shape = null; app.openPanel = null; app.bgId = 'grid';
   app.draw.active = false; app.draw.prev = null; app.draw.buf = []; app.draw.lastSent = null;
   closeFatal();
   if(E.profileModal){ E.profileModal.hidden = true; document.body.classList.remove('modal-open'); }
@@ -1328,6 +2054,7 @@ function createRoom(){
   var nick = getNick(); if(!nick) return;
   me.name = nick; lsSet('klk_nick', nick);
   app.difficulty = app.prefDifficulty;
+  app.theme = app.prefTheme;
   app.mode = 'host'; app.role = 'host'; app.code = genCode(); app.tp = topicsFor(app.code);
   app.phase = 'lobby'; app.round = 0; app.drawerId = null; app.word = null; app.lastWord = null; app.pool = null; app.poolPos = 0;
   app.winner = null; app.ops = []; app.chat = []; app.seen = {}; app.seenOrder = [];
@@ -1387,22 +2114,26 @@ function hostBuildState(){
       lvl: p.lvl || 1, title: p.title || 'Новичок', badges: p.badges || 0 };
   });
   var st = { v: 1, room: app.code, hostId: me.id, ts: now, phase: app.phase, round: app.round || 0,
-    difficulty: (app.difficulty | 0), players: players };
+    difficulty: (app.difficulty | 0), theme: (app.theme || 'all'), players: players };
   if(app.phase === 'drawing'){
     st.drawerId = app.drawerId;
     st.category = app.word ? app.word.c : '';
     st.wordLen = app.word ? app.word.w.length : 0;
     st.wordDifficulty = app.word ? app.word.d : 2;
+    st.wordNy = app.word && app.word.ny ? 1 : 0;
     st.endsIn = Math.max(0, (app.roundEndsAt || now) - now);
+    st.bg = app.bgId || 'grid';
   } else if(app.phase === 'roundEnd'){
     st.drawerId = app.drawerId;
     st.category = app.word ? app.word.c : '';
     st.wordLen = app.word ? app.word.w.length : 0;
     st.wordDifficulty = app.word ? app.word.d : 2;
+    st.wordNy = app.word && app.word.ny ? 1 : 0;
     st.winner = app.winner || null;
     st.word = app.endedWord || '';
     st.reason = app.lastRoundReason || null;
     st.nextIn = Math.max(0, (app.nextRoundAt || now) - now);
+    st.bg = app.bgId || 'grid';
   } else if(app.phase === 'lobby'){
     st.notice = app.notice || null;
   }
@@ -1424,8 +2155,11 @@ function hostSys(text){
   hostSendStream({ k: 'sys', mid: uid(), text: String(text) });
 }
 function hostBuildPool(){
+  var theme = app.theme || 'all';
   var diff = app.difficulty | 0;
-  var list = WORDS.filter(function(x){ return diff === 0 || x.d === diff; });
+  var base = WORDS.filter(function(x){ return themeMatches(x, theme); });
+  var list = base.filter(function(x){ return diff === 0 || x.d === diff; });
+  if(!list.length) list = base;
   if(!list.length) list = WORDS.slice();
   app.pool = shuffle(list);
   app.poolPos = 0;
@@ -1473,6 +2207,8 @@ function hostNextRound(){
   app.phase = 'drawing'; app.drawerId = next.id; app.word = pick;
   app.winner = null; app.lastRoundReason = null; app.endedWord = null; app.ops = [];
   app.roundStartAt = now; app.roundEndsAt = now + ROUND_MS;
+  app.bgId = defaultBgForTheme(app.theme);
+  app.preview = null;
   hostPublishState();
   if(next.id !== me.id) hostSendSecret(next.id, pick.w, app.round);
 }
@@ -1566,9 +2302,10 @@ function hostOnInbox(text){
     }
     case 'chat': hostOnChat(msg); break;
     case 'draw': hostOnDraw(msg); break;
+    case 'bg': hostOnBg(msg); break;
     case 'sync': {
       if(app.phase === 'drawing' && typeof msg.f === 'string' && findPlayer(msg.f)){
-        hostSendStream({ k: 'draw', replay: true, to: msg.f, round: app.round, ops: app.ops });
+        hostSendStream({ k: 'draw', replay: true, to: msg.f, round: app.round, ops: app.ops, bg: app.bgId });
       }
       break;
     }
@@ -1595,7 +2332,12 @@ function hostOnChat(msg){
   hostSendStream(m);
 }
 function validDraw(m){
-  if(!m || !Array.isArray(m.pts) || m.pts.length < 2 || m.pts.length > 600) return false;
+  if(!m || !Array.isArray(m.pts)) return false;
+  if(m.type === 'shape'){
+    if(!SHAPE_IDS[m.shape] || m.pts.length !== 4) return false;
+  } else if(m.pts.length < 2 || m.pts.length > 600){
+    return false;
+  }
   for(var i = 0; i < m.pts.length; i++){
     if(typeof m.pts[i] !== 'number' || !isFinite(m.pts[i])) return false;
   }
@@ -1607,16 +2349,23 @@ function hostOnDraw(msg){
   if(msg.f !== app.drawerId || msg.r !== app.round) return;
   if(msg.clear){
     app.ops = [];
+    app.preview = null;
     if(app.view === 'game') redrawCanvas();
     hostSendStream({ k: 'draw', mid: msg.mid || uid(), f: msg.f, r: app.round, clear: true });
     return;
   }
   if(!validDraw(msg)) return;
-  var op = {
-    k: 'draw', mid: (typeof msg.mid === 'string' && msg.mid) ? msg.mid : uid(), f: msg.f, r: app.round,
-    s: Number(msg.s) || 0, pts: msg.pts.slice(), c: String(msg.c || INK_COLORS[0]).slice(0, 24),
-    w: Math.min(40, Math.max(1, Number(msg.w) || 10)), dot: !!msg.dot
-  };
+  var mid = (typeof msg.mid === 'string' && msg.mid) ? msg.mid : uid();
+  var col = String(msg.c || '#16130F').slice(0, 24);
+  var w = Math.min(40, Math.max(1, Number(msg.w) || 9));
+  var op;
+  if(msg.type === 'shape'){
+    op = { k: 'draw', mid: mid, f: msg.f, r: app.round, s: Number(msg.s) || 0, type: 'shape',
+      shape: msg.shape, pts: msg.pts.slice(), c: col, w: w };
+  } else {
+    op = { k: 'draw', mid: mid, f: msg.f, r: app.round, s: Number(msg.s) || 0, pts: msg.pts.slice(),
+      c: col, w: w, b: BRUSH_IDS[msg.b] ? msg.b : 'marker', dot: !!msg.dot };
+  }
   app.ops.push(op);
   if(app.drawerId !== me.id && app.view === 'game') paintOp(ctx, op);
   hostSendStream(op);
@@ -1737,8 +2486,10 @@ function guestStream(m){
     if(m.to && m.to !== me.id) return;
     if(m.replay){
       app.ops = Array.isArray(m.ops) ? m.ops.slice() : [];
+      if(m.bg && BG_BY_ID[m.bg]) app.bgId = m.bg;
       app.syncedRound = (m.round != null ? m.round : (app.roomState ? app.roomState.round : -1));
       redrawCanvas();
+      if(typeof updateToolsUI === 'function') updateToolsUI();
       return;
     }
     if(m.f === me.id) return;
@@ -1747,6 +2498,9 @@ function guestStream(m){
     if(!validDraw(m)) return;
     app.ops.push(m);
     paintOp(ctx, m);
+  } else if(m.k === 'bg'){
+    if(!app.roomState || m.r !== app.roomState.round) return;
+    if(BG_BY_ID[m.b]){ app.bgId = m.b; redrawCanvas(); if(typeof updateToolsUI === 'function') updateToolsUI(); }
   }
 }
 
@@ -2054,6 +2808,64 @@ function renderLobbyDiff(st){
   }
   buildDiffSeg(E.lobbyDiffOpts, d, app.mode !== 'host', hostSetDifficulty);
 }
+/* ── темы слов ───────────────────────────────────────── */
+function themeById(id){
+  for(var i = 0; i < THEMES.length; i++) if(THEMES[i].id === id) return THEMES[i];
+  return null;
+}
+function themeMatches(x, theme){
+  if(!theme || theme === 'all') return true;
+  if(theme === 'ny') return !!x.ny;
+  return !x.ny && x.c === theme;
+}
+function themeWords(theme){
+  return WORDS.filter(function(x){ return themeMatches(x, theme); });
+}
+function buildThemeSelect(sel, current, locked, onChange){
+  if(!sel) return;
+  sel.textContent = '';
+  THEMES.forEach(function(t){
+    var o = document.createElement('option');
+    o.value = t.id;
+    o.textContent = t.name;
+    sel.appendChild(o);
+  });
+  sel.value = themeById(current) ? current : 'all';
+  sel.disabled = !!locked;
+  sel.onchange = function(){ if(!locked) onChange(sel.value); };
+}
+function renderHomeTheme(){
+  if(!E.themeSelect) return;
+  var cur = themeById(app.prefTheme) ? app.prefTheme : 'all';
+  buildThemeSelect(E.themeSelect, cur, false, setPrefTheme);
+  if(E.createThemeHint){
+    var t = themeById(cur);
+    E.createThemeHint.textContent = t.hint + ' · поменять можно будет в лобби до старта.';
+  }
+}
+function setPrefTheme(id){
+  if(!themeById(id)) return;
+  app.prefTheme = id;
+  lsSet('klk_theme', id);
+  renderHomeTheme();
+}
+function hostSetTheme(id){
+  if(app.mode !== 'host' || app.phase !== 'lobby') return;
+  if(!themeById(id) || app.theme === id) return;
+  app.theme = id; app.prefTheme = id;
+  lsSet('klk_theme', id);
+  app.pool = null; app.poolPos = 0; app.lastWord = null;
+  hostPublishState();
+  renderHomeTheme();
+}
+function renderLobbyTheme(st){
+  var cur = (st.theme && themeById(st.theme)) ? st.theme : 'all';
+  buildThemeSelect(E.lobbyThemeSelect, cur, app.mode !== 'host', hostSetTheme);
+  if(E.lobbyThemeHint){
+    var t = themeById(cur);
+    E.lobbyThemeHint.textContent = t.hint + (app.mode === 'host' ? ' · можно поменять до старта' : '');
+  }
+}
 /* ── чат и общие элементы ────────────────────────────── */
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function el(tag, cls, text){
@@ -2113,7 +2925,10 @@ function handleState(st){
   app.lastStateAt = Date.now();
   app.hostId = st.hostId || app.hostId;
   if(typeof st.difficulty === 'number') app.difficulty = st.difficulty;
+  if(typeof st.theme === 'string') app.theme = st.theme;
   if(E.barDiff && DIFFS[st.difficulty]) E.barDiff.textContent = '· ' + DIFFS[st.difficulty].name.toLowerCase();
+  if(E.gameDiff && DIFFS[app.difficulty]) E.gameDiff.textContent = DIFFS[app.difficulty].name;
+  if(E.gameTheme){ var thNow = themeById(app.theme) || THEMES[0]; E.gameTheme.textContent = thNow.name; }
   var prevPhase = prev ? prev.phase : null;
   var prevRound = prev ? prev.round : -1;
   var phase = st.phase, round = st.round || 0;
@@ -2142,6 +2957,11 @@ function handleState(st){
     app.endsRound = -1;
     app.endsLocal = 0;
     app.nextLocal = 0;
+    app.bgId = (st.bg && BG_BY_ID[st.bg]) ? st.bg : defaultBgForTheme(st.theme);
+    app.preview = null;
+    app.tool = 'brush'; app.shape = null; app.openPanel = null;
+    app.draw.active = false; app.draw.pointer = null; app.draw.buf = []; app.draw.lastSent = null; app.draw.prev = null; app.draw.mode = 'brush';
+    if(typeof updateToolsUI === 'function') updateToolsUI();
     E.guessInput.value = '';
     E.roundOver.hidden = true;
     redrawCanvas();
@@ -2165,6 +2985,12 @@ function handleState(st){
     }
   }
 
+  if(phase === 'drawing' && st.drawerId !== me.id && st.bg && BG_BY_ID[st.bg] && st.bg !== app.bgId){
+    app.bgId = st.bg;
+    redrawCanvas();
+    if(typeof updateToolsUI === 'function') updateToolsUI();
+  }
+
   E.roundNum.textContent = String(round || 1);
   E.drawerName.textContent = nameOf(st.drawerId);
   E.hostNameFoot.textContent = nameOf(st.hostId);
@@ -2185,6 +3011,7 @@ function setRole(isDrawer, phase){
   E.tools.hidden = !isDrawer;
   E.hintDrawer.hidden = !(isDrawer && phase === 'drawing');
   E.hintGuesser.hidden = (isDrawer || phase !== 'drawing');
+  if(!isDrawer && typeof closeToolPanels === 'function') closeToolPanels();
   E.chatRole.textContent = phase === 'drawing' ? (isDrawer ? 'ты рисуешь' : 'твой ход') : (phase === 'roundEnd' ? 'раунд окончен' : '');
 }
 
@@ -2193,6 +3020,9 @@ function updateWordUI(){
   if(!st || !E.wordDisplay) return;
   var wd = (st.wordDifficulty >= 1 && st.wordDifficulty <= 3) ? st.wordDifficulty : 2;
   var dWord = DIFFS[wd].word;
+  E.wordDisplay.dataset.diff = String(wd);
+  E.wordDisplay.dataset.ny = String(st.wordNy || 0);
+  E.wordDisplay.dataset.theme = String(st.theme || 'all');
   if(st.phase === 'drawing'){
     if(st.drawerId === me.id){
       var w = null;
@@ -2323,6 +3153,7 @@ function renderLobby(st){
   });
   E.lobbyHostName.textContent = nameOf(st.hostId);
   renderLobbyDiff(st);
+  renderLobbyTheme(st);
   var isHost = app.mode === 'host';
   E.startBtn.hidden = !isHost;
   E.waitHost.hidden = isHost;
@@ -2362,6 +3193,201 @@ function renderScores(st){
 }
 
 /* ── холст ───────────────────────────────────────────── */
+/* ── холст, фон, кисти и фигуры ──────────────────────── */
+function defaultBgForTheme(theme){ return theme === 'ny' ? 'snow' : 'grid'; }
+function getBg(id){ return BG_BY_ID[id] || BG_BY_ID.grid; }
+
+function paintBackground(c, id){
+  var bg = getBg(id);
+  c.save();
+  c.globalAlpha = 1; c.shadowBlur = 0; c.shadowColor = 'transparent';
+  c.fillStyle = bg.bg;
+  c.fillRect(-2, -2, VW + 4, VH + 4);
+  if(bg.pattern === 'grid' || bg.pattern === 'chalkgrid'){
+    c.strokeStyle = bg.pattern === 'chalkgrid' ? 'rgba(255,255,255,.09)' : 'rgba(22,19,15,.07)';
+    c.lineWidth = 1.6;
+    var x, y;
+    for(x = 0; x <= VW; x += 40){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x, VH); c.stroke(); }
+    for(y = 0; y <= VH; y += 40){ c.beginPath(); c.moveTo(0, y); c.lineTo(VW, y); c.stroke(); }
+  } else if(bg.pattern === 'dots'){
+    c.fillStyle = 'rgba(150,104,36,.16)';
+    for(y = 20; y < VH; y += 32){
+      var off = (Math.floor(y / 32) % 2) ? 16 : 0;
+      for(x = 16 + off; x < VW; x += 32){ c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); }
+    }
+  } else if(bg.pattern === 'lines'){
+    c.strokeStyle = 'rgba(70,110,190,.14)'; c.lineWidth = 1.6;
+    for(y = 26; y < VH; y += 32){ c.beginPath(); c.moveTo(0, y); c.lineTo(VW, y); c.stroke(); }
+    c.strokeStyle = 'rgba(255,120,150,.25)';
+    c.beginPath(); c.moveTo(84, 0); c.lineTo(84, VH); c.stroke();
+  } else if(bg.pattern === 'snow'){
+    c.strokeStyle = 'rgba(110,160,225,.33)'; c.lineWidth = 2;
+    var k, a;
+    for(y = 44; y < VH; y += 86){
+      var soff = (Math.floor(y / 86) % 2) ? 48 : 0;
+      for(x = 40 + soff; x < VW; x += 96){
+        for(k = 0; k < 3; k++){
+          a = k * Math.PI / 3;
+          c.beginPath();
+          c.moveTo(x - Math.cos(a) * 7, y - Math.sin(a) * 7);
+          c.lineTo(x + Math.cos(a) * 7, y + Math.sin(a) * 7);
+          c.stroke();
+        }
+        c.beginPath(); c.arc(x + 28, y + 34, 2.4, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(110,160,225,.38)'; c.fill();
+      }
+    }
+  } else if(bg.pattern === 'stars'){
+    c.fillStyle = 'rgba(255,255,255,.5)';
+    for(y = 30; y < VH; y += 54){
+      var toff = (Math.floor(y / 54) % 2) ? 30 : 0;
+      for(x = 30 + toff; x < VW; x += 62){ c.beginPath(); c.arc(x, y, 2, 0, Math.PI * 2); c.fill(); }
+    }
+    c.fillStyle = 'rgba(255,214,90,.65)';
+    for(var i = 0; i < 14; i++){
+      var px = 37 + ((i * 73) % (VW - 70));
+      var py = 28 + ((i * 137) % (VH - 60));
+      c.beginPath(); c.arc(px, py, 2.8, 0, Math.PI * 2); c.fill();
+    }
+  }
+  c.restore();
+}
+
+function applyBrushStyle(c, brush, w, color){
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.shadowColor = 'transparent';
+  c.shadowBlur = 0;
+  c.strokeStyle = color;
+  c.fillStyle = color;
+  if(brush === 'pencil'){
+    c.globalAlpha = 0.8;
+    c.lineWidth = Math.max(1.4, w * 0.45);
+  } else if(brush === 'water'){
+    c.globalAlpha = 0.35;
+    c.lineWidth = Math.max(4, w * 2.2);
+    c.shadowColor = color;
+    c.shadowBlur = Math.max(3, w * 0.7);
+  } else if(brush === 'neon'){
+    c.globalAlpha = 1;
+    c.lineWidth = Math.max(2, w * 0.7);
+    c.shadowColor = color;
+    c.shadowBlur = Math.max(8, w * 1.8);
+  } else {
+    c.globalAlpha = 1;
+    c.lineWidth = w;
+  }
+}
+function brushRadius(brush, w){
+  if(brush === 'pencil') return Math.max(0.8, w * 0.22);
+  if(brush === 'water') return Math.max(3, w * 1.1);
+  if(brush === 'neon') return Math.max(1.2, w * 0.36);
+  return w / 2;
+}
+function paintShape(c, op){
+  if(!c || !op || !Array.isArray(op.pts) || op.pts.length < 4) return;
+  var x1 = op.pts[0], y1 = op.pts[1], x2 = op.pts[2], y2 = op.pts[3];
+  var s = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+  if(s < 8) s = 8;
+  var r = s / 2;
+  var cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+  var col = String(op.c || '#16130F');
+  var shape = SHAPE_IDS[op.shape] ? op.shape : 'circle';
+  c.save();
+  c.globalAlpha = 1; c.shadowBlur = 0; c.shadowColor = 'transparent';
+  c.fillStyle = col; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round';
+
+  if(shape === 'arrow'){
+    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
+    if(len > 1){
+      var ang = Math.atan2(dy, dx);
+      var lw = Math.max(7, Math.min(24, len * 0.075));
+      var head = Math.max(20, Math.min(64, len * 0.28));
+      c.lineWidth = lw;
+      c.beginPath();
+      c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(ang) * head * 0.5, y2 - Math.sin(ang) * head * 0.5);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(ang - 0.45) * head, y2 - Math.sin(ang - 0.45) * head);
+      c.lineTo(x2 - Math.cos(ang + 0.45) * head, y2 - Math.sin(ang + 0.45) * head);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+    return;
+  }
+
+  if(shape === 'circle'){
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
+  } else if(shape === 'square'){
+    c.fillRect(cx - r, cy - r, s, s);
+  } else if(shape === 'triangle'){
+    c.beginPath();
+    c.moveTo(cx, cy - r);
+    c.lineTo(cx + r, cy + r * 0.86);
+    c.lineTo(cx - r, cy + r * 0.86);
+    c.closePath(); c.fill();
+  } else if(shape === 'diamond'){
+    c.beginPath();
+    c.moveTo(cx, cy - r); c.lineTo(cx + r, cy); c.lineTo(cx, cy + r); c.lineTo(cx - r, cy);
+    c.closePath(); c.fill();
+  } else if(shape === 'star'){
+    var i, rad, a, px, py;
+    c.beginPath();
+    for(i = 0; i < 10; i++){
+      rad = (i % 2 === 0) ? r : r * 0.45;
+      a = -Math.PI / 2 + i * Math.PI / 5;
+      px = cx + Math.cos(a) * rad;
+      py = cy + Math.sin(a) * rad;
+      if(i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    c.closePath(); c.fill();
+  } else if(shape === 'heart'){
+    c.beginPath();
+    c.moveTo(cx, cy + r * 0.82);
+    c.bezierCurveTo(cx - r * 1.05, cy + r * 0.1, cx - r * 0.95, cy - r * 0.8, cx, cy - r * 0.35);
+    c.bezierCurveTo(cx + r * 0.95, cy - r * 0.8, cx + r * 1.05, cy + r * 0.1, cx, cy + r * 0.82);
+    c.closePath(); c.fill();
+  } else if(shape === 'bolt'){
+    var P = [[.58,.06],[.22,.55],[.48,.55],[.36,.94],[.82,.42],[.56,.42],[.74,.06]];
+    c.beginPath();
+    for(i = 0; i < P.length; i++){
+      var bx = cx + (P[i][0] - 0.5) * s;
+      var by = cy + (P[i][1] - 0.5) * s;
+      if(i === 0) c.moveTo(bx, by); else c.lineTo(bx, by);
+    }
+    c.closePath(); c.fill();
+  } else {
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
+function paintOp(c, op){
+  if(!c || !op) return;
+  if(op.type === 'shape'){ paintShape(c, op); return; }
+  var pts = op.pts;
+  if(!Array.isArray(pts) || pts.length < 2) return;
+  var w = (typeof op.w === 'number' && isFinite(op.w)) ? Math.min(40, Math.max(1, op.w)) : 9;
+  var col = String(op.c || '#16130F');
+  var brush = BRUSH_IDS[op.b] ? op.b : 'marker';
+  c.save();
+  applyBrushStyle(c, brush, w, col);
+  if(op.dot){
+    c.beginPath();
+    c.arc(pts[0], pts[1], brushRadius(brush, w), 0, Math.PI * 2);
+    c.fillStyle = col;
+    c.fill();
+  } else {
+    c.beginPath();
+    c.moveTo(pts[0], pts[1]);
+    for(var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
+    c.stroke();
+  }
+  c.restore();
+}
+
 function setupCanvas(){
   if(app.view !== 'game' || !E.canvas) return;
   var wrap = E.canvas.parentElement;
@@ -2379,26 +3405,15 @@ function redrawCanvas(){
   if(!ctx || !E.canvas) return;
   if(E.canvas.width < 2 || E.canvas.height < 2) return;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.shadowBlur = 0;
+  ctx.shadowColor = 'transparent';
   ctx.clearRect(0, 0, E.canvas.width, E.canvas.height);
   ctx.setTransform(E.canvas.width / VW, 0, 0, E.canvas.height / VH, 0, 0);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  paintBackground(ctx, app.bgId);
   for(var i = 0; i < app.ops.length; i++) paintOp(ctx, app.ops[i]);
-}
-function paintOp(c, op){
-  if(!c || !op || !Array.isArray(op.pts)) return;
-  var pts = op.pts;
-  if(pts.length < 2) return;
-  var w = (typeof op.w === 'number' && isFinite(op.w)) ? Math.min(40, Math.max(1, op.w)) : 10;
-  var col = String(op.c || INK_COLORS[0]);
-  if(op.dot){
-    c.beginPath(); c.arc(pts[0], pts[1], w / 2, 0, Math.PI * 2);
-    c.fillStyle = col; c.fill();
-    return;
-  }
-  c.beginPath();
-  c.moveTo(pts[0], pts[1]);
-  for(var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
-  c.strokeStyle = col; c.lineWidth = w; c.stroke();
+  if(app.preview) paintShape(ctx, app.preview);
 }
 function scheduleResize(){
   clearTimeout(resizeTimer);
@@ -2420,17 +3435,22 @@ function localDot(p){
   if(!ctx || E.canvas.width < 2) return;
   ctx.save();
   ctx.setTransform(E.canvas.width / VW, 0, 0, E.canvas.height / VH, 0, 0);
-  ctx.beginPath(); ctx.arc(p[0], p[1], app.width / 2, 0, Math.PI * 2);
-  ctx.fillStyle = app.color; ctx.fill();
+  applyBrushStyle(ctx, app.brush, app.width, app.color);
+  ctx.beginPath();
+  ctx.arc(p[0], p[1], brushRadius(app.brush, app.width), 0, Math.PI * 2);
+  ctx.fillStyle = app.color;
+  ctx.fill();
   ctx.restore();
 }
 function localSegment(a, b){
   if(!ctx || E.canvas.width < 2) return;
   ctx.save();
   ctx.setTransform(E.canvas.width / VW, 0, 0, E.canvas.height / VH, 0, 0);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.strokeStyle = app.color; ctx.lineWidth = app.width;
-  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  applyBrushStyle(ctx, app.brush, app.width, app.color);
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  ctx.lineTo(b[0], b[1]);
+  ctx.stroke();
   ctx.restore();
 }
 function sendDrawOp(op){
@@ -2438,23 +3458,36 @@ function sendDrawOp(op){
   if(app.mode === 'host') hostSendStream(op);
   else sendInbox(op);
 }
+function closeToolPanelForPointer(){
+  if(app.openPanel){ app.openPanel = null; updateToolsUI(); }
+}
 function onPointerDown(ev){
   if(!canDrawNow() || app.draw.active) return;
   if(ev.pointerType === 'mouse' && ev.button !== 0) return;
   ev.preventDefault();
+  closeToolPanelForPointer();
   var p = canvasPoint(ev);
   var d = app.draw;
   d.active = true; d.pointer = ev.pointerId; d.stroke += 1;
-  d.lastSent = p; d.prev = p; d.buf = []; d.lastFlush = performance.now();
+  d.lastSent = p; d.prev = p; d.buf = []; d.lastFlush = performance.now(); d.start = p;
   try{ E.canvas.setPointerCapture(ev.pointerId); }catch(e){}
+  if(app.tool === 'shape' && app.shape){
+    d.mode = 'shape';
+    app.preview = { type: 'shape', shape: app.shape, pts: [p[0], p[1], p[0], p[1]], c: app.color, w: app.width };
+    redrawCanvas();
+    return;
+  }
+  d.mode = 'brush';
   localDot(p);
-  sendDrawOp({ k: 'draw', mid: uid(), f: me.id, r: app.roomState.round, s: d.stroke, pts: [p[0], p[1]], c: app.color, w: app.width, dot: true });
+  sendDrawOp({ k: 'draw', mid: uid(), f: me.id, r: app.roomState.round, s: d.stroke,
+    pts: [p[0], p[1]], c: app.color, w: app.width, b: app.brush, dot: true });
 }
 function flushStroke(){
   var d = app.draw;
   if(!d.buf.length || !d.lastSent) return;
   var pts = [d.lastSent[0], d.lastSent[1]].concat(d.buf);
-  var op = { k: 'draw', mid: uid(), f: me.id, r: app.roomState ? app.roomState.round : 0, s: d.stroke, pts: pts, c: app.color, w: app.width };
+  var op = { k: 'draw', mid: uid(), f: me.id, r: app.roomState ? app.roomState.round : 0,
+    s: d.stroke, pts: pts, c: app.color, w: app.width, b: app.brush };
   d.lastSent = [d.buf[d.buf.length - 2], d.buf[d.buf.length - 1]];
   d.buf = [];
   d.lastFlush = performance.now();
@@ -2463,28 +3496,76 @@ function flushStroke(){
 function onPointerMove(ev){
   var d = app.draw;
   if(!d.active || ev.pointerId !== d.pointer) return;
-  if(!canDrawNow()){ d.active = false; d.pointer = null; d.prev = null; d.buf = []; d.lastSent = null; return; }
+  if(!canDrawNow()){ onPointerCancel(); return; }
   ev.preventDefault();
   var p = canvasPoint(ev);
+  if(d.mode === 'shape' && app.preview){
+    app.preview.pts[2] = p[0];
+    app.preview.pts[3] = p[1];
+    redrawCanvas();
+    return;
+  }
   var prev = d.prev || d.lastSent;
   localSegment(prev, p);
   d.prev = p;
   d.buf.push(p[0], p[1]);
   if(performance.now() - d.lastFlush >= 45) flushStroke();
 }
-function endPointer(ev){
+function onPointerUp(ev){
   var d = app.draw;
   if(!d.active || (ev && ev.pointerId !== d.pointer && ev.pointerId != null)) return;
-  if(d.buf.length) flushStroke();
+  if(d.mode === 'shape'){
+    var prev = app.preview;
+    app.preview = null;
+    d.active = false; d.pointer = null; d.prev = null; d.buf = []; d.lastSent = null; d.mode = 'brush';
+    if(prev){
+      var x1 = prev.pts[0], y1 = prev.pts[1], x2 = prev.pts[2], y2 = prev.pts[3];
+      if(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) < 14){ x2 = x1 + 150; y2 = y1 + 150; }
+      var op = { k: 'draw', mid: uid(), f: me.id, r: app.roomState ? app.roomState.round : 0,
+        s: d.stroke, type: 'shape', shape: prev.shape, pts: [x1, y1, x2, y2], c: app.color, w: app.width };
+      sendDrawOp(op);
+    }
+    redrawCanvas();
+    return;
+  }
+  flushStroke();
   d.active = false; d.pointer = null; d.prev = null; d.lastSent = null; d.buf = [];
+}
+function onPointerCancel(ev){
+  var d = app.draw;
+  if(!d.active) return;
+  app.preview = null;
+  d.active = false; d.pointer = null; d.prev = null; d.buf = []; d.lastSent = null; d.mode = 'brush';
+  redrawCanvas();
 }
 function clearBoard(){
   if(!canDrawNow()) return;
   app.ops = [];
+  app.preview = null;
   redrawCanvas();
   var op = { k: 'draw', mid: uid(), f: me.id, r: app.roomState.round, clear: true };
   if(app.mode === 'host') hostSendStream(op);
   else sendInbox(op);
+}
+function applyBackgroundLocal(id, send){
+  if(!BG_BY_ID[id]) return;
+  app.bgId = id;
+  redrawCanvas();
+  if(typeof updateToolsUI === 'function') updateToolsUI();
+  if(send && app.roomState){
+    var msg = { k: 'bg', mid: uid(), f: me.id, r: app.roomState.round, b: id };
+    if(app.mode === 'host') hostSendStream(msg);
+    else sendInbox(msg);
+  }
+}
+function hostOnBg(msg){
+  if(app.mode !== 'host' || app.phase !== 'drawing') return;
+  if(msg.f !== app.drawerId || msg.r !== app.round) return;
+  if(!BG_BY_ID[msg.b]) return;
+  app.bgId = msg.b;
+  if(app.view === 'game') redrawCanvas();
+  hostSendStream({ k: 'bg', mid: msg.mid || uid(), f: msg.f, r: app.round, b: msg.b });
+  if(typeof updateToolsUI === 'function') updateToolsUI();
 }
 
 /* ── главный цикл ────────────────────────────────────── */
@@ -2564,35 +3645,194 @@ function leaveGuestRoom(){
 }
 
 /* ── палитра ─────────────────────────────────────────── */
-function buildPalette(){
-  INK_COLORS.forEach(function(c, i){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'swatch' + (i === 0 ? ' is-on' : '');
-    b.style.setProperty('--c', c);
-    b.setAttribute('aria-label', 'Цвет ' + (i + 1));
-    b.dataset.color = c;
-    b.addEventListener('click', function(){
-      app.color = c;
-      Array.prototype.forEach.call(E.colorRow.children, function(x){ x.classList.toggle('is-on', x === b); });
+/* ── панель инструментов: цвет, кисти, фон, фигуры ──── */
+function normalizeHex(hex){
+  var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  return m ? ('#' + m[1].toLowerCase()) : null;
+}
+function hexToRgb(hex){
+  var norm = normalizeHex(hex);
+  if(!norm) return null;
+  var n = parseInt(norm.slice(1), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function rgbToHex(r, g, b){
+  function part(v){
+    var s = Math.max(0, Math.min(255, parseInt(v, 10) || 0)).toString(16);
+    return s.length < 2 ? '0' + s : s;
+  }
+  return '#' + part(r) + part(g) + part(b);
+}
+function setColorHex(hex){
+  var norm = normalizeHex(hex);
+  if(!norm) return;
+  app.color = norm;
+  var rgb = hexToRgb(norm);
+  if(E.rgbR){ E.rgbR.value = rgb.r; E.rgbG.value = rgb.g; E.rgbB.value = rgb.b; }
+  if(E.rgbRv){ E.rgbRv.textContent = rgb.r; E.rgbGv.textContent = rgb.g; E.rgbBv.textContent = rgb.b; }
+  if(E.rgbHex) E.rgbHex.textContent = norm.toUpperCase();
+  if(E.rgbPreview) E.rgbPreview.style.background = norm;
+  if(E.toolColorDot) E.toolColorDot.style.background = norm;
+  if(E.colorPresets){
+    Array.prototype.forEach.call(E.colorPresets.children, function(b){
+      b.classList.toggle('is-on', b.dataset.color === norm);
     });
-    E.colorRow.appendChild(b);
+  }
+}
+function updateToolsUI(){
+  if(!E.toolColor) return;
+  var panels = { color: E.panelColor, brush: E.panelBrush, bg: E.panelBg, shapes: E.panelShapes };
+  var buttons = { color: E.toolColor, brush: E.toolBrush, bg: E.toolBg, shapes: E.toolShapes };
+  Object.keys(panels).forEach(function(k){
+    var open = app.openPanel === k;
+    if(panels[k]) panels[k].hidden = !open;
+    if(buttons[k]){
+      buttons[k].classList.toggle('is-open', open);
+      buttons[k].setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
   });
-  BRUSH_SIZES.forEach(function(w, i){
+  if(E.toolBrush) E.toolBrush.classList.toggle('is-mode', app.tool === 'brush');
+  if(E.toolShapes) E.toolShapes.classList.toggle('is-mode', app.tool === 'shape');
+  if(E.brushGrid){
+    Array.prototype.forEach.call(E.brushGrid.children, function(b){
+      b.classList.toggle('is-on', b.dataset.brush === app.brush);
+    });
+  }
+  if(E.sizeRow){
+    Array.prototype.forEach.call(E.sizeRow.children, function(b){
+      b.classList.toggle('is-on', Number(b.dataset.size) === app.width);
+    });
+  }
+  if(E.shapeGrid){
+    Array.prototype.forEach.call(E.shapeGrid.children, function(b){
+      b.classList.toggle('is-on', app.tool === 'shape' && b.dataset.shape === app.shape);
+    });
+  }
+  if(E.bgGrid){
+    Array.prototype.forEach.call(E.bgGrid.children, function(b){
+      b.classList.toggle('is-on', b.dataset.bg === app.bgId);
+    });
+  }
+  if(E.colorPresets){
+    Array.prototype.forEach.call(E.colorPresets.children, function(b){
+      b.classList.toggle('is-on', b.dataset.color === app.color);
+    });
+  }
+}
+function togglePanel(name){
+  if(!canDrawNow()) return;
+  app.openPanel = app.openPanel === name ? null : name;
+  updateToolsUI();
+}
+function closeToolPanels(){
+  if(!app.openPanel) return;
+  app.openPanel = null;
+  updateToolsUI();
+}
+function buildTools(){
+  COLOR_PRESETS.forEach(function(hex){
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'sizewrap' + (i === 1 ? ' is-on' : '');
-    b.setAttribute('aria-label', 'Толщина ' + (i + 1));
+    b.className = 'cswatch';
+    b.style.setProperty('--c', hex);
+    b.dataset.color = normalizeHex(hex);
+    b.setAttribute('aria-label', 'Цвет ' + hex);
+    b.addEventListener('click', function(){ setColorHex(hex); });
+    E.colorPresets.appendChild(b);
+  });
+  [E.rgbR, E.rgbG, E.rgbB].forEach(function(inp){
+    if(inp) inp.addEventListener('input', function(){
+      setColorHex(rgbToHex(E.rgbR.value, E.rgbG.value, E.rgbB.value));
+    });
+  });
+  BRUSHES.forEach(function(br){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'brushbtn';
+    b.dataset.brush = br.id;
+    b.appendChild(el('span', 'brushbtn__ico', br.ico));
+    b.appendChild(document.createTextNode(br.name));
+    b.addEventListener('click', function(){
+      app.brush = br.id;
+      app.tool = 'brush';
+      app.shape = null;
+      app.openPanel = null;
+      updateToolsUI();
+    });
+    E.brushGrid.appendChild(b);
+  });
+  BRUSH_WIDTHS.forEach(function(w){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sizewrap';
+    b.dataset.size = String(w);
     var dot = document.createElement('i');
-    dot.style.width = (6 + i * 5) + 'px';
-    dot.style.height = (6 + i * 5) + 'px';
+    var s = 6 + Math.min(16, Math.round(w * 0.55));
+    dot.style.width = s + 'px';
+    dot.style.height = s + 'px';
     b.appendChild(dot);
+    b.setAttribute('aria-label', 'Толщина ' + w);
     b.addEventListener('click', function(){
       app.width = w;
-      Array.prototype.forEach.call(E.sizeRow.children, function(x){ x.classList.toggle('is-on', x === b); });
+      updateToolsUI();
     });
     E.sizeRow.appendChild(b);
   });
+  BG_PRESETS.forEach(function(bg){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bgsw';
+    b.dataset.bg = bg.id;
+    var chip = el('span', 'bgsw__chip');
+    chip.style.backgroundColor = bg.bg;
+    if(bg.pattern === 'grid' || bg.pattern === 'chalkgrid'){
+      var lineCol = bg.dark ? 'rgba(255,255,255,.2)' : 'rgba(22,19,15,.14)';
+      chip.style.backgroundImage = 'linear-gradient(' + lineCol + ' 1px, transparent 1px), linear-gradient(90deg, ' + lineCol + ' 1px, transparent 1px)';
+      chip.style.backgroundSize = '8px 8px';
+    } else if(bg.pattern === 'dots'){
+      chip.style.backgroundImage = 'radial-gradient(rgba(150,104,36,.55) 1.2px, transparent 1.4px)';
+      chip.style.backgroundSize = '8px 8px';
+    } else if(bg.pattern === 'lines'){
+      chip.style.backgroundImage = 'repeating-linear-gradient(0deg, rgba(70,110,190,.35) 0 1px, transparent 1px 7px)';
+    } else if(bg.pattern === 'snow'){
+      chip.style.backgroundImage = 'radial-gradient(rgba(110,160,225,.6) 1.3px, transparent 1.5px)';
+      chip.style.backgroundSize = '9px 9px';
+    } else if(bg.pattern === 'stars'){
+      chip.style.backgroundImage = 'radial-gradient(rgba(255,255,255,.85) 1.1px, transparent 1.3px), radial-gradient(rgba(255,214,90,.85) 1.5px, transparent 1.7px)';
+      chip.style.backgroundSize = '11px 11px, 17px 17px';
+    }
+    b.appendChild(chip);
+    b.appendChild(el('span', 'bgsw__name', bg.name));
+    b.addEventListener('click', function(){
+      if(!canDrawNow()) return;
+      applyBackgroundLocal(bg.id, true);
+      app.openPanel = null;
+      updateToolsUI();
+    });
+    E.bgGrid.appendChild(b);
+  });
+  SHAPES.forEach(function(sh){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'shapebtn';
+    b.dataset.shape = sh.id;
+    b.appendChild(el('span', 'shapebtn__ico', sh.ico));
+    b.appendChild(document.createTextNode(sh.name));
+    b.addEventListener('click', function(){
+      app.tool = 'shape';
+      app.shape = sh.id;
+      app.openPanel = null;
+      updateToolsUI();
+    });
+    E.shapeGrid.appendChild(b);
+  });
+  E.toolColor.addEventListener('click', function(){ togglePanel('color'); });
+  E.toolBrush.addEventListener('click', function(){ togglePanel('brush'); });
+  E.toolBg.addEventListener('click', function(){ togglePanel('bg'); });
+  E.toolShapes.addEventListener('click', function(){ togglePanel('shapes'); });
+
+  setColorHex(app.color || '#16130F');
+  updateToolsUI();
 }
 
 /* ── инициализация ───────────────────────────────────── */
@@ -2634,14 +3874,16 @@ function bindEvents(){
   E.profileCloseBtn.addEventListener('click', closeProfile);
   E.profileModal.addEventListener('click', function(e){ if(e.target === E.profileModal) closeProfile(); });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && E.profileModal && !E.profileModal.hidden) closeProfile();
+    if(e.key !== 'Escape') return;
+    if(E.profileModal && !E.profileModal.hidden) closeProfile();
+    else if(app.openPanel) closeToolPanels();
   });
   E.canvas.addEventListener('pointerdown', onPointerDown);
   E.canvas.addEventListener('pointermove', onPointerMove);
-  E.canvas.addEventListener('pointerup', endPointer);
-  E.canvas.addEventListener('pointercancel', endPointer);
+  E.canvas.addEventListener('pointerup', onPointerUp);
+  E.canvas.addEventListener('pointercancel', onPointerCancel);
   E.canvas.addEventListener('lostpointercapture', function(ev){
-    if(app.draw.active && ev.pointerId === app.draw.pointer) endPointer();
+    if(app.draw.active && ev.pointerId === app.draw.pointer) onPointerCancel();
   });
   window.addEventListener('resize', scheduleResize);
   window.addEventListener('orientationchange', scheduleResize);
@@ -2682,8 +3924,28 @@ function init(){
   E.skipBtn = $('#skipBtn');
   E.drawerName = $('#drawerName');
   E.tools = $('#tools');
-  E.colorRow = $('#colorRow');
   E.sizeRow = $('#sizeRow');
+  E.toolColor = $('#toolColor');
+  E.toolBrush = $('#toolBrush');
+  E.toolBg = $('#toolBg');
+  E.toolShapes = $('#toolShapes');
+  E.toolColorDot = $('#toolColorDot');
+  E.panelColor = $('#panelColor');
+  E.panelBrush = $('#panelBrush');
+  E.panelBg = $('#panelBg');
+  E.panelShapes = $('#panelShapes');
+  E.rgbR = $('#rgbR');
+  E.rgbG = $('#rgbG');
+  E.rgbB = $('#rgbB');
+  E.rgbRv = $('#rgbRv');
+  E.rgbGv = $('#rgbGv');
+  E.rgbBv = $('#rgbBv');
+  E.rgbPreview = $('#rgbPreview');
+  E.rgbHex = $('#rgbHex');
+  E.colorPresets = $('#colorPresets');
+  E.brushGrid = $('#brushGrid');
+  E.bgGrid = $('#bgGrid');
+  E.shapeGrid = $('#shapeGrid');
   E.clearBtn = $('#clearBtn');
   E.hintGuesser = $('#hintGuesser');
   E.hintDrawer = $('#hintDrawer');
@@ -2702,12 +3964,18 @@ function init(){
   E.guessSend = $('#guessSend');
   E.guessNote = $('#guessNote');
   E.hostNameFoot = $('#hostNameFoot');
+  E.gameDiff = $('#gameDiff');
+  E.gameTheme = $('#gameTheme');
   E.fatal = $('#fatal');
   E.fatalTitle = $('#fatalTitle');
   E.fatalText = $('#fatalText');
   E.fatalBtn = $('#fatalBtn');
   E.toast = $('#toast');
   E.barDiff = $('#barDiff');
+  E.themeSelect = $('#themeSelect');
+  E.createThemeHint = $('#createThemeHint');
+  E.lobbyThemeSelect = $('#lobbyThemeSelect');
+  E.lobbyThemeHint = $('#lobbyThemeHint');
   E.createDiffSeg = $('#createDiffSeg');
   E.createDiffHint = $('#createDiffHint');
   E.lobbyDiffOpts = $('#lobbyDiffOpts');
@@ -2743,10 +4011,14 @@ function init(){
   var sd = parseInt(lsGet('klk_diff'), 10);
   if(sd >= 0 && sd <= 3) app.prefDifficulty = sd;
   app.difficulty = app.prefDifficulty;
+  var stheme = lsGet('klk_theme');
+  if(stheme && themeById(stheme)) app.prefTheme = stheme;
+  app.theme = app.prefTheme;
 
-  buildPalette();
+  buildTools();
   bindEvents();
   renderHomeDiff();
+  renderHomeTheme();
   updateProfileWidgets();
   showView('home');
   updateConn();
@@ -2760,3 +4032,26 @@ else init();
 </script>
 </body>
 </html>
+
+<script>
+(function(){
+  var map = [
+    ['короткие слова — 3–5 букв', 'простые и узнаваемые предметы'],
+    ['слова из 6–8 букв', 'нужно добавить пару деталей'],
+    ['длинные слова — 9+ букв', 'сложные сцены, профессии и существа']
+  ];
+  function fix(){
+    ['createDiffHint', 'lobbyDiffHint'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      var t = el.textContent, changed = false;
+      map.forEach(function(m){
+        if(t.indexOf(m[0]) >= 0){ t = t.split(m[0]).join(m[1]); changed = true; }
+      });
+      if(changed) el.textContent = t;
+    });
+  }
+  fix();
+  setInterval(fix, 1000);
+})();
+</script>
