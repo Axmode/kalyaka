@@ -280,7 +280,7 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
 .fatal__card{width:min(520px,100%);background:var(--paper-2);border:3px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:clamp(22px,4vw,36px);text-align:center;animation:popIn .28s cubic-bezier(.2,1.2,.4,1) both}
 .fatal__title{font-family:var(--font-d);font-weight:900;font-size:clamp(26px,5vw,38px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase;margin:12px 0 0}
 .fatal__text{font-size:16px;color:var(--muted);margin:14px 0 24px}
-.toast{position:fixed;left:50%;bottom:24px;z-index:130;transform:translate(-50%,20px);background:var(--ink);color:var(--paper-2);font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:.04em;line-height:1.35;text-align:center;padding:12px 18px;border-radius:99px;border:2px solid var(--paper);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 30px)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:130;transform:translate(-50%,20px);background:var(--ink);color:var(--paper-2);font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:.04em;line-height:1.4;text-align:center;padding:12px 18px;border-radius:16px;border:2px solid var(--paper);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 30px)}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 /* адаптив */
@@ -373,6 +373,94 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
   html{scroll-behavior:auto}
   .ticker__track{animation:none}
 }
+
+/* ── сложность, профиль, достижения ─────────────────── */
+.entry__diff{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.entry__diff-head,.diffbox__head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.entry__diff-head .hint,.diffbox__hint{font-size:13px;color:var(--muted)}
+.diffseg{display:flex;flex-wrap:wrap;gap:8px}
+.segbtn{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-b);font-weight:700;font-size:14px;line-height:1;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);padding:9px 13px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.segbtn:hover:not(:disabled){transform:translateY(-1px)}
+.segbtn:active:not(:disabled){transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.segbtn.is-on{background:var(--yellow)}
+.segbtn__dots{font-family:var(--font-d);font-size:9px;letter-spacing:1px;opacity:.6}
+.segbtn:disabled{opacity:.55;cursor:default;box-shadow:none;border-style:dashed}
+.segbtn.is-on:disabled{opacity:1;border-style:solid}
+.segbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.diffbox{margin-top:16px;padding:13px 14px;border:2.5px dashed rgba(22,19,15,.4);border-radius:16px;background:var(--paper)}
+.diffbox__head{margin-bottom:9px}
+.roombtn__diff{font-weight:500;opacity:.7}
+.profile-strip{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink)}
+.profile-strip__main{display:flex;align-items:center;gap:12px;min-width:0}
+.profile-strip__lvl{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid var(--ink);background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-weight:900;font-size:20px;box-shadow:2px 2px 0 var(--ink)}
+.profile-strip__title{font-family:var(--font-d);font-weight:700;font-size:13px;line-height:1.2;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.profile-strip__sub{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+.pcard__main{display:flex;flex-direction:column;min-width:0;line-height:1.12}
+.pcard__name{font-weight:700}
+.pcard__sub{font-family:var(--font-d);font-weight:500;font-size:8.5px;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.pcard{max-width:100%;flex-wrap:wrap}
+.ptag--badges{background:var(--yellow)}
+.score-row__who{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.12}
+.score-row__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-row__lvl{font-family:var(--font-d);font-weight:500;font-size:8px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.profbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
+.profbtn__ico{font-size:14px;line-height:1}
+.modal{position:fixed;inset:0;z-index:140;background:rgba(22,19,15,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal__card{position:relative;width:min(680px,100%);max-height:92vh;overflow-y:auto;background:var(--paper-2);border:3px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:clamp(20px,4vw,34px);animation:popIn .28s cubic-bezier(.2,1.2,.4,1) both}
+.modal__close{position:absolute;top:14px;right:14px;z-index:5;background:var(--paper-2)}
+.modal__title{font-family:var(--font-d);font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase;margin:10px 44px 18px 0}
+.modal__sub{font-family:var(--font-d);font-weight:900;font-size:13px;text-transform:uppercase;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ach-count{font-family:var(--font-b);font-weight:600;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0}
+.profcard{display:flex;gap:16px;align-items:center;border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;background:var(--paper)}
+.profcard__lvl{width:64px;height:64px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--yellow);display:grid;place-items:center;font-family:var(--font-d);font-weight:900;font-size:30px;box-shadow:3px 3px 0 var(--ink)}
+.profcard__body{flex:1;min-width:0}
+.profcard__title{font-family:var(--font-d);font-weight:900;font-size:20px;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:-.02em}
+.profcard__xp{font-size:13px;color:var(--muted);margin:4px 0 6px;font-weight:600}
+.xpbar{height:12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper-2);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.profcard__next{font-size:12px;color:var(--muted);margin:6px 0 0}
+.profstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pstat{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;background:var(--paper);min-width:0}
+.pstat b{display:block;font-family:var(--font-d);font-weight:900;font-size:16px;line-height:1.1}
+.pstat span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.2}
+.titlelist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.titlelist li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border:2px solid rgba(22,19,15,.35);border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:600}
+.titlelist li.is-now{background:var(--yellow);border-color:var(--ink)}
+.titlelist__range{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;flex:none}
+.achgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ach{display:flex;gap:9px;align-items:flex-start;border:2px solid rgba(22,19,15,.35);border-radius:14px;padding:9px 10px;background:var(--paper)}
+.ach.is-off{opacity:.45}
+.ach.is-off .ach__ico{filter:grayscale(1)}
+.ach__ico{width:34px;height:34px;flex:none;border:2px solid var(--ink);border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:17px;line-height:1}
+.ach.is-on .ach__ico{background:var(--yellow)}
+.ach__body{min-width:0}
+.ach__name{font-weight:700;font-size:13.5px;line-height:1.15;margin:0}
+.ach__desc{font-size:11.5px;color:var(--muted);line-height:1.25;margin:2px 0 0}
+.modal__note{font-size:12px;color:var(--muted);margin:18px 0 0}
+body.modal-open{overflow:hidden}
+@media (max-width:760px){
+  .profbtn{padding:9px 10px}
+  .profbtn__txt{display:none}
+  .roombtn__diff{display:none}
+  .entry__diff-head .hint{font-size:12px}
+}
+@media (max-width:520px){
+  .profstats{grid-template-columns:repeat(2,1fr)}
+  .titlelist{grid-template-columns:1fr}
+  .achgrid{grid-template-columns:1fr}
+  .profcard__lvl{width:52px;height:52px;font-size:24px}
+  .modal{padding:10px}
+  .modal__card{padding:20px 16px;max-height:94vh}
+  .profile-strip{padding:9px 12px}
+  .pcard__sub{max-width:140px}
+}
+@media (max-width:600px){
+  .slidy-mini{display:none}
+}
+@media (max-width:340px){
+  .conn span{display:none}
+  .profbtn{padding:8px 8px}
+}
 </style>
 </head>
 <body>
@@ -381,9 +469,10 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
 <header class="appbar" id="appbar" hidden>
   <div class="wrap appbar__in">
     <div class="appbar__brand">КАРАКУЛИ</div>
-    <button class="roombtn" id="barRoom" type="button" title="Скопировать ссылку-приглашение">комната <b id="barCode">····</b></button>
-    <div class="conn" id="connStatus"><i aria-hidden="true"></i><span>подключение…</span></div>
+    <button class="roombtn" id="barRoom" type="button" title="Скопировать ссылку-приглашение">комната <b id="barCode">····</b><span class="roombtn__diff" id="barDiff"></span></button>
+    <div class="conn" id="connStatus"><i aria-hidden="true"></i><span>связь…</span></div>
     <a class="slidy-mini" href="https://slidy.ai" target="_blank" rel="noopener">Slidy AI</a>
+    <button class="btn btn--ghost profbtn" id="profileBtn" type="button" aria-label="Мой профиль" title="Мой профиль"><span class="profbtn__ico" aria-hidden="true">🏅</span><span class="profbtn__txt">Профиль</span></button>
     <button class="btn btn--ghost" id="leaveBtn" type="button">Выйти</button>
   </div>
 </header>
@@ -408,7 +497,7 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
         <div class="hero__copy">
           <p class="tagline"><span class="mark">рисуй</span> — остальные <span class="mark mark--blue">угадывают</span></p>
           <p class="lead">Один игрок рисует слово на общем холсте, все остальные пишут версии в чат. Кто первый угадал — забирает очко, и все переходят к следующему слову.</p>
-          <div class="chips"><span>онлайн</span><span>с разных компьютеров</span><span>до 8 человек</span><span>без установки</span></div>
+          <div class="chips"><span>онлайн</span><span>с разных компьютеров</span><span>до 8 человек</span><span>3 сложности слов</span></div>
         </div>
         <div class="hero__art" aria-hidden="true">
           <div class="demo">
@@ -458,8 +547,26 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
           <button class="btn btn--xl btn--dark" id="joinBtn" type="button">Войти</button>
         </div>
       </div>
+      <div class="entry__diff">
+        <div class="entry__diff-head">
+          <span class="field-label" style="margin:0">Сложность слов</span>
+          <span class="hint" id="createDiffHint"></span>
+        </div>
+        <div class="diffseg" id="createDiffSeg" role="group" aria-label="Сложность слов"></div>
+      </div>
       <p class="entry__err" id="entryErr" role="alert"></p>
       <p class="entry__note">Ведущий — тот, кто создаёт комнату: пока его вкладка открыта, комната работает. Остальные заходят по коду с любых устройств и вводят своё имя.</p>
+    </section>
+
+    <section class="profile-strip" aria-label="Мой профиль">
+      <div class="profile-strip__main">
+        <span class="profile-strip__lvl" id="profileStripLvl">1</span>
+        <div class="profile-strip__text">
+          <p class="profile-strip__title" id="profileStripTitle">Ур. 1 · Новичок</p>
+          <p class="profile-strip__sub" id="profileStripSub">0 XP · достижений 0 из 10</p>
+        </div>
+      </div>
+      <button class="btn btn--ghost" id="profileOpenBtn" type="button">Профиль →</button>
     </section>
 
     <section class="how" aria-labelledby="howTitle">
@@ -483,7 +590,7 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
         <div class="step">
           <div class="step__n">03</div>
           <div class="step__t">Кто первый — тот молодец</div>
-          <p class="step__d">Верное слово в чате: на экране ник победителя, +1 очко, и через пару секунд — новое слово и новый художник.</p>
+          <p class="step__d">Верное слово в чате: ник победителя, +1 очко, опыт и достижения — а через пару секунд новое слово и новый художник.</p>
         </div>
       </div>
     </section>
@@ -503,6 +610,13 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
       <h2 class="lobby__title" id="lobbyTitle">Позовите компанию</h2>
       <p class="lobby__sub">Отправьте друзьям код или ссылку. Когда все зайдут, ведущий нажмёт «Начать игру».</p>
       <div class="roomcode" id="roomCodeTiles" aria-label="Код комнаты"></div>
+      <div class="diffbox">
+        <div class="diffbox__head">
+          <span class="field-label" style="margin:0">Сложность слов</span>
+          <span class="diffbox__hint" id="lobbyDiffHint"></span>
+        </div>
+        <div class="diffseg" id="lobbyDiffOpts" role="group" aria-label="Сложность слов"></div>
+      </div>
       <div class="invite-row">
         <button class="btn btn--xl btn--blue" id="copyLinkBtn" type="button">Скопировать ссылку</button>
         <button class="btn btn--ghost" id="copyCodeBtn" type="button">Скопировать код</button>
@@ -586,6 +700,29 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
   </div>
 </div>
 
+<div class="modal" id="profileModal" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="profileModalHeading">
+    <button class="iconbtn modal__close" id="profileCloseBtn" type="button" aria-label="Закрыть профиль">✕</button>
+    <p class="kicker">твой прогресс</p>
+    <h2 class="modal__title" id="profileModalHeading">Профиль</h2>
+    <div class="profcard">
+      <div class="profcard__lvl" id="profModalLvl">1</div>
+      <div class="profcard__body">
+        <p class="profcard__title" id="profModalTitle">Новичок</p>
+        <p class="profcard__xp" id="profModalXp">0 XP</p>
+        <div class="xpbar"><i id="profModalBar"></i></div>
+        <p class="profcard__next" id="profModalNext"></p>
+      </div>
+    </div>
+    <div class="profstats" id="profStats"></div>
+    <h3 class="modal__sub">Звания</h3>
+    <ol class="titlelist" id="profTitles"></ol>
+    <h3 class="modal__sub">Достижения <span class="ach-count" id="profAchCount"></span></h3>
+    <div class="achgrid" id="profAchList"></div>
+    <p class="modal__note">Прогресс хранится в этом браузере: на другом устройстве он начнётся с первого уровня.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -595,12 +732,12 @@ var WORD_GROUPS = {
     'кот','собака','слон','жираф','пингвин','крокодил','ёжик','сова','кит','обезьяна','улитка','бабочка',
     'акула','хомяк','лиса','медведь','зебра','павлин','страус','мышка','лягушка','осьминог','верблюд','белка',
     'олень','пчела','динозавр','дракон','фламинго','тюлень','лев','тигр','лошадь','корова','свинья','петух',
-    'черепаха','паук','муравей','дельфин','орёл','волк','заяц','панда','гепард','кенгуру'
+    'черепаха','паук','муравей','дельфин','орёл','волк','заяц','панда','гепард','кенгуру','орангутан','броненосец','землеройка'
   ],
   'еда': [
     'арбуз','пицца','бургер','мороженое','торт','борщ','пельмени','банан','ананас','сыр','яичница','суши',
     'пончик','лимон','кукуруза','гриб','кекс','конфета','шашлык','огурец','яблоко','вишня','виноград','хлеб',
-    'котлета','блины','авокадо','клубника','тыква','попкорн','макароны','омлет','лимонад','пирожок','сарделька','шоколад'
+    'котлета','блины','авокадо','клубника','тыква','попкорн','макароны','омлет','лимонад','пирожок','сарделька','шоколад','шоколадка','карамелька'
   ],
   'предметы': [
     'зонт','чайник','лампочка','стул','гитара','рюкзак','телефон','будильник','самовар','пылесос','подушка','очки',
@@ -608,19 +745,19 @@ var WORD_GROUPS = {
     'корона','веник','шляпа','барабан','мольберт','тетрадь','зеркало','мыло','кровать','холодильник','телевизор','наушники',
     'скрепка','мышеловка','матрёшка','бутылка','ложка','тарелка','кастрюля','лестница','забор','мяч','сундук','коробка',
     'подарок','шарик','ведро','лопата','молоток','пила','топор','кресло','диван','глобус','телескоп','микрофон',
-    'колонка','розетка','табуретка','шкаф','ковёр','плед','ручка','линейка','пенал','палитра'
+    'колонка','розетка','табуретка','шкаф','ковёр','плед','ручка','линейка','пенал','палитра','микроволновка','фотоаппарат','калькулятор','сковорода','радиоприёмник'
   ],
   'природа': [
     'солнце','луна','радуга','вулкан','гора','дерево','река','облако','молния','снежинка','кактус','цветок',
     'звезда','остров','водопад','шторм','закат','снеговик','костёр','море','лес','озеро','пустыня','пещера',
     'айсберг','гроза','лист','пень','пляж','волна','подсолнух','тюльпан','ромашка','метеорит','планета','туман',
-    'роса','ливень','ручей','скала','холм','поляна','шишка','желудь','сосулька','сугроб','торнадо'
+    'роса','ливень','ручей','скала','холм','поляна','шишка','желудь','сосулька','сугроб','торнадо','созвездие','землетрясение'
   ],
   'профессии': [
     'врач','пират','повар','космонавт','клоун','пожарный','учитель','фокусник','робот','рыцарь','супергерой','ведьма',
     'снегурочка','полицейский','музыкант','художник','водитель','пилот','капитан','шпион','ниндзя','принцесса','король','принц',
     'балерина','певец','фотограф','садовник','строитель','фермер','рыбак','ветеринар','программист','почтальон','парикмахер','учёный',
-    'дизайнер','журналист','дрессировщик','кузнец','маляр'
+    'дизайнер','журналист','дрессировщик','кузнец','маляр','преподаватель','путешественник','иллюзионист'
   ],
   'сказки': [
     'инопланетянин','привидение','русалка','единорог','гном','фея','волшебник','зомби','вампир','ангел','леший','домовой',
@@ -629,17 +766,21 @@ var WORD_GROUPS = {
   'спорт': [
     'футбол','хоккей','баскетбол','бокс','лыжи','коньки','теннис','плавание','шахматы','велогонка','скалолазание','серфинг',
     'каратэ','волейбол','бег','прыжок','йога','бильярд','боулинг','дартс','сноуборд','ролики','гребля',
-    'фехтование','борьба'
+    'фехтование','борьба','бадминтон','сноубордист'
   ],
   'транспорт': [
     'самолёт','поезд','ракета','корабль','трактор','вертолёт','автобус','такси','грузовик','мотоцикл','самокат','трамвай',
-    'яхта','карета','дирижабль','метро','танк','велосипед','лодка','парусник','бульдозер','экскаватор','троллейбус','скутер','катер'
+    'яхта','карета','дирижабль','метро','танк','велосипед','лодка','парусник','бульдозер','экскаватор','троллейбус','скутер','катер','мотоциклист'
   ]
 };
 
 var WORDS = [];
 Object.keys(WORD_GROUPS).forEach(function(cat){
   WORD_GROUPS[cat].forEach(function(w){ WORDS.push({w:w, c:cat}); });
+});
+
+WORDS.forEach(function(x){
+  x.d = x.w.length <= 5 ? 1 : (x.w.length <= 8 ? 2 : 3);
 });
 
 /* ── крошечный MQTT 3.1.1 клиент поверх WebSocket ─────── */
@@ -951,6 +1092,13 @@ var P_COLORS = ['#E23B16', '#2C3CFF', '#0E8A66', '#9B3BE8', '#C2185B', '#B26A00'
 var INK_COLORS = ['#16130F', '#FF4A1C', '#2C3CFF', '#14A97E', '#F2A100', '#D6008F'];
 var BRUSH_SIZES = [5, 11, 20];
 var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+var DIFFS = [
+  { name: 'Микс', word: 'любое', note: 'слова всех уровней' },
+  { name: 'Лёгкий', word: 'лёгкое', note: 'короткие слова — 3–5 букв' },
+  { name: 'Средний', word: 'среднее', note: 'слова из 6–8 букв' },
+  { name: 'Сложный', word: 'сложное', note: 'длинные слова — 9+ букв' }
+];
+var DIFF_ORDER = [1, 2, 3, 0];
 
 var colorCache = {};
 var me = {
@@ -974,6 +1122,7 @@ var app = {
   secret: null, endsLocal: 0, endsRound: -1, nextLocal: 0, fatalShown: false, warnedAt: 0,
   draw: { active: false, pointer: null, stroke: 0, lastSent: null, buf: [], lastFlush: 0, prev: null, sent: false },
   color: INK_COLORS[0], width: BRUSH_SIZES[1],
+  difficulty: 2, prefDifficulty: 2, knownRound: -1, awardedRound: -1,
   viewState: null
 };
 
@@ -1012,15 +1161,27 @@ function showView(name){
     setTimeout(function(){ setupCanvas(); fitWordDisplay(); }, 80);
   }
   window.scrollTo(0, 0);
+  if(name === 'home') updateProfileWidgets();
 }
 function ensureView(name){ if(app.view !== name) showView(name); }
 
+var toastQueue = [], toastActive = false;
 function toast(text){
   if(!E.toast) return;
-  E.toast.textContent = text;
+  toastQueue.push(String(text));
+  if(!toastActive) showNextToast();
+}
+function showNextToast(){
+  if(!E.toast) return;
+  if(!toastQueue.length){ toastActive = false; E.toast.classList.remove('is-on'); return; }
+  toastActive = true;
+  E.toast.textContent = toastQueue.shift();
   E.toast.classList.add('is-on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ E.toast.classList.remove('is-on'); }, 2600);
+  toastTimer = setTimeout(function(){
+    E.toast.classList.remove('is-on');
+    setTimeout(function(){ if(toastActive && !E.toast.classList.contains('is-on')) showNextToast(); }, 180);
+  }, 2600);
 }
 function fallbackCopy(text){
   var ta = document.createElement('textarea');
@@ -1080,6 +1241,23 @@ function isOnline(p){
   if(p.id === me.id) return true;
   return !!p.lastSeen && (Date.now() - p.lastSeen < 13000);
 }
+function clampInt(v, min, max, def){
+  v = parseInt(v, 10);
+  if(!isFinite(v)) return def;
+  return Math.max(min, Math.min(max, v));
+}
+function cleanProfileTitle(t){
+  t = String(t == null ? '' : t).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  return t || 'Новичок';
+}
+function applyProfileFields(p, msg){
+  var lvl = clampInt(msg.lvl, 1, 99, 1);
+  var title = cleanProfileTitle(msg.title);
+  var badges = clampInt(msg.badges, 0, 99, 0);
+  var changed = (p.lvl !== lvl) || (p.title !== title) || (p.badges !== badges);
+  p.lvl = lvl; p.title = title; p.badges = badges;
+  return changed;
+}
 function nameOf(id){
   var st = app.roomState;
   if(!st) return '—';
@@ -1088,16 +1266,16 @@ function nameOf(id){
 }
 function updateConn(){
   if(!E.connStatus) return;
-  var on = false, text = 'подключение…', title = '';
+  var on = false, text = 'связь…', title = '';
   if(app.mode === 'host'){
     var n = 0;
     app.hostClients.forEach(function(c){ if(c.connected) n++; });
     on = n > 0;
-    text = on ? 'онлайн' : 'подключение…';
+    text = on ? 'онлайн' : 'связь…';
     title = 'Серверов на связи: ' + n;
   } else if(app.mode === 'guest'){
     on = !!(app.activeClient && app.activeClient.connected);
-    text = on ? 'онлайн' : 'подключение…';
+    text = on ? 'онлайн' : 'связь…';
     title = app.brokerName ? ('Сервер: ' + app.brokerName) : '';
   }
   E.connStatus.classList.toggle('is-on', on);
@@ -1131,8 +1309,10 @@ function resetToHome(){
   app.lastHelloAt = 0; app.lastBeatAt = 0; app.lastStatePublish = 0; app.secret = null; app.endsLocal = 0;
   app.endsRound = -1; app.nextLocal = 0; app.warnedAt = 0; app.endedWord = null; app.lastRoundReason = null;
   app.notice = null; app.fatalShown = false; app.viewState = null;
+  app.knownRound = -1; app.awardedRound = -1;
   app.draw.active = false; app.draw.prev = null; app.draw.buf = []; app.draw.lastSent = null;
   closeFatal();
+  if(E.profileModal){ E.profileModal.hidden = true; document.body.classList.remove('modal-open'); }
   if(E.roundOver) E.roundOver.hidden = true;
   if(E.chat) { E.chat.textContent = ''; }
   setBusy(false);
@@ -1147,10 +1327,12 @@ function createRoom(){
   if(app.mode !== 'home') return;
   var nick = getNick(); if(!nick) return;
   me.name = nick; lsSet('klk_nick', nick);
+  app.difficulty = app.prefDifficulty;
   app.mode = 'host'; app.role = 'host'; app.code = genCode(); app.tp = topicsFor(app.code);
   app.phase = 'lobby'; app.round = 0; app.drawerId = null; app.word = null; app.lastWord = null; app.pool = null; app.poolPos = 0;
   app.winner = null; app.ops = []; app.chat = []; app.seen = {}; app.seenOrder = [];
-  app.players = [{ id: me.id, name: nick, score: 0, lastSeen: Date.now() }];
+  var hostProfile = profilePublic();
+  app.players = [{ id: me.id, name: nick, score: 0, lastSeen: Date.now(), lvl: hostProfile.level, title: hostProfile.title, badges: hostProfile.badges }];
   app.seenRound = -1; app.syncedRound = -1; app.joined = true; app.roomShown = false; app.notice = null;
   app.endedWord = null; app.lastRoundReason = null; app.roomState = null; app.lastStatePublish = 0;
   app.lastStateAt = Date.now(); app.fatalShown = false; app.secret = null;
@@ -1201,18 +1383,22 @@ function hostPublishState(){
 function hostBuildState(){
   var now = Date.now();
   var players = app.players.map(function(p){
-    return { id: p.id, name: p.name, score: p.score, online: isOnline(p) };
+    return { id: p.id, name: p.name, score: p.score, online: isOnline(p),
+      lvl: p.lvl || 1, title: p.title || 'Новичок', badges: p.badges || 0 };
   });
-  var st = { v: 1, room: app.code, hostId: me.id, ts: now, phase: app.phase, round: app.round || 0, players: players };
+  var st = { v: 1, room: app.code, hostId: me.id, ts: now, phase: app.phase, round: app.round || 0,
+    difficulty: (app.difficulty | 0), players: players };
   if(app.phase === 'drawing'){
     st.drawerId = app.drawerId;
     st.category = app.word ? app.word.c : '';
     st.wordLen = app.word ? app.word.w.length : 0;
+    st.wordDifficulty = app.word ? app.word.d : 2;
     st.endsIn = Math.max(0, (app.roundEndsAt || now) - now);
   } else if(app.phase === 'roundEnd'){
     st.drawerId = app.drawerId;
     st.category = app.word ? app.word.c : '';
     st.wordLen = app.word ? app.word.w.length : 0;
+    st.wordDifficulty = app.word ? app.word.d : 2;
     st.winner = app.winner || null;
     st.word = app.endedWord || '';
     st.reason = app.lastRoundReason || null;
@@ -1237,11 +1423,18 @@ function hostSys(text){
   addSys(String(text));
   hostSendStream({ k: 'sys', mid: uid(), text: String(text) });
 }
+function hostBuildPool(){
+  var diff = app.difficulty | 0;
+  var list = WORDS.filter(function(x){ return diff === 0 || x.d === diff; });
+  if(!list.length) list = WORDS.slice();
+  app.pool = shuffle(list);
+  app.poolPos = 0;
+}
 function hostPickWord(){
-  if(!app.pool || !app.pool.length || app.poolPos >= app.pool.length){ app.pool = shuffle(WORDS); app.poolPos = 0; }
+  if(!app.pool || !app.pool.length || app.poolPos >= app.pool.length) hostBuildPool();
   var w = app.pool[app.poolPos++];
   if(app.pool.length > 1 && w.w === app.lastWord){
-    if(app.poolPos >= app.pool.length){ app.pool = shuffle(WORDS); app.poolPos = 0; }
+    if(app.poolPos >= app.pool.length) hostBuildPool();
     w = app.pool[app.poolPos++];
   }
   app.lastWord = w.w;
@@ -1291,7 +1484,7 @@ function hostEndRound(winnerId, reason){
   app.winner = null;
   if(winnerId){
     var w = findPlayer(winnerId);
-    if(w){ w.score += 1; app.winner = { id: w.id, name: w.name }; }
+    if(w){ w.score += 1; app.winner = { id: w.id, name: w.name, timeMs: Math.max(0, now - (app.roundStartAt || now)) }; }
     var d = findPlayer(app.drawerId);
     if(d) d.score += 1;
   }
@@ -1333,15 +1526,23 @@ function hostOnInbox(text){
           hostSendStream({ k: 'reject', to: msg.f, reason: 'Комната заполнена: максимум ' + MAX_PLAYERS + ' ' + plural(MAX_PLAYERS, ['игрок', 'игрока', 'игроков']) + '.' });
           return;
         }
-        app.players.push({ id: msg.f, name: name, score: 0, lastSeen: Date.now() });
+        var np = { id: msg.f, name: name, score: 0, lastSeen: Date.now(), lvl: 1, title: 'Новичок', badges: 0 };
+        applyProfileFields(np, msg);
+        app.players.push(np);
         hostSys(name + ' в игре');
         hostPublishState();
       } else {
         var changed = false;
         if(p.name !== name){ p.name = name; changed = true; }
+        if(applyProfileFields(p, msg)) changed = true;
         p.lastSeen = Date.now();
         if(changed) hostPublishState();
       }
+      break;
+    }
+    case 'profile': {
+      var pp = findPlayer(msg.f);
+      if(pp && applyProfileFields(pp, msg)) hostPublishState();
       break;
     }
     case 'beat': {
@@ -1491,7 +1692,8 @@ function sendInbox(obj){
 }
 function sendHello(){
   if(app.mode !== 'guest') return;
-  sendInbox({ k: 'hello', f: me.id, n: me.name });
+  var pi = profilePublic();
+  sendInbox({ k: 'hello', f: me.id, n: me.name, lvl: pi.level, title: pi.title, badges: pi.badges });
 }
 function onGuestReconnect(){
   if(app.mode !== 'guest') return;
@@ -1568,6 +1770,290 @@ function onGuessSubmit(e){
   }
 }
 
+/* ── профиль: уровни, звания, достижения ────────────── */
+var PROFILE_KEY = 'klk_profile_v1';
+var ACHIEVEMENTS = [
+  { id: 'first_draw', icon: '🖍️', name: 'Первый штрих', desc: 'Нарисуй своё первое слово.' },
+  { id: 'first_guess', icon: '🎯', name: 'Первое слово', desc: 'Угадай слово первым.' },
+  { id: 'fast_guess', icon: '⚡', name: 'Молния', desc: 'Угадай слово быстрее чем за 20 секунд.' },
+  { id: 'hard_guess', icon: '🔥', name: 'Сложный характер', desc: 'Угадай слово сложного уровня.' },
+  { id: 'draw_master', icon: '🎨', name: 'Художник-профи', desc: 'Три твоих рисунка угадали.' },
+  { id: 'guesser_5', icon: '🧠', name: 'Пять в точку', desc: 'Угадай пять слов за всё время.' },
+  { id: 'streak_3', icon: '🚀', name: 'На волне', desc: 'Угадай три раунда подряд.' },
+  { id: 'veteran', icon: '🏛️', name: 'Ветеран стола', desc: 'Отыграй 10 раундов.' },
+  { id: 'boss', icon: '👑', name: 'Гроза стола', desc: 'Набери 5 очков за одну игру.' },
+  { id: 'all_diffs', icon: '🌈', name: 'Мастер микса', desc: 'Сыграй раунды на всех трёх сложностях.' }
+];
+var TITLES = [
+  { min: 1, max: 2, name: 'Новичок' },
+  { min: 3, max: 4, name: 'Ученик' },
+  { min: 5, max: 6, name: 'Художник' },
+  { min: 7, max: 8, name: 'Мастер кисти' },
+  { min: 9, max: 10, name: 'Гуру каракулей' },
+  { min: 11, max: Infinity, name: 'Легенда холста' }
+];
+
+function defaultProfile(){
+  return {
+    xp: 0,
+    stats: { guesses: 0, draws: 0, drawHits: 0, rounds: 0, streak: 0, bestStreak: 0, fastestMs: 0, hardGuesses: 0, diffMask: 0 },
+    ach: {}
+  };
+}
+function loadProfile(){
+  var raw = parseJson(lsGet(PROFILE_KEY) || 'null');
+  var p = (raw && typeof raw === 'object') ? raw : {};
+  var d = defaultProfile();
+  p.xp = Math.max(0, parseInt(p.xp, 10) || 0);
+  p.stats = (p.stats && typeof p.stats === 'object') ? p.stats : {};
+  Object.keys(d.stats).forEach(function(k){ p.stats[k] = Math.max(0, Number(p.stats[k]) || 0); });
+  p.ach = (p.ach && typeof p.ach === 'object') ? p.ach : {};
+  return p;
+}
+function saveProfile(){ lsSet(PROFILE_KEY, JSON.stringify(profile)); }
+var profile = loadProfile();
+
+function achById(id){
+  for(var i = 0; i < ACHIEVEMENTS.length; i++) if(ACHIEVEMENTS[i].id === id) return ACHIEVEMENTS[i];
+  return null;
+}
+function xpForLevel(n){ return n <= 1 ? 0 : 15 * (n - 1) * (n + 2); }
+function levelForXp(xp){
+  var l = 1;
+  while(l < 99 && xp >= xpForLevel(l + 1)) l++;
+  return l;
+}
+function titleForLevel(level){
+  for(var i = 0; i < TITLES.length; i++){
+    if(level >= TITLES[i].min && level <= TITLES[i].max) return TITLES[i].name;
+  }
+  return TITLES[TITLES.length - 1].name;
+}
+function profileInfo(){
+  var xp = Math.max(0, profile.xp || 0);
+  var level = levelForXp(xp);
+  var floor = xpForLevel(level), next = xpForLevel(level + 1);
+  var badges = 0;
+  ACHIEVEMENTS.forEach(function(a){ if(profile.ach[a.id]) badges++; });
+  return {
+    level: level, title: titleForLevel(level), xp: xp, floor: floor, next: next,
+    progress: next > floor ? Math.min(1, Math.max(0, (xp - floor) / (next - floor))) : 0,
+    badges: badges
+  };
+}
+function profilePublic(){
+  var i = profileInfo();
+  return { level: i.level, title: i.title, badges: i.badges };
+}
+
+function updateProfileWidgets(){
+  var info = profileInfo();
+  if(E.profileStripLvl) E.profileStripLvl.textContent = String(info.level);
+  if(E.profileStripTitle) E.profileStripTitle.textContent = 'Ур. ' + info.level + ' · ' + info.title;
+  if(E.profileStripSub) E.profileStripSub.textContent = info.xp + ' XP · достижений ' + info.badges + ' из ' + ACHIEVEMENTS.length;
+  if(E.profileModal && !E.profileModal.hidden) renderProfileModal();
+}
+
+function renderProfileModal(){
+  var info = profileInfo();
+  E.profModalLvl.textContent = String(info.level);
+  E.profModalTitle.textContent = info.title;
+  E.profModalXp.textContent = info.xp + ' XP';
+  E.profModalBar.style.width = Math.round(info.progress * 100) + '%';
+  E.profModalNext.textContent = info.level >= 99
+    ? 'Максимальный уровень'
+    : ('До уровня ' + (info.level + 1) + ' — ' + Math.max(0, info.next - info.xp) + ' XP');
+
+  E.profStats.textContent = '';
+  var rows = [
+    ['угадано слов', profile.stats.guesses || 0],
+    ['нарисовано слов', profile.stats.draws || 0],
+    ['рисунков угадали', profile.stats.drawHits || 0],
+    ['раундов сыграно', profile.stats.rounds || 0],
+    ['лучшая серия', profile.stats.bestStreak || 0],
+    ['лучшее время', profile.stats.fastestMs ? (Math.max(1, Math.round(profile.stats.fastestMs / 1000)) + ' с') : '—']
+  ];
+  rows.forEach(function(row){
+    var d = el('div', 'pstat');
+    d.appendChild(el('b', '', String(row[1])));
+    d.appendChild(el('span', '', row[0]));
+    E.profStats.appendChild(d);
+  });
+
+  E.profTitles.textContent = '';
+  TITLES.forEach(function(t){
+    var li = el('li', (info.level >= t.min && info.level <= t.max) ? 'is-now' : '');
+    li.appendChild(el('span', 'titlelist__name', t.name));
+    li.appendChild(el('span', 'titlelist__range', t.max === Infinity ? (t.min + '+ ур.') : (t.min + '–' + t.max + ' ур.')));
+    E.profTitles.appendChild(li);
+  });
+
+  E.profAchList.textContent = '';
+  var count = 0;
+  ACHIEVEMENTS.forEach(function(a){
+    var on = !!profile.ach[a.id];
+    if(on) count++;
+    var d = el('div', 'ach ' + (on ? 'is-on' : 'is-off'));
+    d.appendChild(el('span', 'ach__ico', a.icon));
+    var body = el('div', 'ach__body');
+    body.appendChild(el('p', 'ach__name', a.name));
+    body.appendChild(el('p', 'ach__desc', a.desc));
+    d.appendChild(body);
+    E.profAchList.appendChild(d);
+  });
+  E.profAchCount.textContent = 'открыто ' + count + ' из ' + ACHIEVEMENTS.length;
+}
+
+function openProfile(){
+  if(!E.profileModal) return;
+  renderProfileModal();
+  E.profileModal.hidden = false;
+  document.body.classList.add('modal-open');
+  if(E.profileCloseBtn) E.profileCloseBtn.focus({ preventScroll: true });
+}
+function closeProfile(){
+  if(!E.profileModal) return;
+  E.profileModal.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+function awardRound(st){
+  var diff = (st.wordDifficulty >= 1 && st.wordDifficulty <= 3) ? st.wordDifficulty : 2;
+  var winner = st.winner || null;
+  var iWon = !!(winner && winner.id === me.id);
+  var iDrew = st.drawerId === me.id;
+  var stats = profile.stats;
+  stats.rounds = (stats.rounds || 0) + 1;
+  stats.diffMask = (stats.diffMask || 0) | (1 << diff);
+
+  var xpGain = 0;
+  if(iWon){
+    stats.guesses = (stats.guesses || 0) + 1;
+    if(diff === 3) stats.hardGuesses = (stats.hardGuesses || 0) + 1;
+    xpGain += [0, 10, 15, 20][diff] || 10;
+    if(winner.timeMs != null && isFinite(winner.timeMs)){
+      if(!stats.fastestMs || winner.timeMs < stats.fastestMs) stats.fastestMs = winner.timeMs;
+    }
+    stats.streak = (stats.streak || 0) + 1;
+    if(stats.streak > (stats.bestStreak || 0)) stats.bestStreak = stats.streak;
+  } else if(!iDrew){
+    stats.streak = 0;
+  }
+  if(iDrew){
+    stats.draws = (stats.draws || 0) + 1;
+    if(winner){
+      stats.drawHits = (stats.drawHits || 0) + 1;
+      xpGain += [0, 5, 7, 10][diff] || 5;
+    } else {
+      xpGain += 2;
+    }
+  }
+
+  var newAch = [];
+  function unlock(id){
+    if(!profile.ach[id]){ profile.ach[id] = 1; newAch.push(id); }
+  }
+  if(stats.draws >= 1) unlock('first_draw');
+  if(stats.guesses >= 1) unlock('first_guess');
+  if(stats.fastestMs && stats.fastestMs <= 20000) unlock('fast_guess');
+  if(stats.hardGuesses >= 1) unlock('hard_guess');
+  if(stats.drawHits >= 3) unlock('draw_master');
+  if(stats.guesses >= 5) unlock('guesser_5');
+  if(stats.bestStreak >= 3) unlock('streak_3');
+  if(stats.rounds >= 10) unlock('veteran');
+  var myScore = 0;
+  if(st.players){
+    for(var i = 0; i < st.players.length; i++) if(st.players[i].id === me.id) myScore = st.players[i].score || 0;
+  }
+  if(myScore >= 5) unlock('boss');
+  if((stats.diffMask & 2) && (stats.diffMask & 4) && (stats.diffMask & 8)) unlock('all_diffs');
+
+  var beforeLevel = levelForXp(profile.xp || 0);
+  profile.xp = Math.max(0, (profile.xp || 0) + xpGain);
+  var afterLevel = levelForXp(profile.xp);
+
+  saveProfile();
+  updateProfileWidgets();
+
+  newAch.forEach(function(id){
+    var a = achById(id);
+    toast('🏅 Достижение: «' + (a ? a.name : id) + '»');
+  });
+  if(afterLevel > beforeLevel){
+    toast('⬆ Уровень ' + afterLevel + '! Звание: «' + titleForLevel(afterLevel) + '»');
+  }
+  setTimeout(sendProfileUpdate, 0);
+}
+
+function maybeAwardRound(st){
+  if(!app.joined || !st || st.phase !== 'roundEnd') return;
+  if(app.awardedRound === st.round) return;
+  if(app.knownRound !== st.round) return;
+  app.awardedRound = st.round;
+  awardRound(st);
+}
+
+function sendProfileUpdate(){
+  var pi = profilePublic();
+  if(app.mode === 'host'){
+    var p = findPlayer(me.id);
+    if(p){
+      var changed = (p.lvl !== pi.level) || (p.title !== pi.title) || (p.badges !== pi.badges);
+      p.lvl = pi.level; p.title = pi.title; p.badges = pi.badges;
+      if(changed) hostPublishState();
+    }
+  } else if(app.mode === 'guest' && app.joined){
+    sendInbox({ k: 'profile', f: me.id, lvl: pi.level, title: pi.title, badges: pi.badges });
+  }
+  updateProfileWidgets();
+}
+
+/* ── сложность: выбор и отображение ─────────────────── */
+function buildDiffSeg(container, current, locked, onPick){
+  if(!container) return;
+  container.textContent = '';
+  container.classList.toggle('is-locked', !!locked);
+  DIFF_ORDER.forEach(function(d){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'segbtn' + (d === current ? ' is-on' : '');
+    b.disabled = !!locked;
+    b.setAttribute('aria-pressed', d === current ? 'true' : 'false');
+    b.appendChild(document.createTextNode(DIFFS[d].name));
+    b.appendChild(el('span', 'segbtn__dots', d === 0 ? '✦' : new Array(d + 1).join('•')));
+    b.addEventListener('click', function(){ if(!locked) onPick(d); });
+    container.appendChild(b);
+  });
+}
+function renderHomeDiff(){
+  if(!E.createDiffSeg) return;
+  buildDiffSeg(E.createDiffSeg, app.prefDifficulty, false, setPrefDifficulty);
+  if(E.createDiffHint){
+    E.createDiffHint.textContent = DIFFS[app.prefDifficulty].note + ' · поменять можно будет в лобби до старта.';
+  }
+}
+function setPrefDifficulty(d){
+  if(d < 0 || d > 3) return;
+  app.prefDifficulty = d;
+  lsSet('klk_diff', String(d));
+  renderHomeDiff();
+}
+function hostSetDifficulty(d){
+  if(app.mode !== 'host' || app.phase !== 'lobby') return;
+  if(d < 0 || d > 3 || app.difficulty === d) return;
+  app.difficulty = d; app.prefDifficulty = d;
+  lsSet('klk_diff', String(d));
+  app.pool = null; app.poolPos = 0; app.lastWord = null;
+  hostPublishState();
+  renderHomeDiff();
+}
+function renderLobbyDiff(st){
+  var d = (st.difficulty >= 0 && st.difficulty <= 3) ? st.difficulty : 2;
+  if(E.lobbyDiffHint){
+    E.lobbyDiffHint.textContent = DIFFS[d].note + (app.mode === 'host' ? ' · можно поменять до старта' : '');
+  }
+  buildDiffSeg(E.lobbyDiffOpts, d, app.mode !== 'host', hostSetDifficulty);
+}
 /* ── чат и общие элементы ────────────────────────────── */
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function el(tag, cls, text){
@@ -1626,12 +2112,16 @@ function handleState(st){
   app.roomState = st;
   app.lastStateAt = Date.now();
   app.hostId = st.hostId || app.hostId;
+  if(typeof st.difficulty === 'number') app.difficulty = st.difficulty;
+  if(E.barDiff && DIFFS[st.difficulty]) E.barDiff.textContent = '· ' + DIFFS[st.difficulty].name.toLowerCase();
   var prevPhase = prev ? prev.phase : null;
   var prevRound = prev ? prev.round : -1;
   var phase = st.phase, round = st.round || 0;
 
   if(phase === 'lobby'){
     app.seenRound = -1;
+    app.knownRound = -1;
+    app.awardedRound = -1;
     ensureView('room');
     renderLobby(st);
     updateTimerValue();
@@ -1664,12 +2154,14 @@ function handleState(st){
     if(app.endsRound !== round || !app.endsLocal || Math.abs(app.endsLocal - cand) > 1500){
       app.endsLocal = cand; app.endsRound = round;
     }
+    app.knownRound = round;
   } else if(phase === 'roundEnd'){
     var ncand = Date.now() + (st.nextIn || 0);
     if(!app.nextLocal || Math.abs(app.nextLocal - ncand) > 1200) app.nextLocal = ncand;
     if(prevPhase !== 'roundEnd' || prevRound !== round){
       app.nextLocal = ncand;
       showRoundOver(st);
+      maybeAwardRound(st);
     }
   }
 
@@ -1699,23 +2191,25 @@ function setRole(isDrawer, phase){
 function updateWordUI(){
   var st = app.roomState;
   if(!st || !E.wordDisplay) return;
+  var wd = (st.wordDifficulty >= 1 && st.wordDifficulty <= 3) ? st.wordDifficulty : 2;
+  var dWord = DIFFS[wd].word;
   if(st.phase === 'drawing'){
     if(st.drawerId === me.id){
       var w = null;
       if(app.mode === 'host') w = app.word ? app.word.w : null;
       else if(app.secret && app.secret.round === st.round) w = app.secret.word;
-      E.wordKicker.textContent = w ? ('твоё слово · ' + (st.category || 'слово')) : 'слово загружается…';
+      E.wordKicker.textContent = w ? ('твоё слово · ' + (st.category || 'слово') + ' · ' + dWord) : 'слово загружается…';
       E.wordDisplay.textContent = w || '···';
       E.wordDisplay.classList.add('word--own');
       E.wordDisplay.classList.toggle('word--many', !!w && w.length >= 8);
     } else {
-      E.wordKicker.textContent = (st.category || 'слово') + ' · ' + wordCountText(st.wordLen || 1);
+      E.wordKicker.textContent = (st.category || 'слово') + ' · ' + wordCountText(st.wordLen || 1) + ' · ' + dWord;
       E.wordDisplay.textContent = wordMask(st.wordLen || 1);
       E.wordDisplay.classList.remove('word--own');
       E.wordDisplay.classList.toggle('word--many', (st.wordLen || 0) >= 8);
     }
   } else if(st.phase === 'roundEnd'){
-    E.wordKicker.textContent = 'слово было · ' + (st.category || '');
+    E.wordKicker.textContent = 'слово было · ' + (st.category || '') + ' · ' + dWord;
     E.wordDisplay.textContent = st.word || '—';
     E.wordDisplay.classList.remove('word--own');
     E.wordDisplay.classList.toggle('word--many', (st.word || '').length >= 8);
@@ -1818,12 +2312,17 @@ function renderLobby(st){
     var av = el('span', 'avatar', initialOf(p.name));
     av.style.background = colorFor(p.id);
     card.appendChild(av);
-    card.appendChild(el('span', '', p.name));
+    var main = el('span', 'pcard__main');
+    main.appendChild(el('span', 'pcard__name', p.name));
+    main.appendChild(el('span', 'pcard__sub', 'Ур. ' + (p.lvl || 1) + ' · ' + (p.title || 'Новичок')));
+    card.appendChild(main);
     if(p.id === st.hostId) card.appendChild(el('span', 'ptag', 'ведущий'));
     if(p.id === me.id) card.appendChild(el('span', 'ptag', 'ты'));
+    if(p.badges) card.appendChild(el('span', 'ptag ptag--badges', '🏅 ' + p.badges));
     box.appendChild(card);
   });
   E.lobbyHostName.textContent = nameOf(st.hostId);
+  renderLobbyDiff(st);
   var isHost = app.mode === 'host';
   E.startBtn.hidden = !isHost;
   E.waitHost.hidden = isHost;
@@ -1851,7 +2350,10 @@ function renderScores(st){
     var av = el('span', 'avatar', initialOf(p.name));
     av.style.background = colorFor(p.id);
     row.appendChild(av);
-    row.appendChild(el('span', 'score-row__name', p.name));
+    var who = el('span', 'score-row__who');
+    who.appendChild(el('span', 'score-row__name', p.name));
+    who.appendChild(el('span', 'score-row__lvl', 'Ур. ' + (p.lvl || 1) + ' · ' + (p.title || 'Новичок')));
+    row.appendChild(who);
     if(st.phase === 'drawing' && p.id === st.drawerId) row.appendChild(el('span', 'score-row__tag', 'рисует'));
     if(p.id === st.hostId) row.appendChild(el('span', 'score-row__tag', 'ведущий'));
     row.appendChild(el('span', 'score-row__pts', String(p.score || 0)));
@@ -2127,6 +2629,13 @@ function bindEvents(){
     }
   });
   E.fatalBtn.addEventListener('click', function(){ resetToHome(); });
+  E.profileOpenBtn.addEventListener('click', openProfile);
+  E.profileBtn.addEventListener('click', openProfile);
+  E.profileCloseBtn.addEventListener('click', closeProfile);
+  E.profileModal.addEventListener('click', function(e){ if(e.target === E.profileModal) closeProfile(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && E.profileModal && !E.profileModal.hidden) closeProfile();
+  });
   E.canvas.addEventListener('pointerdown', onPointerDown);
   E.canvas.addEventListener('pointermove', onPointerMove);
   E.canvas.addEventListener('pointerup', endPointer);
@@ -2198,6 +2707,27 @@ function init(){
   E.fatalText = $('#fatalText');
   E.fatalBtn = $('#fatalBtn');
   E.toast = $('#toast');
+  E.barDiff = $('#barDiff');
+  E.createDiffSeg = $('#createDiffSeg');
+  E.createDiffHint = $('#createDiffHint');
+  E.lobbyDiffOpts = $('#lobbyDiffOpts');
+  E.lobbyDiffHint = $('#lobbyDiffHint');
+  E.profileStripLvl = $('#profileStripLvl');
+  E.profileStripTitle = $('#profileStripTitle');
+  E.profileStripSub = $('#profileStripSub');
+  E.profileOpenBtn = $('#profileOpenBtn');
+  E.profileBtn = $('#profileBtn');
+  E.profileModal = $('#profileModal');
+  E.profileCloseBtn = $('#profileCloseBtn');
+  E.profModalLvl = $('#profModalLvl');
+  E.profModalTitle = $('#profModalTitle');
+  E.profModalXp = $('#profModalXp');
+  E.profModalBar = $('#profModalBar');
+  E.profModalNext = $('#profModalNext');
+  E.profStats = $('#profStats');
+  E.profTitles = $('#profTitles');
+  E.profAchCount = $('#profAchCount');
+  E.profAchList = $('#profAchList');
 
   canvas = E.canvas;
   ctx = canvas.getContext('2d');
@@ -2210,8 +2740,14 @@ function init(){
     setEntryMsg('Комната ' + rp + ' уже подставлена. Введите имя и нажмите «Войти».', 'info');
   }
 
+  var sd = parseInt(lsGet('klk_diff'), 10);
+  if(sd >= 0 && sd <= 3) app.prefDifficulty = sd;
+  app.difficulty = app.prefDifficulty;
+
   buildPalette();
   bindEvents();
+  renderHomeDiff();
+  updateProfileWidgets();
   showView('home');
   updateConn();
   setInterval(tick, 250);
