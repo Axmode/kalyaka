@@ -187,7 +187,7 @@ input[type="text"]::placeholder{color:rgba(22,19,15,.45);font-weight:500}
 .roster__head h3{font-family:var(--font-d);font-weight:900;font-size:15px;text-transform:uppercase;margin:0}
 .count-tag{font-family:var(--font-d);font-weight:700;font-size:11px;border:2px solid var(--ink);border-radius:99px;padding:4px 10px;background:var(--paper)}
 .roster__grid{display:flex;flex-wrap:wrap;gap:10px;min-height:44px}
-.pcard{display:flex;align-items:center;gap:9px;border:2.5px solid var(--ink);border-radius:99px;background:var(--paper);padding:5px 14px 5px 6px;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:15.5px;animation:popIn .25s both}
+.pcard{display:flex;align-items:center;gap:9px;border:2.5px solid var(--ink);border-radius:99px;background:var(--paper);padding:5px 14px 5px 6px;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:15.5px}
 .pcard.is-me{background:var(--yellow)}
 .pcard.is-off{opacity:.45}
 .avatar{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--font-d);font-weight:700;font-size:12px;color:#fff}
@@ -1807,9 +1807,9 @@ var BRUSH_SIZES = BRUSH_WIDTHS;
 var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 var DIFFS = [
   { name: 'Микс', word: 'любое', note: 'слова всех уровней' },
-  { name: 'Лёгкий', word: 'лёгкое', note: 'короткие слова — 3–5 букв' },
-  { name: 'Средний', word: 'среднее', note: 'слова из 6–8 букв' },
-  { name: 'Сложный', word: 'сложное', note: 'длинные слова — 9+ букв' }
+  { name: 'Лёгкий', word: 'лёгкое', note: 'простые и узнаваемые предметы' },
+  { name: 'Средний', word: 'среднее', note: 'нужно добавить пару деталей' },
+  { name: 'Сложный', word: 'сложное', note: 'сложные сцены, профессии и существа' }
 ];
 var DIFF_ORDER = [1, 2, 3, 0];
 var THEMES = [
@@ -2803,10 +2803,16 @@ function hostSetDifficulty(d){
 }
 function renderLobbyDiff(st){
   var d = (st.difficulty >= 0 && st.difficulty <= 3) ? st.difficulty : 2;
+  var locked = app.mode !== 'host';
   if(E.lobbyDiffHint){
-    E.lobbyDiffHint.textContent = DIFFS[d].note + (app.mode === 'host' ? ' · можно поменять до старта' : '');
+    var hint = DIFFS[d].note + (locked ? '' : ' · можно поменять до старта');
+    if(E.lobbyDiffHint.textContent !== hint) E.lobbyDiffHint.textContent = hint;
   }
-  buildDiffSeg(E.lobbyDiffOpts, d, app.mode !== 'host', hostSetDifficulty);
+  var sig = d + '|' + (locked ? '1' : '0');
+  if(E.lobbyDiffOpts && E.lobbyDiffOpts.dataset.sig !== sig){
+    E.lobbyDiffOpts.dataset.sig = sig;
+    buildDiffSeg(E.lobbyDiffOpts, d, locked, hostSetDifficulty);
+  }
 }
 /* ── темы слов ───────────────────────────────────────── */
 function themeById(id){
@@ -2860,10 +2866,21 @@ function hostSetTheme(id){
 }
 function renderLobbyTheme(st){
   var cur = (st.theme && themeById(st.theme)) ? st.theme : 'all';
-  buildThemeSelect(E.lobbyThemeSelect, cur, app.mode !== 'host', hostSetTheme);
+  var locked = app.mode !== 'host';
+  if(E.lobbyThemeSelect){
+    if(!E.lobbyThemeSelect.dataset.built){
+      buildThemeSelect(E.lobbyThemeSelect, cur, locked, hostSetTheme);
+      E.lobbyThemeSelect.dataset.built = '1';
+    } else {
+      if(E.lobbyThemeSelect.value !== cur) E.lobbyThemeSelect.value = cur;
+      E.lobbyThemeSelect.disabled = locked;
+      E.lobbyThemeSelect.onchange = function(){ if(!locked) hostSetTheme(E.lobbyThemeSelect.value); };
+    }
+  }
   if(E.lobbyThemeHint){
     var t = themeById(cur);
-    E.lobbyThemeHint.textContent = t.hint + (app.mode === 'host' ? ' · можно поменять до старта' : '');
+    var hint = t.hint + (locked ? '' : ' · можно поменять до старта');
+    if(E.lobbyThemeHint.textContent !== hint) E.lobbyThemeHint.textContent = hint;
   }
 }
 /* ── чат и общие элементы ────────────────────────────── */
@@ -3134,23 +3151,29 @@ function renderLobby(st){
   }
   E.lobbyCount.textContent = st.players.length + ' / ' + MAX_PLAYERS;
   var box = E.lobbyPlayers;
-  box.textContent = '';
   var onlineCount = 0;
-  st.players.forEach(function(p){
-    if(p.online !== false) onlineCount++;
-    var card = el('div', 'pcard' + (p.id === me.id ? ' is-me' : '') + (p.online === false ? ' is-off' : ''));
-    var av = el('span', 'avatar', initialOf(p.name));
-    av.style.background = colorFor(p.id);
-    card.appendChild(av);
-    var main = el('span', 'pcard__main');
-    main.appendChild(el('span', 'pcard__name', p.name));
-    main.appendChild(el('span', 'pcard__sub', 'Ур. ' + (p.lvl || 1) + ' · ' + (p.title || 'Новичок')));
-    card.appendChild(main);
-    if(p.id === st.hostId) card.appendChild(el('span', 'ptag', 'ведущий'));
-    if(p.id === me.id) card.appendChild(el('span', 'ptag', 'ты'));
-    if(p.badges) card.appendChild(el('span', 'ptag ptag--badges', '🏅 ' + p.badges));
-    box.appendChild(card);
-  });
+  st.players.forEach(function(p){ if(p.online !== false) onlineCount++; });
+  var rosterSig = JSON.stringify([st.hostId, me.id, st.players.map(function(p){
+    return [p.id, p.name, p.lvl || 1, p.title || '', p.badges || 0, p.online !== false];
+  })]);
+  if(box.dataset.sig !== rosterSig){
+    box.dataset.sig = rosterSig;
+    box.textContent = '';
+    st.players.forEach(function(p){
+      var card = el('div', 'pcard' + (p.id === me.id ? ' is-me' : '') + (p.online === false ? ' is-off' : ''));
+      var av = el('span', 'avatar', initialOf(p.name));
+      av.style.background = colorFor(p.id);
+      card.appendChild(av);
+      var main = el('span', 'pcard__main');
+      main.appendChild(el('span', 'pcard__name', p.name));
+      main.appendChild(el('span', 'pcard__sub', 'Ур. ' + (p.lvl || 1) + ' · ' + (p.title || 'Новичок')));
+      card.appendChild(main);
+      if(p.id === st.hostId) card.appendChild(el('span', 'ptag', 'ведущий'));
+      if(p.id === me.id) card.appendChild(el('span', 'ptag', 'ты'));
+      if(p.badges) card.appendChild(el('span', 'ptag ptag--badges', '🏅 ' + p.badges));
+      box.appendChild(card);
+    });
+  }
   E.lobbyHostName.textContent = nameOf(st.hostId);
   renderLobbyDiff(st);
   renderLobbyTheme(st);
@@ -3171,9 +3194,15 @@ function renderLobby(st){
 
 function renderScores(st){
   var list = E.scoreList;
-  list.textContent = '';
   var arr = st.players.slice();
   arr.sort(function(a, b){ return (b.score || 0) - (a.score || 0); });
+  var sig = JSON.stringify([st.phase, st.drawerId || '', st.hostId, me.id, arr.map(function(p){
+    return [p.id, p.name, p.score || 0, p.lvl || 1, p.title || '', p.online !== false,
+      (st.phase === 'drawing' && p.id === st.drawerId)];
+  })]);
+  if(list.dataset.sig === sig) return;
+  list.dataset.sig = sig;
+  list.textContent = '';
   arr.forEach(function(p){
     var cls = 'score-row' + (p.id === me.id ? ' is-me' : '') + (p.online === false ? ' is-off' : '') +
       ((st.phase === 'drawing' && p.id === st.drawerId) ? ' is-drawer' : '');
@@ -4032,26 +4061,3 @@ else init();
 </script>
 </body>
 </html>
-
-<script>
-(function(){
-  var map = [
-    ['короткие слова — 3–5 букв', 'простые и узнаваемые предметы'],
-    ['слова из 6–8 букв', 'нужно добавить пару деталей'],
-    ['длинные слова — 9+ букв', 'сложные сцены, профессии и существа']
-  ];
-  function fix(){
-    ['createDiffHint', 'lobbyDiffHint'].forEach(function(id){
-      var el = document.getElementById(id);
-      if(!el) return;
-      var t = el.textContent, changed = false;
-      map.forEach(function(m){
-        if(t.indexOf(m[0]) >= 0){ t = t.split(m[0]).join(m[1]); changed = true; }
-      });
-      if(changed) el.textContent = t;
-    });
-  }
-  fix();
-  setInterval(fix, 1000);
-})();
-</script>
