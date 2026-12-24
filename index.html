@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4EBDC">
+<meta name="theme-color" content="#07050B">
+<meta name="color-scheme" content="dark">
 <title>КАРАКУЛИ — рисовать и угадывать онлайн</title>
 <meta name="description" content="Онлайн-игра для компании до 8 человек: один рисует слово на общем холсте, остальные угадывают в чате. Кто первый угадал — получает очко, и все переходят к следующему слову.">
 <meta property="og:type" content="website">
@@ -511,10 +512,419 @@ body.modal-open{overflow:hidden}
   .bgsw__name{font-size:9px}
   .theme-select{max-width:none}
 }
+/* ═══════════════════════════════════════════════════════════
+   DARK ANGEL · тёмная зимняя ночь
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --paper:#07050B;
+  --paper-2:#100C17;
+  --ink:#0A0710;
+  --muted:#C3B2C4;
+  --red:#E23A2E;
+  --blue:#91A4FF;
+  --yellow:#F2C45A;
+  --green:#59C98A;
+  --pink:#E27C99;
+  --text:#F4E8D7;
+  --line:rgba(244,232,215,.14);
+  --line-2:rgba(244,232,215,.28);
+  --crimson:#7A1020;
+  --panel:linear-gradient(155deg,rgba(25,18,33,.96),rgba(10,8,14,.98));
+}
+html{color-scheme:dark}
+body{
+  background:
+    radial-gradient(1200px 760px at 84% -8%,rgba(124,143,255,.16),transparent 62%),
+    radial-gradient(900px 700px at 4% 35%,rgba(226,58,46,.12),transparent 66%),
+    radial-gradient(900px 600px at 50% 110%,rgba(122,16,32,.30),transparent 70%),
+    linear-gradient(180deg,#07050B 0%,#0B0710 42%,#06040A 100%);
+  color:var(--text);
+}
+body::before{
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.13) 0 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(242,196,90,.18) 0 1px,transparent 1.6px);
+  background-size:47px 53px,89px 97px;background-position:0 0,23px 31px;opacity:.55;
+}
+::selection{background:var(--red);color:var(--text)}
+.grain{opacity:.13;mix-blend-mode:screen}
+
+/* ── ночное небо, луна, крылья, снег, угли ─────────────── */
+.night{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.night__glow{
+  position:absolute;inset:-15%;
+  background:
+    radial-gradient(44% 38% at 78% 7%,rgba(124,143,255,.20),transparent 70%),
+    radial-gradient(40% 45% at 12% 64%,rgba(226,58,46,.14),transparent 72%),
+    radial-gradient(70% 55% at 50% 112%,rgba(122,16,32,.42),transparent 72%);
+  filter:blur(12px);
+}
+.night__stars{
+  position:absolute;inset:0;opacity:.55;background-repeat:no-repeat;
+  background-image:
+    radial-gradient(circle at 8% 12%,rgba(255,255,255,.9) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 18% 34%,rgba(255,255,255,.55) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 31% 8%,rgba(255,238,197,.8) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 42% 25%,rgba(255,255,255,.45) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 57% 11%,rgba(255,255,255,.75) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 67% 36%,rgba(255,238,197,.6) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 79% 18%,rgba(255,255,255,.35) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 91% 43%,rgba(255,255,255,.6) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 5% 58%,rgba(255,255,255,.35) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 49% 63%,rgba(255,238,197,.35) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 87% 71%,rgba(255,255,255,.3) 0 1px,transparent 1.5px);
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.35}to{opacity:.62}}
+.night__moon{
+  position:absolute;top:clamp(34px,5.5vw,76px);right:clamp(20px,7vw,116px);
+  width:clamp(92px,12vw,178px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 30%,#fff9e9 0 10%,#e2dccd 26%,#b8b6c3 52%,#747994 78%,#3e4261 100%);
+  box-shadow:0 0 26px rgba(243,232,214,.38),0 0 90px rgba(124,143,255,.22),0 0 160px rgba(124,143,255,.12);
+  opacity:.88;
+}
+.night__moon::before{
+  content:"";position:absolute;top:22%;left:28%;width:17%;height:17%;border-radius:50%;
+  background:rgba(26,20,38,.20);
+  box-shadow:32px 20px 0 -2px rgba(26,20,38,.18),-14px 34px 0 -4px rgba(26,20,38,.15),26px -8px 0 -5px rgba(255,255,255,.12);
+}
+.night__wings{
+  position:absolute;left:50%;top:-130px;width:min(1480px,128vw);height:auto;
+  transform:translateX(-50%);opacity:.72;filter:drop-shadow(0 34px 80px rgba(0,0,0,.65));
+}
+.night__snow{
+  position:absolute;inset:-12% -6%;opacity:.46;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.85) 0 1.1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.55) 0 .9px,transparent 1.5px);
+  background-size:130px 180px,210px 260px;background-position:0 0,70px 40px;
+  animation:snowfall 36s linear infinite;
+}
+@keyframes snowfall{to{background-position:70px 1400px,-50px 1200px}}
+.night__embers{
+  position:absolute;inset:0;opacity:.6;
+  background:
+    radial-gradient(circle at 16% 84%,rgba(226,58,46,.22) 0 2px,transparent 5px),
+    radial-gradient(circle at 28% 72%,rgba(242,196,90,.22) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 74% 88%,rgba(226,58,46,.24) 0 2px,transparent 6px),
+    radial-gradient(circle at 88% 64%,rgba(242,196,90,.18) 0 1.5px,transparent 4px),
+    radial-gradient(circle at 57% 92%,rgba(226,58,46,.16) 0 1.5px,transparent 5px);
+  animation:embers 11s ease-in-out infinite alternate;
+}
+@keyframes embers{from{transform:translateY(8px);opacity:.35}to{transform:translateY(-12px);opacity:.65}}
+
+/* ── новогодняя гирлянда ───────────────────────────────── */
+.xmas{position:relative;display:flex;justify-content:space-between;align-items:flex-start;height:38px;margin:0 auto 4px;padding:0 12px;max-width:1120px}
+.xmas::before{
+  content:"";position:absolute;left:0;right:0;top:3px;height:22px;
+  border-top:1.5px solid rgba(244,232,215,.26);border-radius:0 0 50% 50%/0 0 100% 100%;
+  box-shadow:0 -1px 10px rgba(242,196,90,.12);
+}
+.xmas i{
+  position:relative;z-index:1;display:block;width:8px;height:11px;flex:none;margin-top:12px;border-radius:50% 50% 45% 45%;
+  background:var(--bulb,var(--yellow));box-shadow:0 0 10px var(--bulb,var(--yellow)),0 0 26px var(--bulb,var(--yellow));
+  animation:bulb 3.2s ease-in-out infinite alternate;
+}
+.xmas i:nth-child(3n){--bulb:var(--red);margin-top:19px}
+.xmas i:nth-child(3n+1){--bulb:var(--yellow)}
+.xmas i:nth-child(3n+2){--bulb:#9FB4FF;margin-top:15px}
+.xmas i:nth-child(4n){animation-delay:-1.1s}
+.xmas i:nth-child(5n){animation-delay:-2.1s}
+@keyframes bulb{from{filter:brightness(.8);opacity:.75}to{filter:brightness(1.25);opacity:1}}
+
+/* ── общие элементы ───────────────────────────────────── */
+.kicker{color:var(--yellow);opacity:.85;letter-spacing:.18em}
+.event-tag{
+  display:inline-flex;align-items:center;gap:9px;margin:0 0 12px;padding:6px 13px;
+  font-family:var(--font-d);font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--yellow);background:rgba(122,16,32,.23);border:1px solid rgba(242,196,90,.34);border-radius:999px;
+  box-shadow:0 0 34px rgba(226,58,46,.12);backdrop-filter:blur(4px);
+}
+.event-tag::before{content:"✦";color:var(--red);text-shadow:0 0 12px rgba(226,58,46,.8)}
+.mark{background:var(--yellow);color:#1B1016;border:1px solid rgba(10,7,16,.8);box-shadow:3px 3px 0 var(--red)}
+.mark--blue{background:var(--blue);color:#0A0710}
+.btn{
+  border:1px solid rgba(242,196,90,.58);border-radius:11px;
+  background:linear-gradient(180deg,#F7D574,#D6A23C);color:#1B1016;
+  box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 22px rgba(242,196,90,.10);
+  letter-spacing:.1em;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.62),0 0 28px rgba(242,196,90,.24)}
+.btn:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.btn:focus-visible,.swatch:focus-visible,.sizewrap:focus-visible,.toolbtn:focus-visible,.roombtn:focus-visible,.slidy-mini:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.btn.btn--blue{background:linear-gradient(180deg,#B8262E,#6F0F1D);color:var(--text);border-color:rgba(242,196,90,.48);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 28px rgba(226,58,46,.18)}
+.btn.btn--blue:hover{box-shadow:0 12px 36px rgba(0,0,0,.62),0 0 34px rgba(226,58,46,.34)}
+.btn.btn--green{background:linear-gradient(180deg,#2F9C68,#155C3C);color:#F8EED9;border-color:rgba(242,196,90,.46);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 28px rgba(89,201,138,.18)}
+.btn.btn--dark{background:linear-gradient(180deg,#211625,#0A0710);color:var(--text);border-color:var(--line-2);box-shadow:0 8px 26px rgba(0,0,0,.55)}
+.btn.btn--ghost{background:rgba(10,7,16,.28);color:var(--text);border:1px solid var(--line-2);box-shadow:none;font-size:10.5px}
+.btn.btn--ghost:hover{background:rgba(242,196,90,.10);border-color:rgba(242,196,90,.55);transform:translateY(-1px);box-shadow:0 0 22px rgba(242,196,90,.12)}
+.field-label{color:#C8A96B;letter-spacing:.15em}
+.hint,.entry__note,.lobby__note,.lead,.foot__note,.game-foot,.guess-note{color:var(--muted)}
+.entry__err{color:#FF7A6B}
+
+/* ── поля и селекты ───────────────────────────────────── */
+input[type="text"],.theme-select{
+  background:#08060D;color:var(--text);border:1px solid var(--line-2);
+  box-shadow:inset 0 1px 14px rgba(0,0,0,.65);
+}
+input[type="text"]::placeholder{color:rgba(244,232,215,.32)}
+input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-color:rgba(226,58,46,.8)}
+.theme-select option{background:#0D0A14;color:var(--text)}
+.CodeMirror{color:var(--text)}
+
+/* ── верхняя панель ───────────────────────────────────── */
+.appbar{background:rgba(7,5,11,.88);border-bottom:1px solid rgba(242,196,90,.20);box-shadow:0 12px 42px rgba(0,0,0,.48)}
+.appbar__brand{color:var(--text);text-shadow:0 0 24px rgba(226,58,46,.38)}
+.roombtn{background:rgba(122,16,32,.42);border:1px solid rgba(242,196,90,.42);color:var(--yellow);box-shadow:0 0 26px rgba(226,58,46,.12)}
+.roombtn b{color:var(--text)}
+.conn{color:var(--muted)}
+.conn i{border:1px solid var(--line-2);background:#3A3346}
+.conn.is-on i{background:var(--green);box-shadow:0 0 10px rgba(89,201,138,.65)}
+.conn.is-off i{background:var(--red);box-shadow:0 0 10px rgba(226,58,46,.65)}
+.conn.is-warn span{color:#FF7A6B}
+.slidy-mini{border:1px solid var(--line);color:var(--text);opacity:.66}
+.slidy-mini:hover{background:var(--yellow);color:#1B1016;opacity:1;border-color:var(--yellow)}
+
+/* ── тикер ────────────────────────────────────────────── */
+.ticker{
+  background:linear-gradient(90deg,#09060E 0%,#2B0A15 22%,#120812 50%,#2B0A15 78%,#09060E 100%);
+  color:var(--text);border-top:1px solid rgba(226,58,46,.28);border-bottom:1px solid rgba(242,196,90,.18);
+  transform:rotate(-.7deg);box-shadow:0 0 34px rgba(226,58,46,.14);
+}
+.ticker__group b{color:var(--yellow)}
+.ticker__group i{color:var(--red);text-shadow:0 0 12px rgba(226,58,46,.7)}
+
+/* ── главная ──────────────────────────────────────────── */
+.home{padding-top:18px}
+.logo{
+  color:var(--text);
+  text-shadow:0 0 34px rgba(226,58,46,.24),7px 7px 0 #7A1020,0 16px 70px rgba(0,0,0,.75);
+}
+.tagline{color:var(--text)}
+.lead{color:#CFC1D0}
+.chips span{background:rgba(10,7,16,.6);border:1px solid var(--line-2);color:var(--text)}
+.chips span:nth-child(2){background:linear-gradient(180deg,#A6242C,#6B0F1B);color:var(--text);border-color:rgba(242,196,90,.35)}
+.hero__art::before{
+  content:"";position:absolute;left:50%;top:50%;width:115%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(226,58,46,.22),rgba(124,143,255,.08) 42%,transparent 68%);
+  filter:blur(22px);z-index:0;
+}
+.demo{color:#1B1118;z-index:1}
+.demo__canvas{
+  background:#F2E7D2;border:2px solid #0A0710;border-radius:16px;
+  box-shadow:10px 10px 0 #3A0E18,0 0 56px rgba(226,58,46,.25);
+  background-image:linear-gradient(rgba(10,7,16,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(10,7,16,.08) 1px,transparent 1px);
+}
+.demo__bubble{background:#130B13;color:var(--text);border:1px solid rgba(242,196,90,.35);box-shadow:0 8px 24px rgba(0,0,0,.55);text-shadow:none}
+.demo__bubble--b{background:linear-gradient(180deg,#F7D574,#D6A23C);color:#1B1016;border-color:rgba(10,7,16,.7);box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.demo__stamp{background:linear-gradient(160deg,#B8262E,#6F0F1D);color:var(--text);border:1px solid rgba(242,196,90,.5);box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.demo__top,.demo__word{color:#1B1118}
+.demo__word{text-shadow:0 0 16px rgba(226,58,46,.16)}
+
+/* ── карточки и панели ───────────────────────────────── */
+.entry,.lobbyl,.gamebar,.scores,.chatbox,.profile-strip,.toolpop,.modal__card,.fatal__card{
+  background:var(--panel);border:1px solid var(--line-2);
+  box-shadow:0 24px 70px rgba(0,0,0,.62),0 0 0 1px rgba(242,196,90,.05),inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.entry{padding-top:22px}
+.entry__or{color:#9E8DA1}
+.entry__diff-head .hint,.diffbox__hint{color:var(--muted)}
+.diffbox{background:rgba(7,5,11,.55);border:1px dashed var(--line-2)}
+.segbtn{background:#0A0710;color:var(--text);border:1px solid var(--line-2);box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.segbtn:hover:not(:disabled){border-color:rgba(242,196,90,.6);box-shadow:0 0 24px rgba(242,196,90,.12)}
+.segbtn.is-on{background:linear-gradient(180deg,#F7D574,#D6A23C);color:#1B1016;border-color:rgba(10,7,16,.8)}
+.segbtn:disabled{border-style:dashed;box-shadow:none}
+.segbtn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.profile-strip__lvl{background:linear-gradient(160deg,#B8262E,#6F0F1D);color:var(--text);border:1px solid rgba(242,196,90,.55);box-shadow:0 0 24px rgba(226,58,46,.22)}
+.profile-strip__title{color:var(--text)}
+.profile-strip__sub{color:var(--muted)}
+.how{padding-top:58px}
+.sec-title{color:var(--text);text-shadow:0 0 30px rgba(226,58,46,.12)}
+.steps{background:linear-gradient(180deg,#1A101B,#09060E);color:var(--text);border:1px solid rgba(226,58,46,.26);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 44px rgba(122,16,32,.22)}
+.step + .step{border-left:1px dashed rgba(244,232,215,.17)}
+.step__n{color:var(--yellow);text-shadow:0 0 22px rgba(242,196,90,.25)}
+.step__d{color:rgba(244,232,215,.70)}
+.foot{margin-top:58px}
+.foot__year{color:#96879A}
+.orn span{background:var(--line-2);opacity:.8}
+.orn a{border:1px solid var(--line-2);color:var(--yellow);opacity:.8}
+.orn a:hover{background:var(--red);color:var(--text);border-color:rgba(242,196,90,.5);transform:rotate(-1.5deg)}
+
+/* ── лобби ────────────────────────────────────────────── */
+.lobbyl{box-shadow:0 30px 90px rgba(0,0,0,.66),0 0 0 1px rgba(242,196,90,.08),0 0 70px rgba(122,16,32,.18);}
+.lobby__title{color:var(--text)}
+.lobby__sub{color:var(--muted)}
+.roomcode{gap:8px}
+.roomcode span{
+  background:linear-gradient(160deg,#271321,#0A0710);color:var(--yellow);
+  border:1px solid rgba(242,196,90,.45);
+  box-shadow:0 12px 28px rgba(0,0,0,.55),inset 0 0 26px rgba(122,16,32,.35),0 0 28px rgba(226,58,46,.13);
+  text-shadow:0 0 20px rgba(242,196,90,.35);
+}
+.roomcode span:nth-child(2),.roomcode span:nth-child(4){
+  background:linear-gradient(160deg,#7A1020,#250912);color:var(--text);border-color:rgba(226,58,46,.55);
+  box-shadow:0 12px 28px rgba(0,0,0,.55),inset 0 0 26px rgba(0,0,0,.55),0 0 28px rgba(226,58,46,.18);
+}
+.roster{border-top:1px dashed var(--line-2)}
+.roster__head h3{color:var(--text)}
+.count-tag{background:#0A0710;color:var(--text);border:1px solid var(--line-2)}
+.pcard{background:#0A0710;color:var(--text);border:1px solid var(--line-2);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.pcard.is-me{background:linear-gradient(160deg,rgba(122,16,32,.62),rgba(42,12,24,.7));border-color:rgba(226,58,46,.55);color:var(--text)}
+.pcard__sub{color:#AA9AAB}
+.avatar{border:1px solid rgba(244,232,215,.35);box-shadow:0 0 12px rgba(0,0,0,.4)}
+.ptag{background:#07050B;color:var(--text);border:1px solid var(--line-2)}
+.ptag--badges{background:var(--yellow);color:#1B1016;border-color:rgba(10,7,16,.75)}
+.wait-host{color:var(--text)}
+.lobby__note{border-top:1px dashed var(--line-2);color:var(--muted)}
+
+/* ── игра ─────────────────────────────────────────────── */
+.gamebar{box-shadow:0 24px 70px rgba(0,0,0,.62),0 0 0 1px rgba(242,196,90,.05),inset 0 1px 0 rgba(255,255,255,.04)}
+.gamebar__round b{color:var(--yellow)}
+.word{color:var(--text);text-shadow:0 0 22px rgba(226,58,46,.16)}
+.word.word--own{color:var(--blue);text-shadow:0 0 22px rgba(145,164,255,.25)}
+.gamebar__timer b{color:var(--yellow)}
+.gamebar__timer b.is-low{color:#FF6A5C;text-shadow:0 0 16px rgba(226,58,46,.55)}
+.board__who{color:var(--muted)}
+.board__who b{color:var(--text)}
+.board__hint{color:#A897A8}
+.tools{color:var(--text)}
+.swatch{border:1px solid rgba(244,232,215,.32);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.swatch.is-on{box-shadow:0 0 0 3px #0A0710,0 0 0 5px var(--yellow),0 0 18px rgba(242,196,90,.3)}
+.sizewrap{background:#0A0710;border:1px solid var(--line-2);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.sizewrap i{background:var(--text)}
+.sizewrap.is-on{background:var(--yellow)}
+.sizewrap.is-on i{background:#1B1016}
+.toolbtn{background:#0A0710;color:var(--text);border:1px solid var(--line-2);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.toolbtn:hover{background:linear-gradient(180deg,#B8262E,#6F0F1D);color:var(--text);border-color:rgba(242,196,90,.35)}
+.ttool{background:#0A0710;color:var(--text);border:1px solid var(--line-2);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ttool:hover{background:var(--yellow);color:#1B1016;border-color:rgba(242,196,90,.8)}
+.ttool.is-open{background:var(--yellow);color:#1B1016;border-color:rgba(242,196,90,.8)}
+.ttool.is-mode{background:linear-gradient(180deg,#B8262E,#6F0F1D);color:var(--text);border-color:rgba(242,196,90,.4)}
+.ttool__dot{border:1px solid rgba(244,232,215,.35);box-shadow:0 0 10px rgba(0,0,0,.4)}
+.ttool-clear{background:rgba(7,5,11,.2);border-color:var(--line-2);box-shadow:none}
+.ttool-clear:hover{background:linear-gradient(180deg,#B8262E,#6F0F1D);color:var(--text)}
+.toolpop{border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 0 1px rgba(242,196,90,.06)}
+.toolpop__label{color:#C8A96B}
+.rgb-preview__chip{border:1px solid var(--line-2);box-shadow:0 3px 12px rgba(0,0,0,.5)}
+#rgbHex{color:var(--text)}
+.rgbsl{color:#D8C8D5}
+.rgbsl input[type=range]{accent-color:var(--red)}
+.cswatch{border:1px solid rgba(244,232,215,.35);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.cswatch.is-on{box-shadow:0 0 0 3px #0A0710,0 0 0 5px var(--yellow),0 0 18px rgba(242,196,90,.35)}
+.brushbtn,.shapebtn{background:#0A0710;color:var(--text);border:1px solid var(--line-2);box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.brushbtn:hover,.shapebtn:hover{background:#1A1222;border-color:rgba(242,196,90,.5)}
+.brushbtn.is-on,.shapebtn.is-on{background:var(--yellow);color:#1B1016;border-color:rgba(242,196,90,.8)}
+.bgsw{color:var(--text)}
+.bgsw__chip{border:1px solid var(--line-2);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.bgsw.is-on .bgsw__chip{outline:2px solid var(--yellow);outline-offset:2px}
+.canvas-wrap{
+  background-color:#F4EAD6;border:2px solid rgba(242,196,90,.35);
+  box-shadow:0 18px 50px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.8),0 0 44px rgba(226,58,46,.18);
+}
+.round-over{background:rgba(8,6,12,.94);color:var(--text);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.round-over .kicker{color:var(--yellow)}
+.round-over__winner{color:var(--yellow);text-shadow:0 0 28px rgba(242,196,90,.35),4px 4px 0 rgba(122,16,32,.9)}
+.round-over__winner.is-none{color:var(--text)}
+.round-over__plus{background:linear-gradient(180deg,#B8262E,#6F0F1D);color:var(--text);border:1px solid rgba(242,196,90,.55);box-shadow:0 0 24px rgba(226,58,46,.35)}
+.round-over__word{color:var(--text)}
+.round-over__word b{color:var(--yellow)}
+.round-over__next{color:#B7A6B8}
+.scores h3,.chatbox h3{color:var(--text)}
+.score-row{color:var(--text)}
+.score-row.is-me{background:rgba(122,16,32,.45)}
+.score-row.is-drawer{background:rgba(91,105,255,.16)}
+.score-row__lvl{color:#A99AAC}
+.score-row__tag{border:1px solid var(--line-2);color:var(--text)}
+.score-row__pts{color:var(--yellow)}
+.chatbox__head{border-bottom:1px solid var(--line-2)}
+.chatbox__role{color:var(--blue)}
+.chat{color:#E7DCE8}
+.chat:empty::before{color:#A896AA}
+.msg--sys{color:#B3A0B6}
+.msg b{color:var(--yellow)}
+.guess{border-top:1px solid var(--line-2)}
+.guess input{background:#08060D;color:var(--text);border:1px solid var(--line-2)}
+.guess-note{color:#B6A5B7}
+.foot-link{color:var(--yellow);opacity:.8}
+.foot-link:hover{color:var(--text)}
+
+/* ── модалка профиля ──────────────────────────────────── */
+.modal{background:rgba(3,2,6,.78)}
+.modal__close{background:#0A0710;border:1px solid var(--line-2);color:var(--text)}
+.modal__title{color:var(--text)}
+.modal__sub{color:var(--yellow)}
+.ach-count{color:var(--muted)}
+.profcard{background:rgba(7,5,11,.55);border:1px solid var(--line-2)}
+.profcard__lvl{background:linear-gradient(160deg,#F7D574,#D6A23C);color:#1B1016;border:1px solid rgba(10,7,16,.8);box-shadow:0 0 28px rgba(242,196,90,.18)}
+.profcard__title{color:var(--text)}
+.profcard__xp,.profcard__next{color:var(--muted)}
+.xpbar{background:#07050B;border:1px solid var(--line-2)}
+.xpbar i{background:linear-gradient(90deg,#7A1020,#E23A2E,#F2C45A)}
+.pstat{background:rgba(7,5,11,.55);border:1px solid var(--line-2)}
+.pstat b{color:var(--yellow)}
+.pstat span{color:var(--muted)}
+.titlelist li{border:1px solid var(--line);color:var(--text)}
+.titlelist li.is-now{background:linear-gradient(180deg,#F7D574,#D6A23C);color:#1B1016;border-color:rgba(242,196,90,.8)}
+.titlelist__range{color:#B4A3B6}
+.titlelist li.is-now .titlelist__range{color:rgba(27,16,22,.7)}
+.ach{background:rgba(7,5,11,.55);border:1px solid var(--line)}
+.ach.is-on{border-color:rgba(242,196,90,.32);background:rgba(25,18,33,.7)}
+.ach__ico{background:#0A0710;border:1px solid var(--line-2)}
+.ach.is-on .ach__ico{background:linear-gradient(160deg,#F7D574,#D6A23C);border-color:rgba(10,7,16,.8)}
+.ach__name{color:var(--text)}
+.ach__desc{color:var(--muted)}
+.modal__note{color:#A795AA}
+
+/* ── фатал и тост ─────────────────────────────────────── */
+.fatal{background:rgba(3,2,6,.78)}
+.fatal__title{color:var(--text)}
+.fatal__text{color:var(--muted)}
+.toast{
+  background:linear-gradient(180deg,#211321,#0A0710);color:var(--text);
+  border:1px solid rgba(242,196,90,.42);box-shadow:0 16px 50px rgba(0,0,0,.65),0 0 24px rgba(226,58,46,.18);
+}
+
+/* ── адаптив для атмосферных слоёв ───────────────────── */
+@media (max-width:960px){
+  .night__wings{top:-70px;width:150vw;opacity:.45}
+  .night__moon{opacity:.65}
+}
+@media (max-width:760px){
+  .night__wings{display:none}
+  .night__moon{top:72px;right:16px;width:86px;opacity:.5}
+  .night__stars{opacity:.4}
+  .xmas{height:30px;margin-bottom:2px;padding:0 6px}
+  .xmas i{width:7px;height:10px}
+  .event-tag{font-size:8.5px;padding:5px 10px;letter-spacing:.14em}
+  .logo{text-shadow:0 0 26px rgba(226,58,46,.22),4px 4px 0 #7A1020}
+  .entry,.lobbyl,.gamebar,.scores,.chatbox,.profile-strip,.toolpop,.modal__card,.fatal__card{box-shadow:0 16px 44px rgba(0,0,0,.6),0 0 0 1px rgba(242,196,90,.05)}
+  .steps{box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 28px rgba(122,16,32,.18)}
+  .step + .step{border-top:1px dashed rgba(244,232,215,.17)}
+  .roomcode span{box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 0 18px rgba(122,16,32,.3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .night__stars,.night__snow,.night__embers,.xmas i{animation:none}
+}
+
 </style>
 </head>
 <body>
 <svg class="grain" aria-hidden="true" focusable="false"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grainF)" opacity=".2"/></svg>
+<div class="night" aria-hidden="true">
+  <div class="night__glow"></div>
+  <div class="night__stars"></div>
+  <div class="night__moon"></div>
+  <svg class="night__wings" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
+    <g fill="#05040A" stroke="rgba(243,232,214,.08)" stroke-width="1.5">
+      <path d="M720 330 C670 230 590 160 480 115 C410 88 340 76 258 84 C340 107 400 138 442 180 C360 150 280 150 198 172 C300 193 370 229 412 276 C332 251 250 260 178 292 C290 303 362 338 402 385 C332 368 260 382 198 419 C310 430 392 467 444 523 C486 452 548 370 612 327 C652 303 692 301 720 330 Z"/>
+      <path d="M720 330 C770 230 850 160 960 115 C1030 88 1100 76 1182 84 C1100 107 1040 138 998 180 C1080 150 1160 150 1242 172 C1140 193 1070 229 1028 276 C1108 251 1190 260 1262 292 C1150 303 1078 338 1038 385 C1108 368 1180 382 1242 419 C1130 430 1048 467 996 523 C954 452 892 370 828 327 C788 303 748 301 720 330 Z"/>
+    </g>
+  </svg>
+  <div class="night__snow"></div>
+  <div class="night__embers"></div>
+</div>
 
 <header class="appbar" id="appbar" hidden>
   <div class="wrap appbar__in">
@@ -531,23 +941,25 @@ body.modal-open{overflow:hidden}
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
       <div class="ticker__group">
-        <span>один рисует <i>✦</i></span><span><b>остальные угадывают</b></span><span>онлайн с разных компьютеров <i>✦</i></span><span>до 8 человек</span><span><b>код комнаты — 4 буквы</b> <i>✦</i></span><span>дальше — веселее</span>
+        <span>тёмная ночь <i>✦</i></span><span><b>один рисует</b></span><span>остальные угадывают <i>✦</i></span><span>онлайн с разных компьютеров</span><span><b>до 8 человек</b> <i>✦</i></span><span>код комнаты — 4 буквы</span><span>новогодний ивент <i>✦</i></span><span>дальше — веселее</span>
       </div>
       <div class="ticker__group" aria-hidden="true">
-        <span>один рисует <i>✦</i></span><span><b>остальные угадывают</b></span><span>онлайн с разных компьютеров <i>✦</i></span><span>до 8 человек</span><span><b>код комнаты — 4 буквы</b> <i>✦</i></span><span>дальше — веселее</span>
+        <span>тёмная ночь <i>✦</i></span><span><b>один рисует</b></span><span>остальные угадывают <i>✦</i></span><span>онлайн с разных компьютеров</span><span><b>до 8 человек</b> <i>✦</i></span><span>код комнаты — 4 буквы</span><span>новогодний ивент <i>✦</i></span><span>дальше — веселее</span>
       </div>
     </div>
   </div>
 
   <main class="wrap home">
+    <div class="xmas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <header class="hero">
+      <p class="event-tag">Dark Angel · тёмная зимняя ночь</p>
       <p class="kicker">онлайн-игра для компании</p>
       <h1 class="logo">КАРАКУЛИ</h1>
       <div class="hero__row">
         <div class="hero__copy">
           <p class="tagline"><span class="mark">рисуй</span> — остальные <span class="mark mark--blue">угадывают</span></p>
           <p class="lead">Один игрок рисует слово на общем холсте, все остальные пишут версии в чат. Кто первый угадал — забирает очко, и все переходят к следующему слову.</p>
-          <div class="chips"><span>онлайн</span><span>с разных компьютеров</span><span>до 8 человек</span><span>3 сложности слов</span><span>8 тем + Новый год</span></div>
+          <div class="chips"><span>онлайн</span><span>с разных компьютеров</span><span>до 8 человек</span><span>3 сложности слов</span><span>9 тем + Новый год</span><span>майнкрафт</span></div>
         </div>
         <div class="hero__art" aria-hidden="true">
           <div class="demo">
@@ -655,7 +1067,7 @@ body.modal-open{overflow:hidden}
     <footer class="foot">
       <p class="foot__note">Игра работает в браузере, ничего не нужно скачивать. Ведущий должен держать вкладку открытой — через неё идёт вся комната.</p>
       <div class="orn"><span></span><a href="https://slidy.ai" target="_blank" rel="noopener">Slidy AI</a><span></span></div>
-      <p class="foot__year">КАРАКУЛИ · рисуй и угадывай</p>
+      <p class="foot__year">КАРАКУЛИ · Dark Angel · 2026</p>
     </footer>
   </main>
 </div>
@@ -1203,6 +1615,94 @@ var WORD_GROUPS = {
     "мотоциклист",
     "санки",
     "сани"
+  ],
+  "майнкрафт": [
+    "крипер",
+    "алмаз",
+    "изумруд",
+    "редстоун",
+    "уголь",
+    "руда",
+    "кирка",
+    "меч",
+    "факел",
+    "печь",
+    "наковальня",
+    "верстак",
+    "поршень",
+    "наблюдатель",
+    "рычаг",
+    "воронка",
+    "вагонетка",
+    "рельсы",
+    "плот",
+    "портал",
+    "эндермен",
+    "скелет",
+    "житель",
+    "голем",
+    "пиглин",
+    "гаст",
+    "ифрит",
+    "аксолотль",
+    "улей",
+    "попугай",
+    "лама",
+    "кролик",
+    "кальмар",
+    "летучая мышь",
+    "мёд",
+    "зелье",
+    "трезубец",
+    "арбалет",
+    "лук",
+    "стрела",
+    "щит",
+    "броня",
+    "шлем",
+    "сапоги",
+    "табличка",
+    "рамка",
+    "картина",
+    "деревня",
+    "шахта",
+    "блок",
+    "куб",
+    "песок",
+    "глина",
+    "стекло",
+    "дверь",
+    "люк",
+    "калитка",
+    "фонарь",
+    "карта",
+    "удочка",
+    "пшеница",
+    "морковь",
+    "картофель",
+    "свёкла",
+    "золотое яблоко",
+    "яйцо дракона",
+    "торговец",
+    "овца",
+    "курица",
+    "коза",
+    "осёл",
+    "мул",
+    "рыба",
+    "котёл",
+    "бочка",
+    "крепость",
+    "ферма",
+    "мост",
+    "элитры",
+    "стол зачарований",
+    "кристалл края",
+    "тотем бессмертия",
+    "светящийся кальмар",
+    "книжная полка",
+    "командный блок",
+    "раздатчик"
   ]
 };
 
@@ -1258,6 +1758,34 @@ var NEW_YEAR_WORDS = [
   "лыжи",
   "коньки",
   "хоккей"
+];
+
+/* слова из других тем, которые тоже подходят Майнкрафту */
+var MINECRAFT_EXTRA = [
+  "сундук",
+  "топор",
+  "лопата",
+  "ведро",
+  "кровать",
+  "лестница",
+  "забор",
+  "компас",
+  "торт",
+  "печенье",
+  "хлеб",
+  "яблоко",
+  "тыква",
+  "арбуз",
+  "кактус",
+  "гриб",
+  "паук",
+  "зомби",
+  "дракон",
+  "пчела",
+  "костёр",
+  "пещера",
+  "книга",
+  "часы"
 ];
 
 /* сложность рисования: 1 — лёгкое, 2 — среднее (по умолчанию), 3 — сложное */
@@ -1385,7 +1913,47 @@ var DRAW_EASY = [
   "лыжи",
   "свеча",
   "шапка",
-  "шарф"
+  "шарф",
+  "крипер",
+  "алмаз",
+  "меч",
+  "кирка",
+  "факел",
+  "печь",
+  "рельсы",
+  "вагонетка",
+  "портал",
+  "лук",
+  "стрела",
+  "щит",
+  "шлем",
+  "сапоги",
+  "мёд",
+  "улей",
+  "попугай",
+  "лама",
+  "кролик",
+  "кальмар",
+  "овца",
+  "курица",
+  "коза",
+  "морковь",
+  "песок",
+  "стекло",
+  "дверь",
+  "фонарь",
+  "табличка",
+  "карта",
+  "зелье",
+  "блок",
+  "куб",
+  "плот",
+  "удочка",
+  "рыба",
+  "мост",
+  "ферма",
+  "бочка",
+  "котёл"
 ];
 
 var DRAW_HARD = [
@@ -1447,7 +2015,22 @@ var DRAW_HARD = [
   "оливье",
   "мороз",
   "фейерверк",
-  "салют"
+  "салют",
+  "элитры",
+  "стол зачарований",
+  "кристалл края",
+  "тотем бессмертия",
+  "светящийся кальмар",
+  "книжная полка",
+  "командный блок",
+  "раздатчик",
+  "эндермен",
+  "ифрит",
+  "гаст",
+  "пиглин",
+  "яйцо дракона",
+  "золотое яблоко",
+  "летучая мышь"
 ];
 
 var WORDS = [];
@@ -1815,6 +2398,7 @@ var DIFF_ORDER = [1, 2, 3, 0];
 var THEMES = [
   { id: 'all', name: 'Без темы', hint: 'Все слова из всех тем' },
   { id: 'ny', name: '🎄 Новый год (ивент)', hint: 'Новый год: ёлки, подарки, снег и оливье' },
+  { id: 'minecraft', name: '⛏️ Майнкрафт', hint: 'Криперы, руда, кирки и кубический мир' },
   { id: 'животные', name: 'Животные', hint: 'Коты, слоны, пингвины и другие' },
   { id: 'еда', name: 'Еда', hint: 'Всё, что можно съесть' },
   { id: 'предметы', name: 'Предметы', hint: 'Вещи, инструменты и техника' },
@@ -2822,6 +3406,11 @@ function themeById(id){
 function themeMatches(x, theme){
   if(!theme || theme === 'all') return true;
   if(theme === 'ny') return !!x.ny;
+  if(theme === 'minecraft'){
+    if(x.ny) return false;
+    if(x.c === 'minecraft') return true;
+    return typeof MINECRAFT_EXTRA !== 'undefined' && MINECRAFT_EXTRA.indexOf(x.w) >= 0;
+  }
   return !x.ny && x.c === theme;
 }
 function themeWords(theme){
