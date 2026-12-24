@@ -908,6 +908,70 @@ input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red
   .night__stars,.night__snow,.night__embers,.xmas i{animation:none}
 }
 
+/* ── вкладки и кинотеатр ─────────────────────────────── */
+.home-tabs{display:flex;align-items:center;gap:8px;padding:16px 0 0;position:relative;z-index:5}
+.tabbtn{font-family:var(--font-d);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:999px;background:rgba(10,7,16,.55);color:var(--text);padding:10px 16px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:background .15s,border-color .15s,color .15s,transform .15s}
+.tabbtn:hover{border-color:rgba(242,196,90,.55);color:var(--yellow);transform:translateY(-1px)}
+.tabbtn.is-on{background:linear-gradient(180deg,#F7D574,#D6A23C);color:#1B1016;border-color:rgba(242,196,90,.8);box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 22px rgba(242,196,90,.18)}
+.cinema{padding:16px 0 42px}
+.cinema-hero{padding:10px 0 20px}
+.cinema-title{font-family:var(--font-d);font-weight:900;font-size:clamp(46px,9vw,130px);line-height:.86;letter-spacing:-.06em;margin:10px 0 0;text-transform:uppercase;color:var(--text);text-shadow:0 0 34px rgba(226,58,46,.22),6px 6px 0 #7A1020,0 16px 60px rgba(0,0,0,.7)}
+.cinema-sub{max-width:62ch;margin:16px 0 0;color:var(--muted);font-size:17px}
+.cinema-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+.cinema-panel{background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:18px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 0 1px rgba(242,196,90,.05),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cinema-panel__head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.cinema-panel h2{font-family:var(--font-d);font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.01em;margin:0;color:var(--text)}
+.cine-key-state{font-family:var(--font-d);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted);white-space:nowrap}
+.cine-key-state.is-on{color:var(--green);border-color:rgba(89,201,138,.45);background:rgba(89,201,138,.08)}
+.cine-keyrow{display:flex;gap:8px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.cine-keyrow input{flex:1;min-width:180px;font-family:var(--font-b);font-size:14px;font-weight:600;color:var(--text);background:#08060D;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;outline:none}
+.cine-keyrow input:focus{outline:2px solid var(--red);outline-offset:2px;border-color:rgba(226,58,46,.8)}
+.cine-keyrow input::placeholder{color:rgba(244,232,215,.32);font-weight:500}
+.cine-keyrow .btn{padding:10px 12px;font-size:9px;flex:none}
+.cine-field{margin-top:12px}
+.cine-field input[type="text"]{font-size:15px;padding:10px 12px}
+.cine-file{width:100%;font-family:var(--font-b);font-size:13px;color:var(--muted);background:#08060D;border:1px dashed var(--line-2);border-radius:12px;padding:11px 12px;cursor:pointer}
+.cine-file::file-selector-button{font-family:var(--font-d);font-weight:700;font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(242,196,90,.45);border-radius:8px;background:rgba(242,196,90,.12);color:var(--yellow);padding:8px 10px;margin-right:10px;cursor:pointer}
+.cine-prompt{width:100%;resize:vertical;min-height:84px;font-family:var(--font-b);font-size:13px;line-height:1.45;color:var(--text);background:#08060D;border:1px solid var(--line-2);border-radius:12px;padding:11px 12px;outline:none}
+.cine-prompt:focus{outline:2px solid var(--red);outline-offset:2px;border-color:rgba(226,58,46,.8)}
+.cine-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cine-timer{font-family:var(--font-d);font-size:10px;color:var(--muted);margin-left:auto}
+.cine-statusline{min-height:20px;margin-top:10px;font-size:13px;font-weight:600;line-height:1.35;color:var(--muted)}
+.cine-statusline.is-ok{color:var(--green)}
+.cine-statusline.is-err{color:#FF7A6B}
+.cine-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cine-shot{position:relative;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#08060D;min-height:120px}
+.cine-shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#0A0710}
+.cine-shot__lbl{position:absolute;top:6px;left:6px;z-index:1;font-family:var(--font-d);font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(7,5,11,.8);color:var(--yellow);border:1px solid var(--line);border-radius:99px;padding:3px 6px}
+.cinema-archive{min-height:240px}
+.cine-count{font-family:var(--font-d);font-weight:900;font-size:14px;color:var(--yellow)}
+.cine-empty{padding:24px 10px;margin-top:10px;border:1px dashed var(--line-2);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
+.cine-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cine-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(7,5,11,.55);padding:8px;overflow:hidden}
+.cine-card__poster{width:92px;height:69px;border-radius:9px;overflow:hidden;background:#0A0710;border:1px solid var(--line-2)}
+.cine-card__poster img{width:100%;height:100%;object-fit:cover;display:block}
+.cine-card__body{min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:2px}
+.cine-card__title{font-family:var(--font-d);font-size:10px;line-height:1.2;text-transform:uppercase;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cine-card__meta{font-family:var(--font-d);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);opacity:.85}
+.cine-card__prompt{font-size:11px;line-height:1.25;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cine-card__actions{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;margin-top:2px}
+.cine-link{font-family:var(--font-d);font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:transparent;cursor:pointer}
+.cine-link:hover{border-color:rgba(242,196,90,.55);background:rgba(242,196,90,.1)}
+.cine-link--danger{color:#FF7A6B}
+.cine-link--danger:hover{border-color:rgba(226,58,46,.6);background:rgba(226,58,46,.12)}
+@media (max-width:900px){.cinema-grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .home-tabs{padding-top:12px}
+  .tabbtn{font-size:9px;padding:9px 12px}
+  .cinema-title{font-size:clamp(42px,13vw,72px);text-shadow:0 0 26px rgba(226,58,46,.2),4px 4px 0 #7A1020}
+  .cinema-sub{font-size:15px}
+  .cine-keyrow .btn{flex:1}
+  .cine-card{grid-template-columns:76px minmax(0,1fr)}
+  .cine-card__poster{width:76px;height:57px}
+  .cine-preview{grid-template-columns:1fr 1fr}
+  .cine-shot__lbl{font-size:7px;padding:2px 5px}
+}
+
 </style>
 </head>
 <body>
@@ -938,6 +1002,10 @@ input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red
 </header>
 
 <div class="view" id="viewHome">
+  <nav class="wrap home-tabs" aria-label="Разделы">
+    <button class="tabbtn is-on" type="button" aria-current="page">Играть</button>
+    <button class="tabbtn" id="openCinemaBtn" type="button">🎬 Кинотеатр</button>
+  </nav>
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
       <div class="ticker__group">
@@ -1069,6 +1137,60 @@ input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red
       <div class="orn"><span></span><a href="https://slidy.ai" target="_blank" rel="noopener">Slidy AI</a><span></span></div>
       <p class="foot__year">КАРАКУЛИ · Dark Angel · 2026</p>
     </footer>
+  </main>
+</div>
+
+<div class="view" id="viewCinema" hidden>
+  <nav class="wrap home-tabs cinema-tabs" aria-label="Разделы">
+    <button class="tabbtn" id="cinemaBackBtn" type="button">← Играть</button>
+    <button class="tabbtn is-on" type="button" aria-current="page">🎬 Кинотеатр</button>
+  </nav>
+  <main class="wrap cinema">
+    <header class="cinema-hero">
+      <p class="event-tag">Dark Angel · архив нейрослопа</p>
+      <h1 class="cinema-title">КИНОТЕАТР</h1>
+      <p class="cinema-sub">Здесь хранятся кадры, которые нейросеть пересняла из ваших каракулей. Архив пока локальный — для этого браузера.</p>
+    </header>
+    <div class="cinema-grid">
+      <section class="cinema-panel" aria-labelledby="neuroTitle">
+        <div class="cinema-panel__head"><h2 id="neuroTitle">Нейро-гримёрка</h2><span class="cine-key-state" id="neuroKeyState">анонимный режим</span></div>
+        <p class="hint">Вставь бесплатный ключ AI Horde — с ним очередь быстрее. Ключ хранится только в этом браузере и не попадает в файл сайта.</p>
+        <div class="cine-keyrow">
+          <input id="neuroKey" type="password" maxlength="80" placeholder="ключ AI Horde" autocomplete="off" spellcheck="false">
+          <button class="btn btn--ghost" id="neuroKeySave" type="button">Сохранить</button>
+          <button class="btn btn--ghost" id="neuroKeyForget" type="button">Забыть</button>
+        </div>
+        <div class="cine-field">
+          <label class="field-label" for="neuroFile">картинка для теста</label>
+          <input id="neuroFile" class="cine-file" type="file" accept="image/png,image/jpeg,image/webp">
+          <p class="hint" id="neuroFileHint">PNG, JPG или WebP. Можно взять свой рисунок или кадр из игры.</p>
+        </div>
+        <div class="cine-field">
+          <label class="field-label" for="neuroTitle">название кадра</label>
+          <input id="neuroTitle" type="text" maxlength="60" placeholder="Например, «Ангел у ёлки»" autocomplete="off">
+        </div>
+        <div class="cine-field">
+          <label class="field-label" for="neuroPrompt">сцена для нейросети</label>
+          <textarea id="neuroPrompt" class="cine-prompt" rows="3" spellcheck="false">dark fantasy movie still, a hooded dark angel with black wings standing in a snowy abandoned cinema, huge Christmas tree with red garlands, cinematic lighting, 35mm, hyperdetailed, epic</textarea>
+        </div>
+        <div class="cine-actions">
+          <button class="btn btn--blue" id="neuroGo" type="button" disabled>Сделать нейрослоп</button>
+          <button class="btn btn--ghost" id="neuroCancel" type="button" hidden>Отмена</button>
+          <span class="cine-timer" id="neuroTimer"></span>
+        </div>
+        <div class="cine-statusline" id="neuroStatus" role="status" aria-live="polite"></div>
+        <div class="cine-preview" id="cinePreview" hidden>
+          <div class="cine-shot"><span class="cine-shot__lbl">исходник</span><img id="cineSourceImg" alt="Исходный кадр"></div>
+          <div class="cine-shot"><span class="cine-shot__lbl">нейрослоп</span><img id="cineResultImg" alt="Нейрослоп" hidden></div>
+        </div>
+      </section>
+      <section class="cinema-panel cinema-archive" aria-labelledby="archiveTitle">
+        <div class="cinema-panel__head"><h2 id="archiveTitle">Архив</h2><span class="cine-count" id="cinemaCount">0</span></div>
+        <p class="hint">Сохранённые нейрослоп-кадры. Фильмы из «Кинотеатра» тоже будут здесь.</p>
+        <div class="cine-empty" id="cinemaEmpty">Пока пусто. Загрузи картинку и сделай первый нейрослоп.</div>
+        <div class="cine-list" id="cinemaList"></div>
+      </section>
+    </div>
   </main>
 </div>
 
@@ -2463,7 +2585,8 @@ function showView(name){
   E.viewHome.hidden = name !== 'home';
   E.viewRoom.hidden = name !== 'room';
   E.viewGame.hidden = name !== 'game';
-  E.appbar.hidden = name === 'home';
+  if(E.viewCinema) E.viewCinema.hidden = name !== 'cinema';
+  E.appbar.hidden = name === 'home' || name === 'cinema';
   document.body.setAttribute('data-view', name);
   if(name === 'game'){
     requestAnimationFrame(function(){ setupCanvas(); fitWordDisplay(); });
@@ -4512,6 +4635,362 @@ function bindEvents(){
   });
 }
 
+/* ── Кинотеатр: архив и нейрослоп ─────────────────────── */
+var CINE_DB_NAME = 'kalyakiCinema', CINE_STORE = 'items', CINE_KEY = 'klk_neuro_key';
+var CINE_API = 'https://aihorde.net/api/v2';
+var cineDbp = null, cineJob = null, cineFileData = null, cineTimerId = null;
+var CINE_NEG = 'text, watermark, signature, blurry, low quality, deformed, extra limbs, bad anatomy';
+var CINE_PROMPT = 'dark fantasy movie still, a hooded dark angel with black wings standing in a snowy abandoned cinema, huge Christmas tree with red garlands, cinematic lighting, 35mm, hyperdetailed, epic';
+
+function cineOpenDb(){
+  if(cineDbp) return cineDbp;
+  cineDbp = new Promise(function(resolve, reject){
+    if(!window.indexedDB){ reject(new Error('IndexedDB недоступен')); return; }
+    var req = indexedDB.open(CINE_DB_NAME, 1);
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if(!db.objectStoreNames.contains(CINE_STORE)) db.createObjectStore(CINE_STORE, { keyPath: 'id' });
+    };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error || new Error('Ошибка IndexedDB')); };
+  });
+  return cineDbp;
+}
+function cineStore(mode){
+  return cineOpenDb().then(function(db){ return db.transaction(CINE_STORE, mode).objectStore(CINE_STORE); });
+}
+function cineAll(){
+  return cineStore('readonly').then(function(st){
+    return new Promise(function(resolve, reject){
+      var r = st.getAll();
+      r.onsuccess = function(){ resolve(r.result || []); };
+      r.onerror = function(){ reject(r.error); };
+    });
+  });
+}
+function cinePut(item){
+  return cineStore('readwrite').then(function(st){
+    return new Promise(function(resolve, reject){
+      var r = st.put(item);
+      r.onsuccess = function(){ resolve(item); };
+      r.onerror = function(){ reject(r.error); };
+    });
+  });
+}
+function cineDel(id){
+  return cineStore('readwrite').then(function(st){
+    return new Promise(function(resolve, reject){
+      var r = st.delete(id);
+      r.onsuccess = function(){ resolve(); };
+      r.onerror = function(){ reject(r.error); };
+    });
+  });
+}
+function cineGetKey(){ return (lsGet(CINE_KEY) || '').trim(); }
+function cineKeyState(){
+  if(!E.neuroKeyState) return;
+  var k = cineGetKey();
+  E.neuroKeyState.textContent = k ? 'ключ сохранён' : 'анонимный режим';
+  E.neuroKeyState.classList.toggle('is-on', !!k);
+  if(E.neuroKey) E.neuroKey.placeholder = k ? 'ключ сохранён — введи новый, чтобы заменить' : 'ключ AI Horde';
+}
+function cineSaveKey(){
+  var v = (E.neuroKey.value || '').trim();
+  if(v){ lsSet(CINE_KEY, v); E.neuroKey.value = ''; toast('Ключ сохранён в этом браузере'); }
+  else if(!cineGetKey()){ toast('Введи ключ AI Horde'); return; }
+  cineKeyState();
+}
+function cineForgetKey(){
+  try{ localStorage.removeItem(CINE_KEY); }catch(e){}
+  E.neuroKey.value = '';
+  cineKeyState();
+  toast('Ключ удалён');
+}
+function cineReadFile(file){
+  return new Promise(function(resolve, reject){
+    if(!file){ reject(new Error('Файл не выбран')); return; }
+    if(file.type && file.type.indexOf('image/') !== 0){ reject(new Error('Это не картинка')); return; }
+    var fr = new FileReader();
+    fr.onerror = function(){ reject(new Error('Не удалось прочитать файл')); };
+    fr.onload = function(){
+      var img = new Image();
+      img.onerror = function(){ reject(new Error('Не удалось открыть картинку')); };
+      img.onload = function(){
+        var c = document.createElement('canvas');
+        c.width = 512; c.height = 384;
+        var x = c.getContext('2d');
+        x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+        var s = Math.min(c.width / img.width, c.height / img.height);
+        var w = Math.max(1, Math.round(img.width * s)), h = Math.max(1, Math.round(img.height * s));
+        x.drawImage(img, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+        var webp = c.toDataURL('image/webp', 0.9);
+        if(webp.indexOf('data:image/webp') !== 0) webp = c.toDataURL('image/png', 0.9);
+        resolve({ api: webp, preview: c.toDataURL('image/jpeg', 0.82) });
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function cineJson(url, opts){
+  return fetch(url, opts).then(function(r){
+    return r.text().then(function(t){
+      var j = parseJson(t) || {};
+      if(!r.ok) throw new Error(j.message || ('AI Horde ответил ' + r.status));
+      return j;
+    });
+  });
+}
+function cineHeaders(key){
+  return {
+    'Content-Type': 'application/json',
+    'apikey': key || '0000000000',
+    'Client-Agent': 'kalyaki-cinema:1.0:slidy.ai'
+  };
+}
+function cineCreate(sourceDataUrl, prompt, key){
+  var b64 = String(sourceDataUrl || '').split(',')[1] || '';
+  if(!b64) return Promise.reject(new Error('Не удалось подготовить картинку'));
+  var body = {
+    prompt: prompt,
+    negative_prompt: CINE_NEG,
+    models: ['stable_diffusion'],
+    source_image: b64,
+    source_processing: 'img2img',
+    params: {
+      width: 512, height: 384, steps: 20, cfg_scale: 7,
+      sampler_name: 'k_euler_a', denoising_strength: 0.65
+    },
+    nsfw: false,
+    censor_nsfw: true
+  };
+  return cineJson(CINE_API + '/generate/async', {
+    method: 'POST', headers: cineHeaders(key), body: JSON.stringify(body)
+  }).then(function(j){
+    if(!j.id) throw new Error(j.message || 'AI Horde не вернул ID задачи');
+    return j.id;
+  });
+}
+function cinePoll(id, key){
+  return new Promise(function(resolve, reject){
+    var stopped = false;
+    function tick(){
+      if(stopped) return;
+      if(cineJob && cineJob.cancelled){ stopped = true; reject(new Error('Генерация отменена')); return; }
+      cineJson(CINE_API + '/generate/check/' + encodeURIComponent(id), { headers: cineHeaders(key) }).then(function(j){
+        if(j.faulted){ stopped = true; reject(new Error('Нейросеть не смогла снять этот кадр')); return; }
+        if(j.finished){
+          cineJson(CINE_API + '/generate/status/' + encodeURIComponent(id), { headers: cineHeaders(key) }).then(function(s){
+            if(s.faulted){ stopped = true; reject(new Error('Нейросеть не смогла снять этот кадр')); return; }
+            var g = (s.generations || [])[0];
+            if(!g || !g.img){ stopped = true; reject(new Error('AI Horde не вернул картинку')); return; }
+            stopped = true; resolve(g.img);
+          }).catch(function(e){ stopped = true; reject(e); });
+          return;
+        }
+        var msg = 'В очереди…';
+        if(j.processing > 0) msg = 'Нейросеть уже рисует…';
+        else if(typeof j.queue_position === 'number') msg = 'В очереди: позиция ' + j.queue_position;
+        if(E.neuroStatus) E.neuroStatus.textContent = msg;
+        setTimeout(tick, 2500);
+      }).catch(function(e){ stopped = true; reject(e); });
+    }
+    tick();
+  });
+}
+function cineGrab(url){
+  if(!url || url.indexOf('data:') === 0) return Promise.resolve(url || '');
+  return fetch(url).then(function(r){
+    if(!r.ok) throw new Error('image');
+    return r.blob();
+  }).then(function(blob){
+    return new Promise(function(resolve){
+      var fr = new FileReader();
+      fr.onload = function(){ resolve(fr.result); };
+      fr.onerror = function(){ resolve(url); };
+      fr.readAsDataURL(blob);
+    });
+  }).catch(function(){ return url; });
+}
+function cineFmtDate(ts){
+  try{ return new Date(ts).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+  catch(e){ return ''; }
+}
+function cineRender(items){
+  if(!E.cinemaList) return;
+  E.cinemaList.textContent = '';
+  if(E.cinemaCount) E.cinemaCount.textContent = String(items.length);
+  if(E.cinemaEmpty) E.cinemaEmpty.hidden = items.length > 0;
+  items.sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+  items.forEach(function(item){
+    var card = document.createElement('article'); card.className = 'cine-card';
+    var poster = document.createElement('div'); poster.className = 'cine-card__poster';
+    var im = document.createElement('img'); im.loading = 'lazy';
+    im.alt = item.title || 'Нейрослоп'; im.src = item.result || item.source || '';
+    im.onerror = function(){ if(item.source && im.src !== item.source) im.src = item.source; };
+    poster.appendChild(im); card.appendChild(poster);
+    var body = document.createElement('div'); body.className = 'cine-card__body';
+    var title = document.createElement('b'); title.className = 'cine-card__title'; title.textContent = item.title || 'Нейрослоп-кадр';
+    body.appendChild(title);
+    var meta = document.createElement('span'); meta.className = 'cine-card__meta';
+    meta.textContent = 'нейрослоп · ' + cineFmtDate(item.createdAt);
+    body.appendChild(meta);
+    var pr = document.createElement('p'); pr.className = 'cine-card__prompt'; pr.textContent = item.prompt || '';
+    body.appendChild(pr);
+    card.appendChild(body);
+    var actions = document.createElement('div'); actions.className = 'cine-card__actions';
+    var dl = document.createElement('a'); dl.className = 'cine-link'; dl.href = item.result || item.source || '#';
+    dl.download = 'neuroslop-' + item.id + '.jpg'; dl.textContent = 'Скачать';
+    actions.appendChild(dl);
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'cine-link cine-link--danger'; del.textContent = 'Удалить';
+    del.addEventListener('click', function(){
+      if(!window.confirm('Удалить этот нейрослоп-кадр из архива?')) return;
+      cineDel(item.id).then(cineRefreshArchive).catch(function(e){ toast('Не удалось удалить: ' + e.message); });
+    });
+    actions.appendChild(del); card.appendChild(actions);
+    E.cinemaList.appendChild(card);
+  });
+}
+function cineRefreshArchive(){
+  if(!E.cinemaList) return;
+  cineAll().then(cineRender).catch(function(e){
+    if(E.cinemaEmpty){ E.cinemaEmpty.hidden = false; E.cinemaEmpty.textContent = 'Архив недоступен: ' + e.message; }
+  });
+}
+function cineStopTimer(){
+  if(cineTimerId){ clearInterval(cineTimerId); cineTimerId = null; }
+  if(E.neuroTimer) E.neuroTimer.textContent = '';
+}
+function cineSetBusy(b){
+  if(E.neuroGo) E.neuroGo.disabled = b || !cineFileData;
+  if(E.neuroCancel) E.neuroCancel.hidden = !b;
+  if(E.neuroFile) E.neuroFile.disabled = b;
+  if(E.neuroPrompt) E.neuroPrompt.disabled = b;
+  if(E.neuroTitle) E.neuroTitle.disabled = b;
+}
+function cineStart(){
+  if(!cineFileData || cineJob) return;
+  var prompt = (E.neuroPrompt && E.neuroPrompt.value || '').trim() || CINE_PROMPT;
+  var key = cineGetKey();
+  cineJob = { cancelled: false };
+  cineSetBusy(true);
+  if(E.cinePreview) E.cinePreview.hidden = false;
+  if(E.cineSourceImg) E.cineSourceImg.src = cineFileData.preview;
+  if(E.cineResultImg) E.cineResultImg.hidden = true;
+  if(E.neuroStatus){ E.neuroStatus.textContent = 'Отправляю кадр в AI Horde…'; E.neuroStatus.className = 'cine-statusline'; }
+  var started = Date.now();
+  cineStopTimer();
+  cineTimerId = setInterval(function(){
+    if(E.neuroTimer) E.neuroTimer.textContent = ((Date.now() - started) / 1000).toFixed(1) + ' с';
+  }, 200);
+  cineCreate(cineFileData.api, prompt, key).then(function(id){
+    if(!cineJob || cineJob.cancelled) return Promise.reject(new Error('Генерация отменена'));
+    if(E.neuroStatus) E.neuroStatus.textContent = 'Задача принята, ждём видеокарту…';
+    return cinePoll(id, key);
+  }).then(function(url){
+    if(!cineJob || cineJob.cancelled) return Promise.reject(new Error('Генерация отменена'));
+    if(E.neuroStatus) E.neuroStatus.textContent = 'Готово! Сохраняю в архив…';
+    return cineGrab(url).then(function(data){
+      var item = {
+        id: uid(), kind: 'test', title: (E.neuroTitle && E.neuroTitle.value || '').trim() || 'Нейрослоп-кадр',
+        createdAt: Date.now(), prompt: prompt, source: cineFileData.preview, result: data, status: 'done'
+      };
+      return cinePut(item).then(function(){ return item; });
+    });
+  }).then(function(item){
+    if(E.cineResultImg){ E.cineResultImg.src = item.result; E.cineResultImg.hidden = false; }
+    if(E.neuroStatus){ E.neuroStatus.textContent = 'Нейрослоп готов и сохранён в архиве'; E.neuroStatus.className = 'cine-statusline is-ok'; }
+    cineRefreshArchive();
+  }).catch(function(e){
+    if(E.neuroStatus){ E.neuroStatus.textContent = 'Ошибка: ' + (e && e.message ? e.message : e); E.neuroStatus.className = 'cine-statusline is-err'; }
+  }).then(function(){
+    cineJob = null; cineStopTimer(); cineSetBusy(false);
+  });
+}
+function cineOpen(){
+  if(app.mode !== 'home') return;
+  if(location.hash !== '#cinema'){
+    try{ location.hash = 'cinema'; }catch(e){ showView('cinema'); }
+  } else {
+    showView('cinema');
+    cineRefreshArchive();
+  }
+}
+function cineClose(){
+  if(location.hash === '#cinema'){
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){ location.hash = ''; }
+  }
+  showView('home');
+}
+function cinemaInit(){
+  E.viewCinema = $('#viewCinema');
+  E.openCinemaBtn = $('#openCinemaBtn');
+  E.cinemaBackBtn = $('#cinemaBackBtn');
+  E.neuroKey = $('#neuroKey');
+  E.neuroKeySave = $('#neuroKeySave');
+  E.neuroKeyForget = $('#neuroKeyForget');
+  E.neuroKeyState = $('#neuroKeyState');
+  E.neuroFile = $('#neuroFile');
+  E.neuroFileHint = $('#neuroFileHint');
+  E.neuroPrompt = $('#neuroPrompt');
+  E.neuroTitle = $('#neuroTitle');
+  E.neuroGo = $('#neuroGo');
+  E.neuroCancel = $('#neuroCancel');
+  E.neuroStatus = $('#neuroStatus');
+  E.neuroTimer = $('#neuroTimer');
+  E.cinePreview = $('#cinePreview');
+  E.cineSourceImg = $('#cineSourceImg');
+  E.cineResultImg = $('#cineResultImg');
+  E.cinemaList = $('#cinemaList');
+  E.cinemaEmpty = $('#cinemaEmpty');
+  E.cinemaCount = $('#cinemaCount');
+  if(!E.viewCinema) return;
+  if(E.openCinemaBtn) E.openCinemaBtn.addEventListener('click', cineOpen);
+  if(E.cinemaBackBtn) E.cinemaBackBtn.addEventListener('click', cineClose);
+  if(E.neuroKeySave) E.neuroKeySave.addEventListener('click', cineSaveKey);
+  if(E.neuroKeyForget) E.neuroKeyForget.addEventListener('click', cineForgetKey);
+  if(E.neuroFile) E.neuroFile.addEventListener('change', function(){
+    var f = E.neuroFile.files && E.neuroFile.files[0];
+    if(!f) return;
+    if(E.neuroFileHint) E.neuroFileHint.textContent = 'Готовлю картинку…';
+    cineReadFile(f).then(function(d){
+      cineFileData = d;
+      if(E.neuroFileHint) E.neuroFileHint.textContent = 'Картинка готова: ' + f.name;
+      if(E.cineSourceImg) E.cineSourceImg.src = d.preview;
+      if(E.cinePreview) E.cinePreview.hidden = false;
+      if(E.cineResultImg) E.cineResultImg.hidden = true;
+      if(E.neuroGo) E.neuroGo.disabled = false;
+    }).catch(function(e){
+      cineFileData = null;
+      if(E.neuroFileHint) E.neuroFileHint.textContent = 'Не получилось: ' + e.message;
+      if(E.neuroGo) E.neuroGo.disabled = true;
+    });
+  });
+  if(E.neuroGo) E.neuroGo.addEventListener('click', cineStart);
+  if(E.neuroCancel) E.neuroCancel.addEventListener('click', function(){
+    if(cineJob) cineJob.cancelled = true;
+    cineStopTimer();
+    cineSetBusy(false);
+  });
+  window.addEventListener('hashchange', function(){
+    if(location.hash === '#cinema'){
+      if(app.mode !== 'home'){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} return; }
+      showView('cinema'); cineKeyState(); cineRefreshArchive();
+    } else if(app.view === 'cinema'){
+      showView('home');
+    }
+  });
+  cineKeyState();
+  cineRefreshArchive();
+  if(location.hash === '#cinema' && app.mode === 'home'){
+    setTimeout(function(){
+      if(location.hash === '#cinema' && app.mode === 'home'){
+        showView('cinema'); cineKeyState(); cineRefreshArchive();
+      }
+    }, 0);
+  }
+}
+
 function init(){
   E.viewHome = $('#viewHome');
   E.viewRoom = $('#viewRoom');
@@ -4638,6 +5117,7 @@ function init(){
   renderHomeDiff();
   renderHomeTheme();
   updateProfileWidgets();
+  cinemaInit();
   showView('home');
   updateConn();
   setInterval(tick, 250);
