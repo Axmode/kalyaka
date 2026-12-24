@@ -972,6 +972,83 @@ input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red
   .cine-shot__lbl{font-size:7px;padding:2px 5px}
 }
 
+/* ── кинотеатр: сеанс и съёмка ───────────────────────── */
+.cinema-entry{margin-bottom:18px}
+.cine-entry-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end;margin-top:12px}
+.cine-entry-grid .cine-field{margin-top:0}
+.cine-entry-join{min-width:0}
+.cine-entry-grid .btn{white-space:nowrap}
+.cine-conn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-d);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:auto}
+.cine-conn.is-on{color:var(--green)}
+.cine-lobby-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.cine-roomcode{display:flex;flex-direction:column;gap:2px}
+.cine-roomcode b{font-family:var(--font-d);font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:.14em;color:var(--yellow);text-shadow:0 0 26px rgba(242,196,90,.24)}
+.cine-story{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cine-story b{font-family:var(--font-d);font-size:clamp(17px,2vw,24px);line-height:1.05;text-transform:uppercase;color:var(--text);overflow-wrap:anywhere}
+.cine-story span{font-size:13px;color:var(--muted)}
+.cine-lobby-roster{margin-top:22px;border-top:1px dashed var(--line-2);padding-top:16px}
+.cine-lobby-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cine-lobby-head h3,.cine-storyboard h3{font-family:var(--font-d);font-weight:900;font-size:13px;text-transform:uppercase;margin:0;color:var(--text)}
+.cine-players{display:flex;flex-wrap:wrap;gap:9px}
+.cine-lobby-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.cine-toggle{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-d);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(7,5,11,.4)}
+.cine-toggle input{accent-color:var(--red);width:16px;height:16px;cursor:pointer}
+.cine-lobby-start{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.cine-gamehead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:14px;padding:14px 18px;background:var(--panel);border:1px solid var(--line-2);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.cine-gamehead__scene h1{font-family:var(--font-d);font-weight:900;font-size:clamp(20px,2.8vw,34px);line-height:1.05;margin:7px 0 0;text-transform:uppercase;color:var(--text);letter-spacing:-.02em;overflow-wrap:anywhere}
+.cine-gamehead__scene p{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.cine-gamehead__timer{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:96px}
+.cine-gamehead__timer b{font-family:var(--font-d);font-weight:900;font-size:42px;line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums}
+.cine-gamehead__timer b.is-low{color:#FF6A5C;text-shadow:0 0 18px rgba(226,58,46,.5)}
+.cine-stage{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+.cine-board{min-width:0}
+.cine-canvas-wrap{position:relative;aspect-ratio:5/3;background:#F5ECD8;border:2px solid rgba(242,196,90,.35);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.8),0 0 40px rgba(226,58,46,.16)}
+#cineCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;pointer-events:auto}
+#viewCineGame:not(.is-drawer) #cineCanvas{cursor:default}
+.cine-premiere{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:14px;align-items:center;padding:16px;background:rgba(8,6,12,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--text)}
+.cine-premiere__frame{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#08060D;aspect-ratio:5/3}
+.cine-premiere__frame img{display:block;width:100%;height:100%;object-fit:contain;background:#08060D}
+.cine-premiere__meta{min-width:0}
+.cine-premiere__meta h2{font-family:var(--font-d);font-weight:900;font-size:clamp(20px,2.3vw,30px);line-height:1;margin:7px 0 8px;text-transform:uppercase;color:var(--yellow);overflow-wrap:anywhere}
+.cine-premiere__meta p{font-size:14px;line-height:1.35;color:var(--text);margin:0 0 8px}
+.cine-premiere__note{display:inline-block;font-family:var(--font-d);font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid rgba(89,201,138,.4);border-radius:99px;padding:4px 7px}
+.cine-premiere__controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cine-premiere__controls .btn{padding:8px 10px;font-size:8.5px}
+.cine-sidepanel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cine-tools{display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--panel);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.cine-tools.is-locked{opacity:.55}
+.cine-swatches{display:flex;flex-wrap:wrap;gap:7px}
+.cine-swatch{width:27px;height:27px;border-radius:50%;border:1px solid rgba(244,232,215,.35);background:var(--c);box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer;padding:0}
+.cine-swatch.is-on{box-shadow:0 0 0 3px #0A0710,0 0 0 5px var(--yellow),0 0 16px rgba(242,196,90,.35)}
+.cine-widths{display:flex;gap:6px;align-items:center}
+.cine-wbtn{width:34px;height:30px;border-radius:9px;border:1px solid var(--line-2);background:#0A0710;color:var(--text);font-size:11px;line-height:1;cursor:pointer}
+.cine-wbtn.is-on{background:var(--yellow);color:#1B1016;border-color:rgba(242,196,90,.8)}
+.cine-tools .btn{padding:9px 10px;font-size:9px}
+.cine-storyboard{padding:14px;background:var(--panel);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.cine-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.cine-frame{position:relative;aspect-ratio:5/3;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#08060D;display:grid;place-items:center}
+.cine-frame.is-now{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(242,196,90,.3),0 0 18px rgba(242,196,90,.2)}
+.cine-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.cine-frame__n{position:absolute;top:3px;left:4px;z-index:1;font-family:var(--font-d);font-size:8px;font-weight:900;color:var(--text);background:rgba(7,5,11,.75);border-radius:4px;padding:1px 4px}
+.cine-frame__ph{color:#67596C;font-family:var(--font-d);font-size:18px}
+.cine-frame__ai{position:absolute;right:3px;bottom:3px;z-index:1;font-size:11px;filter:drop-shadow(0 0 6px rgba(242,196,90,.5))}
+@media (max-width:960px){
+  .cine-stage{grid-template-columns:1fr}
+  .cine-sidepanel{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .cine-premiere{grid-template-columns:1fr;padding:12px}
+  .cine-premiere__frame{max-height:44vh}
+}
+@media (max-width:720px){
+  .cine-entry-grid{grid-template-columns:1fr}
+  .cine-lobby-top{grid-template-columns:1fr;gap:12px}
+  .cine-lobby-top .btn{justify-self:start}
+  .cine-gamehead{grid-template-columns:1fr;gap:8px}
+  .cine-gamehead__timer{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center}
+  .cine-gamehead__timer b{font-size:30px}
+  .cine-sidepanel{grid-template-columns:1fr}
+  .cine-premiere{position:relative;inset:auto;min-height:240px}
+}
+
 </style>
 </head>
 <body>
@@ -1151,6 +1228,25 @@ input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red
       <h1 class="cinema-title">КИНОТЕАТР</h1>
       <p class="cinema-sub">Здесь хранятся кадры, которые нейросеть пересняла из ваших каракулей. Архив пока локальный — для этого браузера.</p>
     </header>
+    <section class="cinema-panel cinema-entry" aria-labelledby="cineEntryTitle">
+      <div class="cinema-panel__head"><h2 id="cineEntryTitle">Новый сеанс</h2><span class="cine-key-state" id="cineEntryKeyState">нейрослоп</span></div>
+      <p class="hint">Соберите до 6 режиссёров. История выбирается случайно: каждый получает свою сцену по порядку, а кадры складываются в один фильм.</p>
+      <div class="cine-entry-grid">
+        <div class="cine-field">
+          <label class="field-label" for="cineNickInput">Ваше имя</label>
+          <input id="cineNickInput" type="text" maxlength="14" placeholder="Например, Аня" autocomplete="nickname">
+        </div>
+        <button class="btn btn--blue btn--xl" id="cineCreateBtn" type="button">Создать сеанс →</button>
+        <div class="cine-entry-join">
+          <label class="field-label" for="cineCodeInput">Войти по коду</label>
+          <div class="join-line">
+            <input id="cineCodeInput" class="code-in" type="text" maxlength="4" placeholder="КОД" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            <button class="btn btn--dark btn--xl" id="cineJoinBtn" type="button">Войти</button>
+          </div>
+        </div>
+      </div>
+      <p class="entry__err" id="cineEntryErr" role="alert"></p>
+    </section>
     <div class="cinema-grid">
       <section class="cinema-panel" aria-labelledby="neuroTitle">
         <div class="cinema-panel__head"><h2 id="neuroTitle">Нейро-гримёрка</h2><span class="cine-key-state" id="neuroKeyState">анонимный режим</span></div>
@@ -1190,6 +1286,110 @@ input[type="text"]:focus,.theme-select:focus-visible{outline:2px solid var(--red
         <div class="cine-empty" id="cinemaEmpty">Пока пусто. Загрузи картинку и сделай первый нейрослоп.</div>
         <div class="cine-list" id="cinemaList"></div>
       </section>
+    </div>
+  </main>
+</div>
+
+<div class="view" id="viewCineRoom" hidden>
+  <nav class="wrap home-tabs cinema-tabs" aria-label="Сеанс">
+    <button class="tabbtn" id="cineRoomBack" type="button">← Выйти</button>
+    <span class="tabbtn is-on">🎬 Съёмочная площадка</span>
+    <span class="cine-conn" id="cineRoomConn">связь…</span>
+  </nav>
+  <main class="wrap cinema">
+    <header class="cinema-hero cinema-hero--lobby">
+      <p class="event-tag">киносеанс · случайная история</p>
+      <h1 class="cinema-title">СЪЁМОЧНАЯ ПЛОЩАДКА</h1>
+      <p class="cinema-sub">Каждый игрок получает свою сцену. Сцены идут по порядку и складываются в один сюжет, а потом нейросеть переснимает каждый кадр.</p>
+    </header>
+    <section class="cinema-panel cine-lobby" aria-label="Лобби сеанса">
+      <div class="cine-lobby-top">
+        <div class="cine-roomcode"><span class="field-label">код сеанса</span><b id="cineRoomCode">----</b></div>
+        <div class="cine-story"><span class="field-label">история</span><b id="cineStoryTitle">—</b><span id="cineStoryGenre"></span></div>
+        <button class="btn btn--ghost" id="cineRerollBtn" type="button">Другая история</button>
+      </div>
+      <div class="cine-lobby-roster">
+        <div class="cine-lobby-head"><h3>Режиссёры</h3><span class="count-tag" id="cineCount">1 / 6</span></div>
+        <div class="cine-players" id="cinePlayers"></div>
+      </div>
+      <div class="cine-lobby-actions">
+        <button class="btn btn--ghost" id="cineCopyLinkBtn" type="button">Скопировать ссылку</button>
+        <button class="btn btn--ghost" id="cineCopyCodeBtn" type="button">Скопировать код</button>
+        <label class="cine-toggle"><input type="checkbox" id="cineNeuroOn" checked> <span>Нейрослоп-премьера</span></label>
+      </div>
+      <div class="cine-lobby-start">
+        <button class="btn btn--green btn--xl" id="cineStartBtn" type="button">Начать съёмку →</button>
+        <p class="wait-host" id="cineWait" hidden>Ждём, когда ведущий начнёт съёмку…</p>
+        <p class="hint" id="cineLobbyHint"></p>
+      </div>
+      <p class="hint">В сеансе до 6 режиссёров. Если игроков меньше, кадры рисуются по кругу.</p>
+    </section>
+  </main>
+</div>
+
+<div class="view" id="viewCineGame" hidden>
+  <nav class="wrap home-tabs cinema-tabs" aria-label="Съёмка">
+    <button class="tabbtn" id="cineGameLeave" type="button">← Выйти</button>
+    <span class="tabbtn is-on">🎬 Съёмка</span>
+    <span class="cine-conn" id="cineGameConn">связь…</span>
+  </nav>
+  <main class="wrap cinema cine-game">
+    <header class="cine-gamehead">
+      <div class="cine-gamehead__scene">
+        <span class="kicker" id="cineFrameKicker">кадр 1 из 6</span>
+        <h1 id="cineScene">…</h1>
+        <p id="cineStorySub"></p>
+      </div>
+      <div class="cine-gamehead__timer">
+        <span class="kicker">до конца</span><b id="cineTimer">60</b>
+        <button class="btn btn--ghost" id="cineSkipBtn" type="button" hidden>Завершить кадр</button>
+      </div>
+    </header>
+    <div class="cine-stage">
+      <div class="cine-board">
+        <div class="cine-canvas-wrap">
+          <canvas id="cineCanvas" width="1000" height="600" aria-label="Холст кадра"></canvas>
+          <div class="cine-premiere" id="cinePremiere" hidden>
+            <div class="cine-premiere__frame"><img id="cinePremiereImg" alt="Кадр фильма"></div>
+            <div class="cine-premiere__meta">
+              <span class="kicker" id="cinePremiereCount">кадр 1 из 6</span>
+              <h2 id="cinePremiereTitle">Киносеанс</h2>
+              <p id="cinePremiereScene"></p>
+              <span class="cine-premiere__note" id="cinePremiereNote">нейрослоп</span>
+              <div class="cine-premiere__controls" id="cinePremiereControls" hidden>
+                <button class="btn btn--ghost" id="cineToggleAI" type="button">Показать оригинал</button>
+                <button class="btn btn--ghost" id="cinePremierePrev" type="button">←</button>
+                <button class="btn btn--ghost" id="cinePremiereNext" type="button">→</button>
+                <button class="btn btn--green" id="cineToArchive" type="button" hidden>В киноархив</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="cineRoleHint"></p>
+      </div>
+      <aside class="cine-sidepanel">
+        <div class="cine-tools" id="cineTools">
+          <span class="field-label">Цвет</span>
+          <div class="cine-swatches">
+            <button class="cine-swatch is-on" data-cr-color="#16130F" type="button" style="--c:#16130F" aria-label="Чёрный"></button>
+            <button class="cine-swatch" data-cr-color="#E23A2E" type="button" style="--c:#E23A2E" aria-label="Красный"></button>
+            <button class="cine-swatch" data-cr-color="#F2C45A" type="button" style="--c:#F2C45A" aria-label="Золотой"></button>
+            <button class="cine-swatch" data-cr-color="#2C6BED" type="button" style="--c:#2C6BED" aria-label="Синий"></button>
+            <button class="cine-swatch" data-cr-color="#2F9C68" type="button" style="--c:#2F9C68" aria-label="Зелёный"></button>
+            <button class="cine-swatch" data-cr-color="#7C4DFF" type="button" style="--c:#7C4DFF" aria-label="Фиолетовый"></button>
+            <button class="cine-swatch" data-cr-color="#FF8FB0" type="button" style="--c:#FF8FB0" aria-label="Розовый"></button>
+            <button class="cine-swatch" data-cr-color="#FFFFFF" type="button" style="--c:#FFFFFF" aria-label="Белый"></button>
+          </div>
+          <span class="field-label">Толщина</span>
+          <div class="cine-widths">
+            <button class="cine-wbtn" data-cr-width="4" type="button">•</button>
+            <button class="cine-wbtn is-on" data-cr-width="9" type="button">●</button>
+            <button class="cine-wbtn" data-cr-width="18" type="button">⬤</button>
+          </div>
+          <button class="btn btn--ghost" id="cineClearBtn" type="button">Очистить кадр</button>
+        </div>
+        <div class="cine-storyboard"><h3>Кадры</h3><div class="cine-frames" id="cineFrames"></div></div>
+      </aside>
     </div>
   </main>
 </div>
@@ -2586,7 +2786,9 @@ function showView(name){
   E.viewRoom.hidden = name !== 'room';
   E.viewGame.hidden = name !== 'game';
   if(E.viewCinema) E.viewCinema.hidden = name !== 'cinema';
-  E.appbar.hidden = name === 'home' || name === 'cinema';
+  if(E.viewCineRoom) E.viewCineRoom.hidden = name !== 'cinerom';
+  if(E.viewCineGame) E.viewCineGame.hidden = name !== 'cinegame';
+  E.appbar.hidden = name === 'home' || name === 'cinema' || name === 'cinerom' || name === 'cinegame';
   document.body.setAttribute('data-view', name);
   if(name === 'game'){
     requestAnimationFrame(function(){ setupCanvas(); fitWordDisplay(); });
@@ -4635,6 +4837,192 @@ function bindEvents(){
   });
 }
 
+/* ── Истории для «Кинотеатра» ─────────────────────────── */
+var CINE_STORIES = [
+  {
+    title: 'Тёмный ангел и потерянный нимб',
+    genre: 'тёмная сказка',
+    style: 'dark gothic winter fairy tale, black wings, red lanterns, snow, cinematic lighting',
+    beats: [
+      { s: 'Тёмный ангел просыпается на крыше заснеженного города и ищет свой нимб.', ai: 'a dark angel with black wings waking up on a snowy rooftop, looking for a lost halo' },
+      { s: 'Он спускается на площадь, где горит огромная ёлка.', ai: 'the dark angel landing on a town square with a huge glowing Christmas tree' },
+      { s: 'В ветвях ёлки он замечает золотой нимб.', ai: 'the angel noticing a golden halo hanging in the branches of the Christmas tree' },
+      { s: 'Ангел тянется за нимбом, но ёлка оживает.', ai: 'the Christmas tree coming alive with glowing eyes as the angel reaches for the halo' },
+      { s: 'Погоня по крышам: ангел удирает от ожившей ёлки.', ai: 'the dark angel running across snowy rooftops chased by a giant living Christmas tree' },
+      { s: 'Финал: ангел надевает нимб, и они с ёлкой танцуют под снегом.', ai: 'the dark angel putting on the golden halo and dancing with the Christmas tree in falling snow' }
+    ]
+  },
+  {
+    title: 'Похищение подарков',
+    genre: 'новогодняя комедия',
+    style: 'cozy cartoon New Year comedy, colorful, warm lights, cinematic',
+    beats: [
+      { s: 'В новогоднюю ночь из-под ёлки таинственно исчезает коробка с подарками.', ai: 'a gift box mysteriously disappearing from under a Christmas tree on New Year night' },
+      { s: 'Снеговик-детектив находит следы на снегу.', ai: 'a snowman detective examining footprints in fresh snow' },
+      { s: 'Следы ведут на кухню, где сидит кот с бантом.', ai: 'the trail leading to a cozy kitchen where a cat with a bow sits near the fridge' },
+      { s: 'Кот открывает коробку, а там — щенок.', ai: 'the cat opening the gift box and a puppy jumping out' },
+      { s: 'Щенок убегает с мишурой по всей квартире.', ai: 'the puppy running through the apartment tangled in shiny tinsel' },
+      { s: 'Финал: все пьют какао и смеются, подарки спасены.', ai: 'everyone drinking cocoa and laughing around the Christmas tree, gifts saved' }
+    ]
+  },
+  {
+    title: 'Космический кот',
+    genre: 'космическая комедия',
+    style: 'retro sci-fi cartoon, stars, neon, cinematic',
+    beats: [
+      { s: 'Кот-космонавт стартует с балкона на самодельной ракете.', ai: 'a cat astronaut launching from a balcony on a homemade rocket' },
+      { s: 'Он пролетает мимо планеты из сыра.', ai: 'the cat flying past a planet made of cheese' },
+      { s: 'На корабль нападает инопланетная рыба.', ai: 'a giant alien fish attacking the cat small spaceship' },
+      { s: 'Кот приманивает рыбу удочкой.', ai: 'the cat catching the alien fish with a fishing rod in space' },
+      { s: 'Корабль садится на планету кошачьей мяты.', ai: 'the spaceship landing on a planet covered with catnip' },
+      { s: 'Финал: кот возвращается домой с рыбой и звездой.', ai: 'the cat returning home holding a giant fish and a star' }
+    ]
+  },
+  {
+    title: 'Пиратский суп',
+    genre: 'морское приключение',
+    style: 'pirate adventure cartoon, stormy sea, treasure, cinematic',
+    beats: [
+      { s: 'Пиратский корабль плывёт по морю в поисках сундука.', ai: 'a pirate ship sailing on a stormy sea searching for treasure' },
+      { s: 'На палубе повар-пират варит суп из водорослей.', ai: 'a pirate cook stirring a pot of seaweed soup on deck' },
+      { s: 'Из супа выпрыгивает осьминог и хватает карту.', ai: 'an octopus jumping out of the soup and grabbing a treasure map' },
+      { s: 'Осьминог удирает на остров.', ai: 'the octopus running away to a tropical island with the map' },
+      { s: 'Пираты находят сундук, но он заперт на замок из ракушек.', ai: 'pirates finding a treasure chest locked with seashells' },
+      { s: 'Финал: осьминог открывает сундук, и все едят суп вместе.', ai: 'the octopus opening the chest, everyone eating soup together on the beach' }
+    ]
+  },
+  {
+    title: 'Детектив и пропавшая гирлянда',
+    genre: 'детектив',
+    style: 'noir detective comedy, rainy city, neon, cinematic',
+    beats: [
+      { s: 'В городе перед праздником пропадает главная гирлянда.', ai: 'a big festive garland missing from a city street at night' },
+      { s: 'Детектив в плаще осматривает пустую площадь.', ai: 'a detective in a trench coat examining an empty town square' },
+      { s: 'Он находит запутанный провод, ведущий к зоопарку.', ai: 'the detective following a tangled wire to the zoo' },
+      { s: 'В вольере сидит панда, вся в лампочках.', ai: 'a panda sitting in a zoo cage covered in glowing Christmas lights' },
+      { s: 'Панда пыталась сделать себе ночник.', ai: 'the panda proudly showing a homemade night lamp made of garland' },
+      { s: 'Финал: гирлянду вешают обратно, панда становится главным электриком.', ai: 'the garland returned to the city street, the panda wearing an electrician hat' }
+    ]
+  },
+  {
+    title: 'Ночь в музее',
+    genre: 'мистическая комедия',
+    style: 'magical museum at night, warm lights, slightly spooky, cinematic',
+    beats: [
+      { s: 'Ночной сторож засыпает в музее.', ai: 'a night guard falling asleep in a museum hall' },
+      { s: 'Статуи оживают и начинают спорить.', ai: 'museum statues coming alive and arguing with each other' },
+      { s: 'Динозавр пытается съесть картину с фруктами.', ai: 'a dinosaur skeleton trying to eat a painting of fruit' },
+      { s: 'Сторож просыпается и видит погоню.', ai: 'the guard waking up and seeing a chase through the museum' },
+      { s: 'Он свистит, и все экспонаты замирают.', ai: 'the guard whistling, all exhibits freezing in place' },
+      { s: 'Финал: утром статуи стоят с табличкой «Мы не двигались».', ai: 'morning in the museum, statues holding a sign saying we did not move' }
+    ]
+  },
+  {
+    title: 'Офисный апокалипсис',
+    genre: 'офисная комедия',
+    style: 'office comedy, fluorescent lights, chaotic, cinematic',
+    beats: [
+      { s: 'В понедельник в офисе отключают кофемашину.', ai: 'an office on Monday morning with a broken coffee machine' },
+      { s: 'Сотрудники объявляют чрезвычайное положение.', ai: 'office workers panicking around an empty coffee machine' },
+      { s: 'Начальник приносит один стакан кофе и прячет его в сейфе.', ai: 'a boss hiding a single cup of coffee in a safe' },
+      { s: 'Коллеги устраивают засаду у кулера.', ai: 'office workers ambushing each other near a water cooler' },
+      { s: 'Курьер привозит 100 стаканов кофе.', ai: 'a courier delivering a hundred cups of coffee to the office' },
+      { s: 'Финал: все пьют кофе, а кофемашина получает повышение.', ai: 'everyone drinking coffee and the coffee machine wearing a promotion badge' }
+    ]
+  },
+  {
+    title: 'Робот и ёлка',
+    genre: 'фантастика',
+    style: 'friendly sci-fi, small robot, Christmas, cinematic',
+    beats: [
+      { s: 'На свалке робот находит старую ёлку.', ai: 'a small robot finding an old Christmas tree at a junkyard' },
+      { s: 'Он собирает гирлянду из лампочек и проводов.', ai: 'the robot building a garland from old bulbs and wires' },
+      { s: 'Гирлянда вспыхивает и начинает летать.', ai: 'the garland lighting up and floating around the robot' },
+      { s: 'Робот пытается поймать гирлянду магнитом.', ai: 'the robot chasing a flying garland with a magnet' },
+      { s: 'Гирлянда опутывает робота и превращает его в ёлку.', ai: 'the garland wrapping around the robot, turning it into a Christmas tree' },
+      { s: 'Финал: дети водят хоровод вокруг робота-ёлки.', ai: 'children dancing in a circle around the robot Christmas tree' }
+    ]
+  },
+  {
+    title: 'Динозавр на кухне',
+    genre: 'семейная комедия',
+    style: 'bright family cartoon, sunny kitchen, tiny dinosaur, cinematic',
+    beats: [
+      { s: 'Утром из холодильника вылезает маленький динозавр.', ai: 'a tiny dinosaur climbing out of a refrigerator in the morning' },
+      { s: 'Он съедает все котлеты.', ai: 'the tiny dinosaur eating all the meatballs from a plate' },
+      { s: 'Мама заходит на кухню и видит следы.', ai: 'a mother entering the kitchen and seeing dinosaur footprints' },
+      { s: 'Динозавр прячется в шкафу с кастрюлями.', ai: 'the dinosaur hiding inside a cupboard full of pots' },
+      { s: 'Кастрюли падают, динозавр выбегает.', ai: 'pots falling out of the cupboard as the dinosaur runs away' },
+      { s: 'Финал: динозавр становится домашним поваром.', ai: 'the dinosaur wearing a chef hat, cooking in the kitchen' }
+    ]
+  },
+  {
+    title: 'Ведьма и доставка',
+    genre: 'магия',
+    style: 'whimsical magic, cozy cottage, potions, cinematic',
+    beats: [
+      { s: 'Ведьма заказывает доставку продуктов для зелья.', ai: 'a witch ordering grocery delivery for a magic potion' },
+      { s: 'Курьер приносит коробку с живой лягушкой.', ai: 'a courier delivering a box with a live frog' },
+      { s: 'Лягушка выпрыгивает и прыгает по котлу.', ai: 'the frog jumping out and hopping over a bubbling cauldron' },
+      { s: 'Зелье взрывается и превращает кота в дракона.', ai: 'the potion exploding and turning the witch cat into a small dragon' },
+      { s: 'Дракон улетает в окно.', ai: 'the little dragon flying out of the window' },
+      { s: 'Финал: ведьма и лягушка летят на драконе за ужином.', ai: 'the witch and the frog riding the dragon to buy dinner' }
+    ]
+  },
+  {
+    title: 'Рыцарь и дракон',
+    genre: 'фэнтези',
+    style: 'epic fairy tale, castle, friendly dragon, cinematic',
+    beats: [
+      { s: 'Рыцарь получает письмо: дракон украл принцессу.', ai: 'a knight reading a letter saying a dragon kidnapped a princess' },
+      { s: 'Он скачет через тёмный лес.', ai: 'the knight riding a horse through a dark forest' },
+      { s: 'У пещеры он видит огромного дракона.', ai: 'the knight seeing a huge dragon at the entrance to a cave' },
+      { s: 'Дракон вместо рычания предлагает чай.', ai: 'the dragon offering the knight a cup of tea instead of roaring' },
+      { s: 'Принцесса играет с драконом в шахматы.', ai: 'the princess playing chess with the dragon inside the cave' },
+      { s: 'Финал: рыцарь присоединяется к чаепитию.', ai: 'the knight joining the dragon and princess for tea' }
+    ]
+  },
+  {
+    title: 'Майнкрафт: крипер украл торт',
+    genre: 'майнкрафт',
+    style: 'blocky Minecraft world, pixel art, cubic snow, cinematic',
+    beats: [
+      { s: 'Стив заходит на кухню и видит пустой стол.', ai: 'Steve entering a blocky kitchen and seeing an empty table' },
+      { s: 'На полу — зелёные следы крипера.', ai: 'green creeper footprints on the floor' },
+      { s: 'Стив идёт по следам через деревню.', ai: 'Steve following the footprints through a blocky village' },
+      { s: 'Крипер прячется за ёлкой с тортом.', ai: 'a creeper hiding behind a Christmas tree holding a cake' },
+      { s: 'Стив протягивает ему алмаз.', ai: 'Steve offering a diamond to the creeper' },
+      { s: 'Финал: они едят торт под снегом из кубиков.', ai: 'Steve and the creeper eating cake under blocky snow' }
+    ]
+  },
+  {
+    title: 'Коты-шпионы',
+    genre: 'шпионская комедия',
+    style: 'spy comedy, cats, night city, cinematic',
+    beats: [
+      { s: 'Кот-шпион получает задание: найти пропавшую сметану.', ai: 'a spy cat receiving a mission to find missing sour cream' },
+      { s: 'Он надевает чёрные очки и выходит на крышу.', ai: 'the spy cat putting on black glasses and walking on a rooftop' },
+      { s: 'По следам сметаны он добирается до мышиной норы.', ai: 'following a trail of sour cream to a mouse hole' },
+      { s: 'Мыши устроили тайную вечеринку.', ai: 'mice having a secret party with stolen sour cream' },
+      { s: 'Кот пытается схватить банку, но мыши его замечают.', ai: 'the cat trying to grab the sour cream jar while the mice notice' },
+      { s: 'Финал: все вместе едят блины со сметаной.', ai: 'the cat and mice eating pancakes with sour cream together' }
+    ]
+  },
+  {
+    title: 'Поезд в полночь',
+    genre: 'мистика',
+    style: 'mysterious night train, fog, warm windows, cinematic',
+    beats: [
+      { s: 'Полуночный поезд останавливается среди поля.', ai: 'a midnight train stopping in the middle of a snowy field' },
+      { s: 'В вагон входит пассажир без лица.', ai: 'a faceless passenger entering a train carriage' },
+      { s: 'Проводник просит у него билет.', ai: 'a train conductor asking the passenger for a ticket' },
+      { s: 'Вместо билета пассажир даёт светящийся шар.', ai: 'the passenger giving the conductor a glowing orb instead of a ticket' },
+      { s: 'Шар показывает, где спрятан новогодний подарок.', ai: 'the glowing orb showing a hidden New Year present' },
+      { s: 'Финал: поезд приезжает к ёлке, все получают подарки.', ai: 'the train arriving at a giant Christmas tree, everyone receiving gifts' }
+    ]
+  }
+];
+
 /* ── Кинотеатр: архив и нейрослоп ─────────────────────── */
 var CINE_DB_NAME = 'kalyakiCinema', CINE_STORE = 'items', CINE_KEY = 'klk_neuro_key';
 var CINE_API = 'https://aihorde.net/api/v2';
@@ -4748,7 +5136,7 @@ function cineHeaders(key){
     'Client-Agent': 'kalyaki-cinema:1.0:slidy.ai'
   };
 }
-function cineCreate(sourceDataUrl, prompt, key){
+function cineCreate(sourceDataUrl, prompt, key, w, h){
   var b64 = String(sourceDataUrl || '').split(',')[1] || '';
   if(!b64) return Promise.reject(new Error('Не удалось подготовить картинку'));
   var body = {
@@ -4758,7 +5146,7 @@ function cineCreate(sourceDataUrl, prompt, key){
     source_image: b64,
     source_processing: 'img2img',
     params: {
-      width: 512, height: 384, steps: 20, cfg_scale: 7,
+      width: w || 512, height: h || 384, steps: 20, cfg_scale: 7,
       sampler_name: 'k_euler_a', denoising_strength: 0.65
     },
     nsfw: false,
@@ -4771,12 +5159,12 @@ function cineCreate(sourceDataUrl, prompt, key){
     return j.id;
   });
 }
-function cinePoll(id, key){
+function cinePoll(id, key, job){
   return new Promise(function(resolve, reject){
-    var stopped = false;
+    var stopped = false; var watchdog = (job !== undefined ? job : cineJob);
     function tick(){
       if(stopped) return;
-      if(cineJob && cineJob.cancelled){ stopped = true; reject(new Error('Генерация отменена')); return; }
+      if(watchdog && watchdog.cancelled){ stopped = true; reject(new Error('Генерация отменена')); return; }
       cineJson(CINE_API + '/generate/check/' + encodeURIComponent(id), { headers: cineHeaders(key) }).then(function(j){
         if(j.faulted){ stopped = true; reject(new Error('Нейросеть не смогла снять этот кадр')); return; }
         if(j.finished){
@@ -4833,7 +5221,7 @@ function cineRender(items){
     var title = document.createElement('b'); title.className = 'cine-card__title'; title.textContent = item.title || 'Нейрослоп-кадр';
     body.appendChild(title);
     var meta = document.createElement('span'); meta.className = 'cine-card__meta';
-    meta.textContent = 'нейрослоп · ' + cineFmtDate(item.createdAt);
+    meta.textContent = (item.kind === 'film' ? 'фильм · ' + (item.frames ? item.frames.length : 0) + ' кадров · ' : 'нейрослоп · ') + cineFmtDate(item.createdAt);
     body.appendChild(meta);
     var pr = document.createElement('p'); pr.className = 'cine-card__prompt'; pr.textContent = item.prompt || '';
     body.appendChild(pr);
@@ -4909,6 +5297,7 @@ function cineStart(){
 }
 function cineOpen(){
   if(app.mode !== 'home') return;
+  if(app.cine && app.cine.active && typeof crShowCurrent === 'function'){ crShowCurrent(); return; }
   if(location.hash !== '#cinema'){
     try{ location.hash = 'cinema'; }catch(e){ showView('cinema'); }
   } else {
@@ -4917,6 +5306,7 @@ function cineOpen(){
   }
 }
 function cineClose(){
+  if(app.cine && app.cine.active && typeof crLeave === 'function'){ crLeave(); return; }
   if(location.hash === '#cinema'){
     try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){ location.hash = ''; }
   }
@@ -4982,6 +5372,7 @@ function cinemaInit(){
   });
   cineKeyState();
   cineRefreshArchive();
+  if(typeof crInit === 'function') crInit();
   if(location.hash === '#cinema' && app.mode === 'home'){
     setTimeout(function(){
       if(location.hash === '#cinema' && app.mode === 'home'){
@@ -4989,6 +5380,884 @@ function cinemaInit(){
       }
     }, 0);
   }
+}
+
+/* ── Кинотеатр: комната, съёмка кадров и премьера ─────── */
+var CR_MAX_PLAYERS = 6;
+var CR_FRAMES = 6;
+var CR_FRAME_MS = 60000;
+var CR_PREM_MS = 3200;
+var CR_COLORS = ['#16130F', '#E23A2E', '#F2C45A', '#2C6BED', '#2F9C68', '#7C4DFF', '#FF8FB0', '#FFFFFF'];
+var CR_WIDTHS = [4, 9, 18];
+var crCtx = null, crCanvas = null;
+
+function crTopics(code){
+  var base = 'klk/2/' + code + '/';
+  return { state: base + 'state', stream: base + 'stream', inbox: base + 'inbox' };
+}
+function crFreshState(){
+  app.cine = {
+    active: false, role: null, code: null, tp: null, phase: 'lobby', hostId: null,
+    players: [], hostClients: [], activeClient: null, candidates: [], joined: false,
+    roomShown: false, bootTimer: null, joinTimer: null, lastStateAt: 0, lastStatePublish: 0,
+    lastHelloAt: 0, lastBeatAt: 0, storyIndex: 0, story: null, total: CR_FRAMES,
+    frameIndex: 0, drawerId: null, scene: '', frameEndsAt: 0, endsLocal: 0,
+    frames: [], ops: [], aiQueue: [], aiBusy: false, neuro: true,
+    premiereIndex: 0, premierePlaying: false, premiereDone: false, premiereNextAt: 0, saved: false,
+    showAI: true, color: '#16130F', width: 9, draw: { active: false, pointer: null, last: null, stroke: 0, buf: [], lastFlush: 0 },
+    canvasReady: !!crCtx
+  };
+}
+function crCurrentStory(){
+  if(!app.cine.story && CINE_STORIES.length){
+    if(!app.cine.storyIndex || app.cine.storyIndex >= CINE_STORIES.length) app.cine.storyIndex = Math.floor(Math.random() * CINE_STORIES.length);
+    app.cine.story = CINE_STORIES[app.cine.storyIndex];
+  }
+  return app.cine.story;
+}
+function crRandomStory(){
+  app.cine.storyIndex = Math.floor(Math.random() * CINE_STORIES.length);
+  app.cine.story = CINE_STORIES[app.cine.storyIndex];
+}
+function crEntryMsg(t){ if(E.cineEntryErr) E.cineEntryErr.textContent = t || ''; }
+function crUpdateConn(){
+  var text = 'связь…', on = false;
+  if(app.cine.role === 'host'){
+    var n = 0;
+    app.cine.hostClients.forEach(function(c){ if(c.connected) n++; });
+    on = n > 0; text = on ? 'онлайн' : 'связь…';
+  } else if(app.cine.role === 'guest'){
+    on = !!(app.cine.activeClient && app.cine.activeClient.connected);
+    text = on ? 'онлайн' : 'связь…';
+  }
+  if(E.cineRoomConn){ E.cineRoomConn.textContent = text; E.cineRoomConn.classList.toggle('is-on', on); }
+  if(E.cineGameConn){ E.cineGameConn.textContent = text; E.cineGameConn.classList.toggle('is-on', on); }
+}
+function crInviteLink(){
+  if(!app.cine.code) return '';
+  var extra = qs.get('ws') ? ('&ws=' + encodeURIComponent(qs.get('ws'))) : '';
+  return location.origin + location.pathname + '?cine=' + app.cine.code + extra;
+}
+function crCopyLink(){
+  if(!app.cine.code) return;
+  copyText(crInviteLink()).then(function(){ toast('Ссылка на сеанс скопирована'); }, function(){
+    if(fallbackCopy(crInviteLink())) toast('Ссылка на сеанс скопирована');
+    else toast('Не удалось скопировать. Код сеанса: ' + app.cine.code);
+  });
+}
+function crCopyCode(){
+  if(!app.cine.code) return;
+  copyText(app.cine.code).then(function(){ toast('Код сеанса скопирован'); }, function(){ toast('Код сеанса: ' + app.cine.code); });
+}
+function crPlayerList(){
+  return app.cine.players.map(function(p){
+    return { id: p.id, name: p.name, online: (p.id === me.id) || (!!p.lastSeen && Date.now() - p.lastSeen < 13000),
+      lvl: p.lvl || 1, title: p.title || 'Новичок', badges: p.badges || 0 };
+  });
+}
+function crBuildState(){
+  var now = Date.now();
+  var st = {
+    v: 2, kind: 'cinema', room: app.cine.code, hostId: me.id, ts: now, phase: app.cine.phase,
+    players: crPlayerList(), total: app.cine.total, storyTitle: app.cine.story ? app.cine.story.title : '',
+    storyGenre: app.cine.story ? app.cine.story.genre : '', neuro: !!app.cine.neuro,
+    frameIndex: app.cine.frameIndex || 0, drawerId: app.cine.drawerId || null, scene: app.cine.scene || '',
+    premiereIndex: app.cine.premiereIndex || 0, premierePlaying: !!app.cine.premierePlaying,
+    premiereDone: !!app.cine.premiereDone,
+    ai: (app.cine.frames || []).map(function(f){ return f && f.ai ? f.ai : ''; })
+  };
+  if(app.cine.phase === 'drawing') st.endsIn = Math.max(0, (app.cine.frameEndsAt || now) - now);
+  return st;
+}
+function crHostStream(obj){
+  if(app.cine.role !== 'host' || !app.cine.tp) return;
+  var s = JSON.stringify(obj);
+  app.cine.hostClients.forEach(function(c){ c.publish(app.cine.tp.stream, s, false); });
+}
+function crSendInbox(obj){
+  if(!app.cine.tp || !app.cine.activeClient) return false;
+  return app.cine.activeClient.publish(app.cine.tp.inbox, JSON.stringify(obj), false);
+}
+function crPublishState(){
+  if(app.cine.role !== 'host' || !app.cine.tp) return;
+  var st = crBuildState();
+  app.cine.lastStatePublish = Date.now();
+  if(app.cine.roomShown){
+    var json = JSON.stringify(st);
+    app.cine.hostClients.forEach(function(c){ c.publish(app.cine.tp.state, json, true); });
+  }
+  crApplyState(st, true);
+  crUpdateConn();
+}
+function crHostBrokerUp(c){
+  if(app.cine.role !== 'host') return;
+  if(!app.cine.roomShown){
+    app.cine.roomShown = true;
+    if(app.cine.bootTimer){ clearTimeout(app.cine.bootTimer); app.cine.bootTimer = null; }
+  }
+  crUpdateConn();
+  crPublishState();
+}
+function crRenderStoryboard(){
+  if(!E.cineFrames) return;
+  E.cineFrames.textContent = '';
+  var total = app.cine.total || CR_FRAMES;
+  for(var i = 0; i < total; i++){
+    var f = app.cine.frames[i] || null;
+    var cell = document.createElement('div');
+    cell.className = 'cine-frame' + (i === app.cine.frameIndex && app.cine.phase === 'drawing' ? ' is-now' : '') +
+      (app.cine.phase === 'premiere' && i === app.cine.premiereIndex ? ' is-now' : '');
+    var num = document.createElement('span'); num.className = 'cine-frame__n'; num.textContent = String(i + 1);
+    cell.appendChild(num);
+    if(f && f.img){
+      var im = document.createElement('img'); im.src = f.img; im.alt = 'кадр ' + (i + 1); cell.appendChild(im);
+      if(f.ai){ var badge = document.createElement('span'); badge.className = 'cine-frame__ai'; badge.textContent = '✨'; cell.appendChild(badge); }
+    } else {
+      var ph = document.createElement('span'); ph.className = 'cine-frame__ph'; ph.textContent = '•'; cell.appendChild(ph);
+    }
+    E.cineFrames.appendChild(cell);
+  }
+}
+function crRenderLobby(){
+  if(!E.viewCineRoom) return;
+  var isHostRole = app.cine.role === 'host';
+  var story = isHostRole ? crCurrentStory() : null;
+  if(E.cineRoomCode) E.cineRoomCode.textContent = app.cine.code || '----';
+  if(E.cineStoryTitle) E.cineStoryTitle.textContent = app.cine.storyTitle || (story ? story.title : '—');
+  if(E.cineStoryGenre) E.cineStoryGenre.textContent = app.cine.storyGenre || (story ? story.genre : '') + ' · ' + app.cine.total + ' кадров';
+  if(E.cinePlayers){
+    E.cinePlayers.textContent = '';
+    app.cine.players.forEach(function(p){
+      var card = document.createElement('div'); card.className = 'pcard' + (p.id === me.id ? ' is-me' : '');
+      var av = document.createElement('span'); av.className = 'avatar'; av.textContent = String(p.name || '?').slice(0, 1).toUpperCase();
+      av.style.background = colorFor(p.id || p.name || 'x');
+      card.appendChild(av);
+      var nm = document.createElement('span'); nm.textContent = p.name; card.appendChild(nm);
+      if(p.id === me.id) { var tag = document.createElement('span'); tag.className = 'ptag'; tag.textContent = 'вы'; card.appendChild(tag); }
+      if(p.id === app.cine.hostId) { var tag2 = document.createElement('span'); tag2.className = 'ptag ptag--badges'; tag2.textContent = 'ведущий'; card.appendChild(tag2); }
+      E.cinePlayers.appendChild(card);
+    });
+  }
+  if(E.cineCount) E.cineCount.textContent = app.cine.players.length + ' / ' + CR_MAX_PLAYERS;
+  var isHost = app.cine.role === 'host';
+  if(E.cineStartBtn){ E.cineStartBtn.hidden = !isHost; E.cineStartBtn.disabled = app.cine.players.length < 2; }
+  if(E.cineWait) E.cineWait.hidden = isHost;
+  if(E.cineRerollBtn) E.cineRerollBtn.hidden = !isHost;
+  if(E.cineNeuroOn){ E.cineNeuroOn.checked = !!app.cine.neuro; E.cineNeuroOn.disabled = !isHost; }
+  if(E.cineLobbyHint) E.cineLobbyHint.textContent = isHost
+    ? (app.cine.players.length < 2 ? 'Нужен хотя бы ещё один игрок.' : 'Можно начинать: история уже выбрана случайно.')
+    : 'Ждём, когда ведущий начнёт съёмку.';
+  crUpdateConn();
+}
+function crCanDraw(){
+  return app.cine.active && app.cine.role && app.cine.phase === 'drawing' && app.cine.drawerId === me.id;
+}
+function crCanControl(){
+  return app.cine.role === 'host';
+}
+function crSetToolsEnabled(on){
+  if(!E.cineTools) return;
+  E.cineTools.classList.toggle('is-locked', !on);
+  var btns = E.cineTools.querySelectorAll('button');
+  for(var i = 0; i < btns.length; i++) btns[i].disabled = !on;
+}
+function crRenderGame(){
+  if(!E.viewCineGame) return;
+  var total = app.cine.total || CR_FRAMES;
+  var isHost = app.cine.role === 'host';
+  var canDraw = crCanDraw();
+  if(E.cineFrameKicker) E.cineFrameKicker.textContent = 'кадр ' + (app.cine.frameIndex + 1) + ' из ' + total;
+  if(E.cineScene) E.cineScene.textContent = app.cine.scene || 'Сцена загружается…';
+  var drawer = null;
+  for(var i = 0; i < app.cine.players.length; i++) if(app.cine.players[i].id === app.cine.drawerId) drawer = app.cine.players[i];
+  if(E.cineStorySub){
+    E.cineStorySub.textContent = (app.cine.story ? app.cine.story.title + ' · ' : '') +
+      'рисует ' + (drawer ? drawer.name : '—') + (app.cine.neuro ? ' · нейрослоп включён' : '');
+  }
+  if(E.viewCineGame) E.viewCineGame.classList.toggle('is-drawer', canDraw);
+  if(E.cineRoleHint) E.cineRoleHint.textContent = canDraw
+    ? 'Твой кадр. Нарисуй сцену так, чтобы следующий игрок понял, что происходит.'
+    : (isHost ? 'Можно завершить кадр досрочно, если всё понятно.' : 'Смотри, что происходит в кадре. Следующий кадр будет твоим или другого игрока.');
+  if(E.cineSkipBtn){ E.cineSkipBtn.hidden = !isHost; E.cineSkipBtn.disabled = false; }
+  crSetToolsEnabled(canDraw);
+  if(E.cineTools) E.cineTools.hidden = false;
+  if(E.cinePremiere) E.cinePremiere.hidden = true;
+  if(E.cinePremiereControls) E.cinePremiereControls.hidden = true;
+  crRenderStoryboard();
+  crUpdateTimer();
+}
+function crUpdateTimer(){
+  if(!E.cineTimer) return;
+  if(app.cine.phase !== 'drawing'){ E.cineTimer.textContent = '—'; return; }
+  var left = Math.max(0, Math.ceil((app.cine.endsLocal - Date.now()) / 1000));
+  E.cineTimer.textContent = String(left);
+  E.cineTimer.classList.toggle('is-low', left <= 10);
+}
+function crClearCanvas(){
+  if(!crCtx || !crCanvas) return;
+  crCtx.save();
+  crCtx.setTransform(1, 0, 0, 1, 0, 0);
+  crCtx.fillStyle = '#F5ECD8';
+  crCtx.fillRect(0, 0, VW, VH);
+  crCtx.strokeStyle = 'rgba(22,19,15,.07)';
+  crCtx.lineWidth = 1.4;
+  for(var x = 0; x <= VW; x += 50){ crCtx.beginPath(); crCtx.moveTo(x, 0); crCtx.lineTo(x, VH); crCtx.stroke(); }
+  for(var y = 0; y <= VH; y += 50){ crCtx.beginPath(); crCtx.moveTo(0, y); crCtx.lineTo(VW, y); crCtx.stroke(); }
+  crCtx.restore();
+}
+function crPaintOp(c, op){
+  if(!c || !op || !op.pts || !op.pts.length) return;
+  c.save();
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = String(op.c || '#16130F').slice(0, 24);
+  c.fillStyle = String(op.c || '#16130F').slice(0, 24);
+  c.lineWidth = Math.max(1, Math.min(40, Number(op.w) || 9));
+  if(op.dot || op.pts.length === 1){
+    c.beginPath(); c.arc(op.pts[0], op.pts[1], c.lineWidth / 2, 0, Math.PI * 2); c.fill();
+  } else {
+    c.beginPath(); c.moveTo(op.pts[0], op.pts[1]);
+    for(var i = 2; i < op.pts.length; i += 2) c.lineTo(op.pts[i], op.pts[i + 1]);
+    c.stroke();
+  }
+  c.restore();
+}
+function crPoint(ev){
+  var r = crCanvas.getBoundingClientRect();
+  var x = (ev.clientX - r.left) / (r.width || 1) * VW;
+  var y = (ev.clientY - r.top) / (r.height || 1) * VH;
+  return [Math.max(0, Math.min(VW, x)), Math.max(0, Math.min(VH, y))];
+}
+function crSendOp(op){
+  app.cine.ops.push(op);
+  if(app.cine.role === 'host') crHostStream(op);
+  else crSendInbox(op);
+}
+function crLocalDot(p){
+  crPaintOp(crCtx, { pts: [p[0], p[1]], c: app.cine.color, w: app.cine.width, dot: true });
+}
+function crLocalLine(pts){
+  crPaintOp(crCtx, { pts: pts, c: app.cine.color, w: app.cine.width });
+}
+function crFlushStroke(){
+  var d = app.cine.draw;
+  if(!d.buf.length || !d.last) return;
+  var pts = [d.last[0], d.last[1]].concat(d.buf);
+  var op = { k: 'd', i: app.cine.frameIndex, f: me.id, s: d.stroke, seq: Date.now(), pts: pts, c: app.cine.color, w: app.cine.width };
+  d.last = [d.buf[d.buf.length - 2], d.buf[d.buf.length - 1]];
+  d.buf = []; d.lastFlush = Date.now();
+  crSendOp(op);
+}
+function crOnDown(ev){
+  if(!crCanDraw() || app.cine.draw.active) return;
+  if(ev.pointerType === 'mouse' && ev.button !== 0) return;
+  ev.preventDefault();
+  var p = crPoint(ev);
+  var d = app.cine.draw;
+  d.active = true; d.pointer = ev.pointerId; d.stroke += 1; d.last = p; d.buf = []; d.lastFlush = performance.now();
+  try{ crCanvas.setPointerCapture(ev.pointerId); }catch(e){}
+  crLocalDot(p);
+  crSendOp({ k: 'd', i: app.cine.frameIndex, f: me.id, s: d.stroke, seq: Date.now(), pts: [p[0], p[1]], c: app.cine.color, w: app.cine.width, dot: true });
+}
+function crOnMove(ev){
+  var d = app.cine.draw;
+  if(!d.active || ev.pointerId !== d.pointer) return;
+  if(!crCanDraw()){ crOnUp(ev); return; }
+  ev.preventDefault();
+  var p = crPoint(ev);
+  crLocalLine([d.last[0], d.last[1], p[0], p[1]]);
+  d.last = p; d.buf.push(p[0], p[1]);
+  if(performance.now() - d.lastFlush >= 65 || d.buf.length >= 24) crFlushStroke();
+}
+function crOnUp(ev){
+  var d = app.cine.draw;
+  if(!d.active || (ev && ev.pointerId !== d.pointer && ev.pointerId != null)) return;
+  crFlushStroke();
+  d.active = false; d.pointer = null; d.last = null; d.buf = [];
+}
+function crClearRequest(){
+  if(!crCanDraw() && app.cine.role !== 'host') return;
+  var i = app.cine.frameIndex;
+  if(app.cine.role === 'host'){
+    app.cine.ops = []; crClearCanvas();
+    crHostStream({ k: 'clear', i: i });
+    crRenderStoryboard();
+  } else {
+    crSendInbox({ k: 'clear', i: i, f: me.id });
+  }
+}
+function crValidOp(m){
+  if(!m || m.k !== 'd' || !Array.isArray(m.pts)) return false;
+  if(m.pts.length < 2 || m.pts.length > 400) return false;
+  for(var i = 0; i < m.pts.length; i++) if(typeof m.pts[i] !== 'number' || !isFinite(m.pts[i])) return false;
+  return true;
+}
+function crCaptureFrame(index){
+  if(!crCanvas || index == null || index < 0) return;
+  if(!app.cine.frames[index]) app.cine.frames[index] = { img: '', ai: '', aiStatus: '' };
+  if(!app.cine.frames[index].img){
+    try{ app.cine.frames[index].img = crCanvas.toDataURL('image/jpeg', 0.82); }catch(e){}
+  }
+}
+function crApplyState(st, isHost){
+  if(!st || st.kind !== 'cinema' || st.room !== app.cine.code) return;
+  if(st.phase === 'closed'){
+    if(!isHost){ toast('Ведущий закрыл сеанс'); crLeave(true); }
+    return;
+  }
+  var prev = app.cine.state || {};
+  if(!isHost && prev.phase === 'drawing' && app.cine.canvasReady &&
+     (st.phase !== 'drawing' || st.frameIndex !== prev.frameIndex)){
+    crCaptureFrame(prev.frameIndex);
+  }
+  app.cine.state = st;
+  app.cine.phase = st.phase;
+  app.cine.players = st.players || [];
+  if(app.cine.role === 'guest'){
+    for(var pi = 0; pi < app.cine.players.length; pi++) if(app.cine.players[pi].id === me.id) app.cine.joined = true;
+  }
+  app.cine.hostId = st.hostId || app.cine.hostId;
+  app.cine.total = st.total || CR_FRAMES;
+  app.cine.storyTitle = st.storyTitle || '';
+  app.cine.storyGenre = st.storyGenre || '';
+  app.cine.neuro = !!st.neuro;
+  app.cine.frameIndex = st.frameIndex || 0;
+  app.cine.drawerId = st.drawerId || null;
+  app.cine.scene = st.scene || '';
+  app.cine.premiereIndex = st.premiereIndex || 0;
+  app.cine.premierePlaying = !!st.premierePlaying;
+  app.cine.premiereDone = !!st.premiereDone;
+  if(st.endsIn != null) app.cine.endsLocal = Date.now() + st.endsIn;
+  while(app.cine.frames.length < app.cine.total) app.cine.frames.push({ img: '', ai: '', aiStatus: '', scene: '' });
+  if(st.phase === 'drawing' && app.cine.frames[app.cine.frameIndex]){
+    if(st.scene) app.cine.frames[app.cine.frameIndex].scene = st.scene;
+  }
+  if(st.ai && st.ai.length){
+    for(var i = 0; i < st.ai.length; i++){
+      if(st.ai[i]) app.cine.frames[i].ai = st.ai[i];
+    }
+  }
+  if(st.phase === 'lobby'){
+    showView('cinerom');
+    crRenderLobby();
+    return;
+  }
+  if(st.phase === 'drawing'){
+    showView('cinegame');
+    if(!isHost && (prev.phase !== 'drawing' || prev.frameIndex !== st.frameIndex)){
+      app.cine.ops = [];
+      crClearCanvas();
+    }
+    crRenderGame();
+    return;
+  }
+  if(st.phase === 'premiere'){
+    showView('cinegame');
+    crRenderPremiere();
+  }
+}
+function crRenderPremiere(){
+  if(!E.cinePremiere) return;
+  if(E.viewCineGame) E.viewCineGame.classList.remove('is-drawer');
+  var i = app.cine.premiereIndex || 0;
+  if(E.cineFrameKicker) E.cineFrameKicker.textContent = 'премьера';
+  if(E.cineScene) E.cineScene.textContent = app.cine.storyTitle || 'Киносеанс';
+  if(E.cineStorySub) E.cineStorySub.textContent = 'кадр ' + (i + 1) + ' из ' + (app.cine.total || CR_FRAMES) + (app.cine.neuro ? ' · нейрослоп' : ' · оригиналы');
+  if(E.cineTimer){ E.cineTimer.textContent = '—'; E.cineTimer.classList.remove('is-low'); }
+  if(E.cineRoleHint) E.cineRoleHint.textContent = app.cine.premiereDone
+    ? 'Премьера окончена. Фильм сохранён в киноархиве.'
+    : 'Премьера: смотри, как нейросеть пересняла ваши каракули.';
+  var f = app.cine.frames[i] || { img: '', ai: '' };
+  var useAI = app.cine.showAI && f.ai;
+  if(E.cinePremiereImg) E.cinePremiereImg.src = useAI ? f.ai : (f.img || f.ai || '');
+  if(E.cinePremiereTitle) E.cinePremiereTitle.textContent = app.cine.storyTitle || 'Киносеанс';
+  if(E.cinePremiereScene) E.cinePremiereScene.textContent = f.scene || (app.cine.story ? app.cine.story.beats[i].s : '—');
+  if(E.cinePremiereCount) E.cinePremiereCount.textContent = 'кадр ' + (i + 1) + ' из ' + (app.cine.total || CR_FRAMES);
+  if(E.cinePremiereNote) E.cinePremiereNote.textContent = useAI ? 'нейрослоп' : 'оригинал';
+  if(E.cineToggleAI){ E.cineToggleAI.textContent = app.cine.showAI ? 'Показать оригинал' : 'Показать нейрослоп'; E.cineToggleAI.hidden = !f.ai; }
+  if(E.cinePremiereControls) E.cinePremiereControls.hidden = app.cine.role !== 'host';
+  if(E.cinePremierePrev) E.cinePremierePrev.disabled = i <= 0;
+  if(E.cinePremiereNext) E.cinePremiereNext.disabled = i >= (app.cine.total - 1);
+  if(E.cineToArchive) E.cineToArchive.hidden = app.cine.role !== 'host' || !app.cine.premiereDone;
+  if(E.cineTools) E.cineTools.hidden = true;
+  if(E.cineSkipBtn) E.cineSkipBtn.hidden = true;
+  if(E.cinePremiere) E.cinePremiere.hidden = false;
+  crRenderStoryboard();
+}
+function crQueueAI(index, source){
+  if(!app.cine.neuro || !source || !app.cine.story) return;
+  app.cine.frames[index].aiStatus = 'loading';
+  app.cine.aiQueue.push({ index: index, source: source, desc: app.cine.story.beats[index].ai });
+  crPumpAI();
+}
+function crPumpAI(){
+  if(app.cine.role !== 'host' || app.cine.aiBusy || !app.cine.aiQueue.length) return;
+  var job = app.cine.aiQueue.shift();
+  var story = app.cine.story;
+  if(!story) return;
+  app.cine.aiBusy = true;
+  var prompt = job.desc + ', ' + story.style + ', cinematic film still, 35mm, hyperdetailed, epic, slightly over-the-top, no text';
+  cineCreate(job.source, prompt, cineGetKey(), 640, 384).then(function(id){
+    return cinePoll(id, cineGetKey(), { cancelled: false });
+  }).then(function(url){
+    return cineGrab(url);
+  }).then(function(data){
+    if(app.cine.frames[job.index]){
+      app.cine.frames[job.index].ai = data;
+      app.cine.frames[job.index].aiStatus = 'done';
+    }
+    app.cine.aiBusy = false;
+    crPublishState();
+    crPumpAI();
+  }).catch(function(e){
+    if(app.cine.frames[job.index]) app.cine.frames[job.index].aiStatus = 'error';
+    app.cine.aiBusy = false;
+    crPublishState();
+    crPumpAI();
+  });
+}
+function crBeginFrame(index){
+  var story = crCurrentStory();
+  if(!story) return;
+  app.cine.frameIndex = index;
+  app.cine.drawerId = app.cine.players[index % app.cine.players.length] ? app.cine.players[index % app.cine.players.length].id : null;
+  app.cine.scene = story.beats[index] ? story.beats[index].s : '';
+  app.cine.ops = [];
+  app.cine.draw.active = false; app.cine.draw.pointer = null; app.cine.draw.last = null; app.cine.draw.buf = [];
+  app.cine.frameEndsAt = Date.now() + CR_FRAME_MS;
+  app.cine.endsLocal = app.cine.frameEndsAt;
+  crClearCanvas();
+  crPublishState();
+}
+function crStartGame(){
+  if(app.cine.role !== 'host' || app.cine.phase !== 'lobby') return;
+  if(app.cine.players.length < 2){ toast('Нужен хотя бы ещё один игрок'); return; }
+  app.cine.neuro = E.cineNeuroOn ? !!E.cineNeuroOn.checked : true;
+  app.cine.story = CINE_STORIES[app.cine.storyIndex] || CINE_STORIES[0];
+  app.cine.total = CR_FRAMES;
+  app.cine.frames = [];
+  for(var i = 0; i < app.cine.total; i++) app.cine.frames.push({ img: '', ai: '', aiStatus: '', scene: app.cine.story.beats[i].s });
+  app.cine.aiQueue = []; app.cine.aiBusy = false; app.cine.saved = false;
+  app.cine.phase = 'drawing';
+  crBeginFrame(0);
+}
+function crFinishFrame(){
+  if(app.cine.role !== 'host' || app.cine.phase !== 'drawing') return;
+  var i = app.cine.frameIndex;
+  while(app.cine.frames.length <= i) app.cine.frames.push({ img: '', ai: '', aiStatus: '', scene: '' });
+  if(!app.cine.frames[i].scene) app.cine.frames[i].scene = app.cine.scene;
+  crCaptureFrame(i);
+  var source = '';
+  try{ source = crCanvas.toDataURL('image/webp', 0.9); }catch(e){}
+  if(app.cine.neuro) crQueueAI(i, source);
+  if(i + 1 >= app.cine.total) crStartPremiere();
+  else crBeginFrame(i + 1);
+}
+function crStartPremiere(){
+  app.cine.phase = 'premiere';
+  app.cine.premiereIndex = 0;
+  app.cine.premierePlaying = true;
+  app.cine.premiereDone = false;
+  app.cine.premiereNextAt = Date.now() + CR_PREM_MS;
+  app.cine.saved = false;
+  app.cine.showAI = true;
+  crPublishState();
+  crRenderPremiere();
+}
+function crSaveFilm(){
+  if(app.cine.role !== 'host' || app.cine.saved || !app.cine.story) return;
+  app.cine.saved = true;
+  var frames = app.cine.frames.map(function(f, i){
+    return { scene: f.scene || app.cine.story.beats[i].s, img: f.img || '', ai: f.ai || '' };
+  });
+  var first = frames[0] || {};
+  var item = {
+    id: uid(), kind: 'film', title: app.cine.story.title, createdAt: Date.now(),
+    prompt: app.cine.story.genre + ' · ' + app.cine.total + ' кадров', source: first.img || '',
+    result: first.ai || first.img || '', frames: frames, status: 'done'
+  };
+  cinePut(item).then(function(){ cineRefreshArchive(); }).catch(function(e){ toast('Не удалось сохранить фильм: ' + e.message); });
+}
+function crPremiereStep(dir){
+  if(app.cine.role !== 'host' || app.cine.phase !== 'premiere') return;
+  var i = Math.max(0, Math.min(app.cine.total - 1, app.cine.premiereIndex + dir));
+  app.cine.premiereIndex = i;
+  app.cine.premierePlaying = false;
+  crPublishState();
+}
+function crPremiereToggleAI(){
+  app.cine.showAI = !app.cine.showAI;
+  crRenderPremiere();
+}
+function crTickCinema(){
+  if(!app.cine.active) return;
+  var now = Date.now();
+  if(app.cine.role === 'host' && app.cine.roomShown){
+    if(app.cine.phase === 'drawing'){
+      if(now >= app.cine.frameEndsAt) crFinishFrame();
+      else if(now - app.cine.lastStatePublish > 2400) crPublishState();
+    } else if(app.cine.phase === 'premiere' && app.cine.premierePlaying){
+      if(now >= app.cine.premiereNextAt){
+        if(app.cine.premiereIndex < app.cine.total - 1){
+          app.cine.premiereIndex += 1;
+          app.cine.premiereNextAt = now + CR_PREM_MS;
+          crPublishState();
+        } else {
+          app.cine.premierePlaying = false;
+          app.cine.premiereDone = true;
+          crPublishState();
+          crSaveFilm();
+        }
+      }
+    }
+  }
+  if(app.cine.role === 'guest' && app.cine.active && app.cine.joined && now - app.cine.lastBeatAt > 5000){
+    app.cine.lastBeatAt = now;
+    crSendInbox({ k: 'beat', f: me.id });
+  }
+  crUpdateTimer();
+  if(app.cine.phase === 'premiere') crRenderPremiere();
+}
+function crHello(){
+  if(app.cine.role !== 'guest') return;
+  var pi = profilePublic();
+  crSendInbox({ k: 'hello', f: me.id, n: me.name, lvl: pi.level, title: pi.title, badges: pi.badges });
+}
+function crSelectClient(c, b, st){
+  if(app.cine.role !== 'guest' || app.cine.activeClient) return;
+  app.cine.activeClient = c;
+  app.cine.joined = false;
+  var others = app.cine.candidates || [];
+  app.cine.candidates = [];
+  others.forEach(function(x){ if(x !== c) x.destroy(); });
+  c.maxRetries = -1; c.retries = 0;
+  c.onmessage = crGuestMessage;
+  c.onconnect = function(){ crUpdateConn(); crHello(); app.cine.lastHelloAt = Date.now(); };
+  c.onclose = function(){ crUpdateConn(); };
+  c.subscribe(app.cine.tp.stream);
+  crApplyState(st, false);
+  crHello();
+  app.cine.lastHelloAt = Date.now();
+  crUpdateConn();
+}
+function crGuestMessage(topic, text){
+  if(app.cine.role !== 'guest' || !app.cine.tp) return;
+  if(topic === app.cine.tp.state){
+    var st = parseJson(text); if(st) crApplyState(st, false);
+  } else if(topic === app.cine.tp.stream){
+    var m = parseJson(text); if(m) crGuestStream(m);
+  }
+}
+function crGuestStream(m){
+  if(!m || !app.cine.active) return;
+  if(m.k === 'reject'){
+    if(m.to === me.id){ toast(String(m.reason || 'Не удалось войти в сеанс.')); crLeave(true); }
+    return;
+  }
+  if(m.k === 'd'){
+    if(m.f === me.id) return;
+    if(m.i !== app.cine.frameIndex || app.cine.phase !== 'drawing') return;
+    if(!crValidOp(m)) return;
+    crPaintOp(crCtx, m);
+  } else if(m.k === 'clear'){
+    if(m.i !== app.cine.frameIndex) return;
+    app.cine.ops = [];
+    crClearCanvas();
+  } else if(m.k === 'replay'){
+    if(m.to && m.to !== me.id) return;
+    app.cine.ops = Array.isArray(m.ops) ? m.ops.slice() : [];
+    crClearCanvas();
+    for(var i = 0; i < app.cine.ops.length; i++) crPaintOp(crCtx, app.cine.ops[i]);
+  }
+}
+function crHostOnInbox(text){
+  if(app.cine.role !== 'host' || !app.cine.tp) return;
+  var msg = parseJson(text);
+  if(!msg || typeof msg !== 'object') return;
+  var p = null, i;
+  for(i = 0; i < app.cine.players.length; i++) if(app.cine.players[i].id === msg.f) p = app.cine.players[i];
+  switch(msg.k){
+    case 'hello': {
+      var name = cleanName(msg.n);
+      if(!name || typeof msg.f !== 'string' || !msg.f) return;
+      if(!p){
+        if(app.cine.phase !== 'lobby'){
+          crHostStream({ k: 'reject', to: msg.f, reason: 'Сеанс уже начался. Дождитесь следующего.' });
+          return;
+        }
+        if(app.cine.players.length >= CR_MAX_PLAYERS){
+          crHostStream({ k: 'reject', to: msg.f, reason: 'В сеансе уже ' + CR_MAX_PLAYERS + ' режиссёров.' });
+          return;
+        }
+        p = { id: msg.f, name: name, lastSeen: Date.now(), lvl: 1, title: 'Новичок', badges: 0 };
+        applyProfileFields(p, msg);
+        app.cine.players.push(p);
+        crPublishState();
+      } else {
+        p.name = name; applyProfileFields(p, msg); p.lastSeen = Date.now();
+        crPublishState();
+      }
+      break;
+    }
+    case 'beat': {
+      if(p){ p.lastSeen = Date.now(); if(Date.now() - app.cine.lastStatePublish > 1800) crPublishState(); }
+      break;
+    }
+    case 'bye': {
+      if(!p) return;
+      if(app.cine.phase === 'lobby') app.cine.players = app.cine.players.filter(function(x){ return x.id !== msg.f; });
+      else p.lastSeen = 0;
+      crPublishState();
+      break;
+    }
+    case 'sync': {
+      if(app.cine.phase === 'drawing' && p){
+        crHostStream({ k: 'replay', to: msg.f, i: app.cine.frameIndex, ops: app.cine.ops });
+      }
+      break;
+    }
+    case 'd': {
+      if(app.cine.phase !== 'drawing' || msg.i !== app.cine.frameIndex || msg.f !== app.cine.drawerId) return;
+      if(!crValidOp(msg)) return;
+      var op = {
+        k: 'd', i: msg.i, f: msg.f, s: Number(msg.s) || 0, seq: Number(msg.seq) || 0,
+        pts: msg.pts.slice(0, 400), c: String(msg.c || '#16130F').slice(0, 24),
+        w: Math.max(1, Math.min(40, Number(msg.w) || 9)), dot: !!msg.dot
+      };
+      app.cine.ops.push(op); crHostStream(op); crPaintOp(crCtx, op);
+      break;
+    }
+    case 'clear': {
+      if(app.cine.phase !== 'drawing' || msg.i !== app.cine.frameIndex || msg.f !== app.cine.drawerId) return;
+      app.cine.ops = []; crClearCanvas(); crHostStream({ k: 'clear', i: app.cine.frameIndex });
+      break;
+    }
+  }
+}
+function crCreate(){
+  if(app.mode !== 'home' || app.cine.active) return;
+  var nick = cleanName(E.cineNickInput ? E.cineNickInput.value : me.name);
+  if(!nick){ crEntryMsg('Сначала введите имя — по нему вас увидят в сеансе.'); if(E.cineNickInput) E.cineNickInput.focus(); return; }
+  me.name = nick; lsSet('klk_nick', nick);
+  crFreshState();
+  app.cine.active = true; app.cine.role = 'host'; app.cine.code = genCode(); app.cine.tp = crTopics(app.cine.code);
+  app.cine.hostId = me.id; app.cine.phase = 'lobby'; app.cine.roomShown = false;
+  var pi = profilePublic();
+  app.cine.players = [{ id: me.id, name: nick, lastSeen: Date.now(), lvl: pi.level, title: pi.title, badges: pi.badges }];
+  crRandomStory();
+  app.cine.neuro = true;
+  crEntryMsg('');
+  showView('cinerom'); crRenderLobby();
+  BROKERS.forEach(function(b){
+    var c = new MqClient(b.url, { connectTimeout: 5000, maxRetries: 30 });
+    c.subscribe(app.cine.tp.inbox);
+    c.onmessage = function(topic, text){
+      if(app.cine.role === 'host' && app.cine.tp && topic === app.cine.tp.inbox) crHostOnInbox(text);
+    };
+    c.onconnect = function(){ crHostBrokerUp(c); };
+    c.onclose = function(){ crUpdateConn(); };
+    app.cine.hostClients.push(c);
+  });
+  app.cine.bootTimer = setTimeout(function(){
+    if(app.cine.role === 'host' && app.cine.active && !app.cine.roomShown){
+      crLeave(true);
+      crEntryMsg('Не удалось подключиться к серверу сеанса. Проверьте интернет и попробуйте ещё раз.');
+    }
+  }, 9000);
+}
+function crJoin(){
+  if(app.mode !== 'home' || app.cine.active) return;
+  var nick = cleanName(E.cineNickInput ? E.cineNickInput.value : me.name);
+  if(!nick){ crEntryMsg('Сначала введите имя.'); if(E.cineNickInput) E.cineNickInput.focus(); return; }
+  var code = (E.cineCodeInput ? E.cineCodeInput.value : '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  if(code.length !== 4){ crEntryMsg('Код сеанса — 4 латинские буквы.'); if(E.cineCodeInput) E.cineCodeInput.focus(); return; }
+  me.name = nick; lsSet('klk_nick', nick);
+  crFreshState();
+  app.cine.active = true; app.cine.role = 'guest'; app.cine.code = code; app.cine.tp = crTopics(code);
+  app.cine.candidates = []; app.cine.activeClient = null; app.cine.joined = false;
+  crEntryMsg('Ищем сеанс ' + code + '…');
+  app.cine.joinTimer = setTimeout(function(){
+    if(app.cine.role === 'guest' && app.cine.active && !app.cine.activeClient){
+      crLeave(true);
+      crEntryMsg('Сеанс ' + code + ' не найден. Проверьте код.');
+    }
+  }, 9000);
+  BROKERS.forEach(function(b){
+    var c = new MqClient(b.url, { connectTimeout: 4000, maxRetries: 3 });
+    c.subscribe(app.cine.tp.state);
+    c.onmessage = function(topic, text){
+      if(app.cine.role !== 'guest' || app.cine.activeClient) return;
+      if(topic !== app.cine.tp.state) return;
+      var st = parseJson(text);
+      if(!st || st.kind !== 'cinema' || st.room !== code) return;
+      if(st.phase === 'closed'){ crLeave(true); crEntryMsg('Сеанс ' + code + ' закрыт.'); return; }
+      if(st.phase !== 'lobby'){
+        var inRoom = false;
+        for(var i = 0; i < (st.players || []).length; i++) if(st.players[i].id === me.id) inRoom = true;
+        if(!inRoom){ crLeave(true); crEntryMsg('Сеанс ' + code + ' уже идёт. Подключиться можно только в лобби.'); return; }
+      }
+      if(app.cine.joinTimer){ clearTimeout(app.cine.joinTimer); app.cine.joinTimer = null; }
+      app.cine.active = true;
+      crSelectClient(c, b, st);
+    };
+    c.onconnect = function(){ if(app.cine.role === 'guest') crUpdateConn(); };
+    c.onclose = function(){ crUpdateConn(); };
+    app.cine.candidates.push(c);
+  });
+}
+function crSoloStoryboard(){
+  // заглушка на случай, если история ещё не пришла
+  if(E.cineFrames && !E.cineFrames.children.length) crRenderStoryboard();
+}
+function crLeave(silent){
+  if(!app.cine.active) return;
+  var wasHost = app.cine.role === 'host';
+  if(!silent && wasHost && app.cine.phase !== 'premiere'){
+    if(!window.confirm('Закрыть сеанс? Все игроки выйдут из комнаты.')) return;
+  }
+  if(wasHost && app.cine.tp && app.cine.roomShown){
+    var closed = JSON.stringify({ v: 2, kind: 'cinema', room: app.cine.code, phase: 'closed' });
+    app.cine.hostClients.forEach(function(c){ try{ c.publish(app.cine.tp.state, closed, true); }catch(e){} });
+  }
+  if(app.cine.role === 'guest' && app.cine.activeClient){
+    try{ crSendInbox({ k: 'bye', f: me.id }); }catch(e){}
+  }
+  if(app.cine.bootTimer){ clearTimeout(app.cine.bootTimer); app.cine.bootTimer = null; }
+  if(app.cine.joinTimer){ clearTimeout(app.cine.joinTimer); app.cine.joinTimer = null; }
+  var clients = (app.cine.hostClients || []).concat(app.cine.candidates || []);
+  if(app.cine.activeClient) clients.push(app.cine.activeClient);
+  clients.forEach(function(c){ if(c) try{ c.destroy(); }catch(e){} });
+  var code = app.cine.code;
+  crFreshState();
+  app.cine.code = code;
+  crSetToolsEnabled(false);
+  if(E.viewCineRoom) E.viewCineRoom.hidden = true;
+  if(E.viewCineGame) E.viewCineGame.hidden = true;
+  showView('cinema');
+  crUpdateConn();
+  cineRefreshArchive();
+}
+function crShowCurrent(){
+  if(!app.cine.active){ showView('cinema'); return; }
+  if(app.cine.state && app.cine.state.phase === 'lobby'){ showView('cinerom'); crRenderLobby(); }
+  else if(app.cine.state && app.cine.state.phase === 'premiere'){ showView('cinegame'); crRenderPremiere(); }
+  else if(app.cine.state && app.cine.state.phase === 'drawing'){ showView('cinegame'); crRenderGame(); }
+  else showView('cinema');
+}
+function crRenderCurrent(){
+  if(!app.cine.active) return;
+  if(app.cine.phase === 'lobby') crRenderLobby();
+  else if(app.cine.phase === 'premiere') crRenderPremiere();
+  else crRenderGame();
+}
+function crInit(){
+  if(!app.cine) crFreshState();
+  E.viewCineRoom = $('#viewCineRoom');
+  E.viewCineGame = $('#viewCineGame');
+  if(!E.viewCineRoom || !E.viewCineGame) return;
+  E.cineNickInput = $('#cineNickInput');
+  E.cineCodeInput = $('#cineCodeInput');
+  E.cineCreateBtn = $('#cineCreateBtn');
+  E.cineJoinBtn = $('#cineJoinBtn');
+  E.cineEntryErr = $('#cineEntryErr');
+  E.cineRoomCode = $('#cineRoomCode');
+  E.cineStoryTitle = $('#cineStoryTitle');
+  E.cineStoryGenre = $('#cineStoryGenre');
+  E.cinePlayers = $('#cinePlayers');
+  E.cineCount = $('#cineCount');
+  E.cineStartBtn = $('#cineStartBtn');
+  E.cineWait = $('#cineWait');
+  E.cineRerollBtn = $('#cineRerollBtn');
+  E.cineCopyLinkBtn = $('#cineCopyLinkBtn');
+  E.cineCopyCodeBtn = $('#cineCopyCodeBtn');
+  E.cineNeuroOn = $('#cineNeuroOn');
+  E.cineLobbyHint = $('#cineLobbyHint');
+  E.cineRoomBack = $('#cineRoomBack');
+  E.cineRoomConn = $('#cineRoomConn');
+  E.cineLeaveBtn = $('#cineLeaveBtn');
+  E.cineFrameKicker = $('#cineFrameKicker');
+  E.cineScene = $('#cineScene');
+  E.cineStorySub = $('#cineStorySub');
+  E.cineTimer = $('#cineTimer');
+  E.cineSkipBtn = $('#cineSkipBtn');
+  E.cineRoleHint = $('#cineRoleHint');
+  E.cineTools = $('#cineTools');
+  E.cineFrames = $('#cineFrames');
+  E.cinePremiere = $('#cinePremiere');
+  E.cinePremiereImg = $('#cinePremiereImg');
+  E.cinePremiereTitle = $('#cinePremiereTitle');
+  E.cinePremiereScene = $('#cinePremiereScene');
+  E.cinePremiereCount = $('#cinePremiereCount');
+  E.cinePremiereNote = $('#cinePremiereNote');
+  E.cineToggleAI = $('#cineToggleAI');
+  E.cinePremiereControls = $('#cinePremiereControls');
+  E.cinePremierePrev = $('#cinePremierePrev');
+  E.cinePremiereNext = $('#cinePremiereNext');
+  E.cineToArchive = $('#cineToArchive');
+  E.cineGameConn = $('#cineGameConn');
+  E.cineGameLeave = $('#cineGameLeave');
+  E.cineCanvas = $('#cineCanvas');
+  crCanvas = E.cineCanvas; crCtx = crCanvas ? crCanvas.getContext('2d') : null;
+  app.cine.canvasReady = !!crCtx;
+  if(E.cineNickInput && !E.cineNickInput.value) E.cineNickInput.value = me.name || (E.nickInput ? E.nickInput.value : '');
+  if(E.cineCreateBtn) E.cineCreateBtn.addEventListener('click', crCreate);
+  if(E.cineJoinBtn) E.cineJoinBtn.addEventListener('click', crJoin);
+  if(E.cineCodeInput) E.cineCodeInput.addEventListener('input', function(){ this.value = this.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
+  if(E.cineCodeInput) E.cineCodeInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); crJoin(); } });
+  if(E.cineStartBtn) E.cineStartBtn.addEventListener('click', crStartGame);
+  if(E.cineRerollBtn) E.cineRerollBtn.addEventListener('click', function(){
+    if(app.cine.role !== 'host' || app.cine.phase !== 'lobby') return;
+    crRandomStory(); crPublishState();
+  });
+  if(E.cineCopyLinkBtn) E.cineCopyLinkBtn.addEventListener('click', crCopyLink);
+  if(E.cineCopyCodeBtn) E.cineCopyCodeBtn.addEventListener('click', crCopyCode);
+  if(E.cineNeuroOn) E.cineNeuroOn.addEventListener('change', function(){
+    if(app.cine.role !== 'host') return;
+    app.cine.neuro = !!E.cineNeuroOn.checked; crPublishState();
+  });
+  if(E.cineRoomBack) E.cineRoomBack.addEventListener('click', function(){ crLeave(); });
+  if(E.cineLeaveBtn) E.cineLeaveBtn.addEventListener('click', function(){ crLeave(); });
+  if(E.cineRoomConn) E.cineRoomConn.addEventListener('click', function(){ crUpdateConn(); });
+  if(E.cineGameLeave) E.cineGameLeave.addEventListener('click', function(){ crLeave(); });
+  if(E.cineSkipBtn) E.cineSkipBtn.addEventListener('click', function(){ if(app.cine.role === 'host') crFinishFrame(); });
+  if(E.cineToggleAI) E.cineToggleAI.addEventListener('click', crPremiereToggleAI);
+  if(E.cinePremierePrev) E.cinePremierePrev.addEventListener('click', function(){ crPremiereStep(-1); });
+  if(E.cinePremiereNext) E.cinePremiereNext.addEventListener('click', function(){ crPremiereStep(1); });
+  if(E.cineToArchive) E.cineToArchive.addEventListener('click', function(){ if(app.cine.role === 'host') crLeave(true); });
+  if(crCanvas){
+    crCanvas.addEventListener('pointerdown', crOnDown);
+    crCanvas.addEventListener('pointermove', crOnMove);
+    crCanvas.addEventListener('pointerup', crOnUp);
+    crCanvas.addEventListener('pointercancel', crOnUp);
+    crCanvas.addEventListener('lostpointercapture', function(ev){ if(app.cine.draw.active && ev.pointerId === app.cine.draw.pointer) crOnUp(ev); });
+  }
+  if(E.cineTools){
+    var sw = E.cineTools.querySelectorAll('[data-cr-color]');
+    for(var i = 0; i < sw.length; i++) sw[i].addEventListener('click', function(){
+      if(!crCanDraw()) return;
+      app.cine.color = this.getAttribute('data-cr-color') || '#16130F';
+      var all = E.cineTools.querySelectorAll('[data-cr-color]');
+      for(var j = 0; j < all.length; j++) all[j].classList.toggle('is-on', all[j] === this);
+    });
+    var wb = E.cineTools.querySelectorAll('[data-cr-width]');
+    for(var k = 0; k < wb.length; k++) wb[k].addEventListener('click', function(){
+      if(!crCanDraw()) return;
+      app.cine.width = parseInt(this.getAttribute('data-cr-width'), 10) || 9;
+      var all = E.cineTools.querySelectorAll('[data-cr-width]');
+      for(var j = 0; j < all.length; j++) all[j].classList.toggle('is-on', all[j] === this);
+    });
+    var cb = E.cineTools.querySelector('#cineClearBtn');
+    if(cb) cb.addEventListener('click', crClearRequest);
+    var allc = E.cineTools.querySelectorAll('[data-cr-color]');
+    for(var m = 0; m < allc.length; m++) allc[m].classList.toggle('is-on', (allc[m].getAttribute('data-cr-color') || '').toUpperCase() === '#16130F');
+    var allw = E.cineTools.querySelectorAll('[data-cr-width]');
+    for(var n = 0; n < allw.length; n++) allw[n].classList.toggle('is-on', allw[n].getAttribute('data-cr-width') === '9');
+  }
+  var q = (qs.get('cine') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  if(q.length === 4 && E.cineCodeInput){
+    E.cineCodeInput.value = q;
+    setTimeout(function(){ if(!app.cine.active) cineOpen(); }, 0);
+  }
+  setInterval(crTickCinema, 250);
 }
 
 function init(){
